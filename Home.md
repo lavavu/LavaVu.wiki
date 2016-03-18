@@ -2,4 +2,6 @@
 
 [[Command Reference]]
 
+[[Property Reference]]
+
 [[Headless rendering]]
