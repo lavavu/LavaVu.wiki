@@ -1,4 +1,4 @@
-#Welcome to the LavaVu wiki!
+#LavaVu Documentation Wiki
 
 [[Command Reference]]
 
