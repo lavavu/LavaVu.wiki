@@ -1,90 +1,8 @@
-# LavaVu docs
 
-TODO: Placeholder only, Update these! Preferrably change output of "help manual" to markdown formatted
-
-## User Interface commands
-
-Hold the Left mouse button and drag to Rotate about the X & Y axes
-
-Hold the Right mouse button and drag to Pan (left/right/up/down)
-
-Hold the Middle mouse button and drag to Rotate about the Z axis
-
-Hold [shift] and use the scroll wheel to move the clip plane in and out.
+##Scripting command reference
 
 
-```
-#!
-
-[F1]         Print help
-[UP]         Previous command in history if available
-[DOWN]       Next command in history if available
-[ALT+UP]     Load previous model in list at current time-step if data available
-[ALT+DOWN]   Load next model in list at current time-step if data available
-[LEFT]       Previous time-step
-[RIGHT]      Next time-step
-[Page Up]    Select the previous viewport if available
-[Page Down]  Select the next viewport if available
-[Home]       View All mode ON/OFF, shows all objects in a single viewport
-[End]        ViewPort mode ON/OFF, shows all viewports in window together
-
-
-Hold [ALT] plus:
-[`]          Full screen ON/OFF
-[*]          Auto zoom to fit ON/OFF
-[/]          Stereo ON/OFF
-[\]          Switch coordinate system Right-handed/Left-handed
-[|]          Switch rulers ON/OFF
-[,]          Switch to next particle rendering texture
-[+/=]        More particles (reduce sub-sampling)
-[-]          Less particles (increase sub-sampling)
-
-[a]          Hide/show axis
-[b]          Background colour switch WHITE/BLACK
-[B]          Background colour gray
-[c]          Camera info: XML output of current camera parameters
-[d]          Draw quad surfaces as triangle strips ON/OFF
-[f]          Frame box mode ON/FILLED/OFF
-[g]          Colour map log scales override DEFAULT/ON/OFF
-[i]          Take screen-shot and save as png/jpeg image file
-[j]          Experimental: localise colour scales, minimum and maximum calibrated to each object drawn
-[J]          Restore original colour scale min & max
-[k]          Lock colour scale calibrations to current values ON/OFF
-[l]          Lighting ON/OFF
-[m]          Model bounding box update - resizes based on min & max vertex coords read
-[n]          Recalculate surface normals
-[o]          Print list of object names with id numbers.
-[r]          Reset camera viewpoint
-[q] or [ESC] Quit program
-[u]          Backface Culling ON/OFF
-[w]          Wireframe ON/OFF
-
-[v]          Increase vector size scaling
-[V]          Reduce vector size scaling
-[t]          Increase tracer size scaling
-[T]          Reduce tracer size scaling
-[p]          Increase particle size scaling
-[P]          Reduce particle size scaling
-[s]          Increase shape size scaling
-[S]          Reduce shape size scaling
-
-[p] [ENTER]  hide/show all particle swarms
-[v] [ENTER]  hide/show all vector arrow fields
-[t] [ENTER]  hide/show all tracer trajectories
-[q] [ENTER]  hide/show all quad surfaces (scalar fields, cross sections etc.)
-[u] [ENTER]  hide/show all triangle surfaces (isosurfaces)
-[s] [ENTER]  hide/show all shapes
-[i] [ENTER]  hide/show all lines
-
-Verbose commands:
-help commands [ENTER] -- list of all verbose commands
-help * [ENTER] where * is a command -- detailed help for a command
-
-```
-
-
-
-##Miscellanious commands:
+###General commands:
 
 ~~~~~~~~~~~~~~~~~~~~~~~~
 quit
@@ -131,6 +49,7 @@ objects : enable object list (stays on screen until disabled)
           (dimmed objects are hidden or not in selected viewport)
 colourmaps : show colourmap list (onlt temporarily shown)
 elements : show geometry elements by id in terminal
+data : show available data sets in selected object
 ~~~~~~~~~~~~~~~~~~~~~~~~
 timestep
 ~~~~~~~~~~~~~~~~~~~~~~~~
@@ -190,7 +109,7 @@ Usage: script filename
 
 filename (string) : path and name of the script file to load
 
-View/camera commands:
+###View/camera commands:
 
 ~~~~~~~~~~~~~~~~~~~~~~~~
 rotate
@@ -342,6 +261,14 @@ Usage: farrclip dist
 
 dist (number) : distance from camera to far clip plane
 ~~~~~~~~~~~~~~~~~~~~~~~~
+zoomclip
+~~~~~~~~~~~~~~~~~~~~~~~~
+Adjust near clip plane relative to current value
+
+Usage: zoomclip multiplier
+
+multiplier (number) : multiply current near clip plane by this value
+~~~~~~~~~~~~~~~~~~~~~~~~
 zerocam
 ~~~~~~~~~~~~~~~~~~~~~~~~
 Set the camera postiion to the origin (for scripting, not generally advisable)
@@ -352,7 +279,7 @@ Reset the camera to the default model view
 ~~~~~~~~~~~~~~~~~~~~~~~~
 camera
 ~~~~~~~~~~~~~~~~~~~~~~~~
-Output camera view as XML for use in model scripts
+Output camera state for use in model scripts
 ~~~~~~~~~~~~~~~~~~~~~~~~
 resize
 ~~~~~~~~~~~~~~~~~~~~~~~~
@@ -387,6 +314,12 @@ Switch between Right-handed and Lef-handed coordinate system
 sort
 ~~~~~~~~~~~~~~~~~~~~~~~~
 Sort geometry on demand (with idle timer)
+
+Usage: sort on/off/timer
+
+on : (default) sort after model rotation
+off : no sorting
+timer : sort after 1.5 second timeout
 ~~~~~~~~~~~~~~~~~~~~~~~~
 rotation
 ~~~~~~~~~~~~~~~~~~~~~~~~
@@ -409,12 +342,15 @@ x (number) : x axis shift
 y (number) : y axis shift
 z (number) : z axis shift
 
-Output commands:
+###Output commands:
 
 ~~~~~~~~~~~~~~~~~~~~~~~~
 image
 ~~~~~~~~~~~~~~~~~~~~~~~~
 Save an image of the current view
+Usage: image [filename]
+
+filename (string) : optional base filename without extension
 ~~~~~~~~~~~~~~~~~~~~~~~~
 images
 ~~~~~~~~~~~~~~~~~~~~~~~~
@@ -449,26 +385,22 @@ Usage: movie endstep
 
 endstep (integer) : last frame timestep
 ~~~~~~~~~~~~~~~~~~~~~~~~
-dump
+export
 ~~~~~~~~~~~~~~~~~~~~~~~~
-Dump object vertices & values to CSV
+Export object data
 
-Usage: dump object_id/object_name
+Usage: export [format] [object_id/object_name]
 
-object_id (integer) : the index of the object to export (see: "list objects")
-object_name (string) : the name of the object to export (see: "list objects")
-~~~~~~~~~~~~~~~~~~~~~~~~
-json
-~~~~~~~~~~~~~~~~~~~~~~~~
-Dump object data to JSON file for viewing in WebGL viewer
-
-Usage: json object_id/object_name
-
+format (string) : json/csv/db (left blank: compressed db)
 object_id (integer) : the index of the object to export (see: "list objects")
 object_name (string) : the name of the object to export (see: "list objects")
 If object ommitted all will be exported
+~~~~~~~~~~~~~~~~~~~~~~~~
+json
+~~~~~~~~~~~~~~~~~~~~~~~~
+Export all settings as json state file that can be reloaded with jsonscript or on command line
 
-Object commands:
+###Object commands:
 
 ~~~~~~~~~~~~~~~~~~~~~~~~
 hide
@@ -527,8 +459,18 @@ Load database or model file
 Usage: file "filename"
 
 filename (string) : the path to the file, quotes optional but necessary if path contains spaces
+~~~~~~~~~~~~~~~~~~~~~~~~
+name
+~~~~~~~~~~~~~~~~~~~~~~~~
+Set object name
 
-Display commands:
+Usage: name object_id/object_name newname
+
+object_id (integer) : the index of the object to delete (see: "list objects")
+object_name (string) : the name of the object to delete (see: "list objects")
+newname (string) : new name to apply
+
+###Display commands:
 
 ~~~~~~~~~~~~~~~~~~~~~~~~
 background
@@ -538,6 +480,8 @@ Set window background colour
 Usage: background value/white/black/grey/invert
 
 value (number [0,1]) : sets to greyscale value with luminosity in range [0,1] where 1.0 is white
+white/black/grey : sets background to specified value
+invert (or omitted value) : inverts current background colour
 ~~~~~~~~~~~~~~~~~~~~~~~~
 alpha
 ~~~~~~~~~~~~~~~~~~~~~~~~
@@ -548,16 +492,13 @@ Usage: alpha value
 value (integer > 1) : sets alpha as integer in range [1,255] where 255 is fully opaque
 value (number [0,1]) : sets alpha as real number in range [0,1] where 1.0 is fully opaque
 ~~~~~~~~~~~~~~~~~~~~~~~~
-opacity
+toggle
 ~~~~~~~~~~~~~~~~~~~~~~~~
-Set object transparency value
+Toggle a boolean property
 
-Usage: opacity object_id/object_name value
+Usage: toogle (property-name)
 
-object_id (integer) : the index of the object (see: "list objects")
-object_name (string) : the name of the object (see: "list objects")
-value (integer > 1) : sets alpha as integer in range [1,255] where 255 is fully opaque
-value (number [0,1]) : sets alpha as real number in range [0,1] where 1.0 is fully opaque
+property-name : name of global property to switch
 ~~~~~~~~~~~~~~~~~~~~~~~~
 axis
 ~~~~~~~~~~~~~~~~~~~~~~~~
@@ -566,27 +507,6 @@ Display/hide the axis legend
 Usage: axis (on/off)
 
 on/off (optional) : show/hide the axis, if omitted switches state
-~~~~~~~~~~~~~~~~~~~~~~~~
-cullface
-~~~~~~~~~~~~~~~~~~~~~~~~
-Switch surface face culling (global setting)
-
-Will not effect objects with cullface set explicitly
-~~~~~~~~~~~~~~~~~~~~~~~~
-wireframe
-~~~~~~~~~~~~~~~~~~~~~~~~
-Switch surface wireframe (global setting)
-
-Will not effect objects with wireframe set explicitly
-~~~~~~~~~~~~~~~~~~~~~~~~
-trianglestrips
-~~~~~~~~~~~~~~~~~~~~~~~~
-Draw quad surfaces with triangle strips
-(Default is on, provides better detail for terrain surfaces)
-~~~~~~~~~~~~~~~~~~~~~~~~
-redraw
-~~~~~~~~~~~~~~~~~~~~~~~~
-Redraw all object data, required after changing some parameters but may be slow
 ~~~~~~~~~~~~~~~~~~~~~~~~
 scaling
 ~~~~~~~~~~~~~~~~~~~~~~~~
@@ -616,21 +536,28 @@ Enable/disable colourmap lock
 When locked, dynamic range colourmaps will keep current values
 when switching between timesteps instead of being re-calibrated
 ~~~~~~~~~~~~~~~~~~~~~~~~
-lighting
-~~~~~~~~~~~~~~~~~~~~~~~~
-Enable/disable lighting for objects that support this setting
-~~~~~~~~~~~~~~~~~~~~~~~~
 colourmap
 ~~~~~~~~~~~~~~~~~~~~~~~~
 Set colourmap on object
 
-Usage: colourmap object_id/object_name [colourmap_id/colourmap_name | "data"]
+Usage: colourmap object_id/object_name [colourmap_id/colourmap_name/"add" | "data"]
 
 object_id (integer) : the index of the object to set (see: "list objects")
 object_name (string) : the name of the object to set (see: "list objects")
 colourmap_id (integer) : the index of the colourmap to apply (see: "list colourmaps")
 colourmap_name (string) : the name of the colourmap to apply (see: "list colourmaps")
+add : add a new colourmap to selected object
 data (string) : data to load into selected object's colourmap
+~~~~~~~~~~~~~~~~~~~~~~~~
+colour
+~~~~~~~~~~~~~~~~~~~~~~~~
+Add a colour value to an object, adds to the colour value array
+
+Usage: colour [object_id/object_name] colourval
+
+object_id (integer) : the index of the object to set (see: "list objects")
+object_name (string) : the name of the object to set (see: "list objects")
+colourval (string) : json [r,g,b(,a)] or hex RRGGBB(AA)
 ~~~~~~~~~~~~~~~~~~~~~~~~
 pointtype
 ~~~~~~~~~~~~~~~~~~~~~~~~
@@ -643,26 +570,6 @@ object_id (integer) : the index of the object to set (see: "list objects")
 object_name (string) : the name of the object to set (see: "list objects")
 type (integer) : Point type [0,3] to apply (gaussian/flat/sphere/highlight sphere)
 up/down : use 'up' or 'down' to switch to the previous/next type in list
-~~~~~~~~~~~~~~~~~~~~~~~~
-glyphquality
-~~~~~~~~~~~~~~~~~~~~~~~~
-Set vector/tracer/shape rendering quality
-
-Usage: glyphquality value
-
-value (integer) : 0=flat, [1-10] increasing quality of 3d glyphs (default 2)
-~~~~~~~~~~~~~~~~~~~~~~~~
-tracerscale
-~~~~~~~~~~~~~~~~~~~~~~~~
-Enable/disable scaled tracers (earlier timesteps = narrower lines)
-~~~~~~~~~~~~~~~~~~~~~~~~
-tracersteps
-~~~~~~~~~~~~~~~~~~~~~~~~
-Limit tracer time-steps to plot
-
-Usage: tracersteps limit
-
-limit (integer) : maximum steps back in time to plot of tracer trajectory
 ~~~~~~~~~~~~~~~~~~~~~~~~
 pointsample
 ~~~~~~~~~~~~~~~~~~~~~~~~
@@ -681,11 +588,12 @@ Usage: border on/off/filled
 
 on : line border around model bounding-box
 off : no border
-filled : filled background bounding box(no value) : switch between possible values
+filled : filled background bounding box
+(no value) : switch between possible values
 ~~~~~~~~~~~~~~~~~~~~~~~~
 title
 ~~~~~~~~~~~~~~~~~~~~~~~~
-Clear title heading
+Set title heading to following text, use double quotes for titles with spaces
 ~~~~~~~~~~~~~~~~~~~~~~~~
 scale
 ~~~~~~~~~~~~~~~~~~~~~~~~
@@ -711,10 +619,64 @@ select
 ~~~~~~~~~~~~~~~~~~~~~~~~
 Select object as the active object
 Used for setting properties of objects
+following commands that take an object id will no longer require one)
 
-Usage: select object_id/object_name
 
-object_id (integer) : the index of the object to select (see: "list objects")
-object_name (string) : the name of the object to select (see: "list objects")
-Leave object parameter empty to clear selection.
+###Miscellanious commands:
 
+~~~~~~~~~~~~~~~~~~~~~~~~
+shaders
+~~~~~~~~~~~~~~~~~~~~~~~~
+Reload shader program files from disk
+~~~~~~~~~~~~~~~~~~~~~~~~
+blend
+~~~~~~~~~~~~~~~~~~~~~~~~
+Select blending type
+
+Usage: blend mode
+
+mode (string) : normal: multiplicative, add: additive, png: premultiplied for png output
+~~~~~~~~~~~~~~~~~~~~~~~~
+props
+~~~~~~~~~~~~~~~~~~~~~~~~
+Print properties on active object or global and view if none selected
+~~~~~~~~~~~~~~~~~~~~~~~~
+defaults
+~~~~~~~~~~~~~~~~~~~~~~~~
+Print all available properties and their default values
+~~~~~~~~~~~~~~~~~~~~~~~~
+test
+~~~~~~~~~~~~~~~~~~~~~~~~
+Create and display some test data, points, lines, quads
+~~~~~~~~~~~~~~~~~~~~~~~~
+voltest
+~~~~~~~~~~~~~~~~~~~~~~~~
+Create and display a test volume dataset
+~~~~~~~~~~~~~~~~~~~~~~~~
+newstep
+~~~~~~~~~~~~~~~~~~~~~~~~
+Add a new timestep after the current one
+~~~~~~~~~~~~~~~~~~~~~~~~
+filter
+~~~~~~~~~~~~~~~~~~~~~~~~
+Set a data filter on selected object
+
+Usage: filter index min max [range]
+
+index (integer) : the index of the data set to filter on (see: "list objects")
+min (number) : the minimum value of the range to filter in or out
+max (number) : the maximum value of the range to filter in or out
+range (literal) : add range keyword for min/max [0,1] on available data range
+                  eg: 0.1-0.9 will filter the lowest and highest 10% of values
+~~~~~~~~~~~~~~~~~~~~~~~~
+filterout
+~~~~~~~~~~~~~~~~~~~~~~~~
+Toggle filters on selected object to filter set data range out or in
+~~~~~~~~~~~~~~~~~~~~~~~~
+clearfilters
+~~~~~~~~~~~~~~~~~~~~~~~~
+Clear filters on selected object
+~~~~~~~~~~~~~~~~~~~~~~~~
+sealevel
+~~~~~~~~~~~~~~~~~~~~~~~~
+Draw a sea level plane at Y=0

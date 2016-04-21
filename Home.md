@@ -1,6 +1,12 @@
-#LavaVu Documentation Wiki
+#LavaVu Documentation
 
-[[Command Reference]]
+[[Introduction]]
+
+[[Commandline Arguments]]
+
+[[Interaction]]
+
+[[Scripting Commands Reference]]
 
 [[Property Reference]]
 
