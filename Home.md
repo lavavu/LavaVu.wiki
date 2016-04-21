@@ -1,6 +1,6 @@
 #LavaVu Documentation
 
-[[Introduction]]
+[Introduction](https://github.com/OKaluza/LavaVu/blob/master/README.md)
 
 [[Commandline Arguments]]
 
