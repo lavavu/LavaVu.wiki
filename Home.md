@@ -4,7 +4,7 @@
 
 [[Commandline Arguments]] lists ways LavaVu can be controlled from the command line.
 
-[[Interaction]] provides moues and keyboard shortcuts for using the viewer interactively.
+[[Interaction]] provides mouse and keyboard shortcuts for using the viewer interactively.
 
 [[Scripting Commands Reference]] lists all scripting commands and their parameters. These can be typed in to the interactive viewer, piped in via stdin or the web interface, supplied as a script file including the default "init.script" which is always run on launch or added to the end of the command line with : *script commands*.
 
