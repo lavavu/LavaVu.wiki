@@ -94,11 +94,21 @@ Display model timesteps in sequence from current timestep to specified timestep
 Usage: play endstep
 
 endstep (integer) : last frame timestep
-If endstep omitted, will loop back to start until 'stop' command entered
+If endstep omitted, will loop continually until 'stop' command entered
 ~~~~~~~~~~~~~~~~~~~~~~~~
 stop
 ~~~~~~~~~~~~~~~~~~~~~~~~
 Stop the looping 'play' command
+
+###Input commands:
+
+~~~~~~~~~~~~~~~~~~~~~~~~
+file
+~~~~~~~~~~~~~~~~~~~~~~~~
+Load database or model file
+Usage: file "filename"
+
+filename (string) : the path to the file, quotes necessary if path contains spaces
 ~~~~~~~~~~~~~~~~~~~~~~~~
 script
 ~~~~~~~~~~~~~~~~~~~~~~~~
@@ -108,6 +118,68 @@ Load a saved script of viewer commands from a file
 Usage: script filename
 
 filename (string) : path and name of the script file to load
+
+###Output commands:
+
+~~~~~~~~~~~~~~~~~~~~~~~~
+image
+~~~~~~~~~~~~~~~~~~~~~~~~
+Save an image of the current view
+Usage: image [filename]
+
+filename (string) : optional base filename without extension
+~~~~~~~~~~~~~~~~~~~~~~~~
+images
+~~~~~~~~~~~~~~~~~~~~~~~~
+Write images in sequence from current timestep to specified timestep
+
+Usage: images endstep
+
+endstep (integer) : last frame timestep
+~~~~~~~~~~~~~~~~~~~~~~~~
+outwidth
+~~~~~~~~~~~~~~~~~~~~~~~~
+Set output image width (height calculated to match window aspect)
+
+Usage: outwidth value
+
+value (integer) : width in pixels for output images
+~~~~~~~~~~~~~~~~~~~~~~~~
+outheight
+~~~~~~~~~~~~~~~~~~~~~~~~
+Set output image height
+
+Usage: outheight value
+
+value (integer) : height in pixels for output images
+~~~~~~~~~~~~~~~~~~~~~~~~
+movie
+~~~~~~~~~~~~~~~~~~~~~~~~
+Encode video of model running from current timestep to specified timestep
+(Requires libavcodec)
+
+Usage: movie endstep
+
+endstep (integer) : last frame timestep
+~~~~~~~~~~~~~~~~~~~~~~~~
+export
+~~~~~~~~~~~~~~~~~~~~~~~~
+Export object data
+
+Usage: export [format] [object_id/object_name]
+
+format (string) : json/csv/db (left blank: compressed db)
+object_id (integer) : the index of the object to export (see: "list objects")
+object_name (string) : the name of the object to export (see: "list objects")
+If object ommitted all will be exported
+~~~~~~~~~~~~~~~~~~~~~~~~
+state
+~~~~~~~~~~~~~~~~~~~~~~~~
+Export all settings as json state file that can be reloaded later
+
+Usage: state ["filename"]
+
+file (string) : name of file to import (default: state.json)
 
 ###View/camera commands:
 
@@ -342,64 +414,6 @@ x (number) : x axis shift
 y (number) : y axis shift
 z (number) : z axis shift
 
-###Output commands:
-
-~~~~~~~~~~~~~~~~~~~~~~~~
-image
-~~~~~~~~~~~~~~~~~~~~~~~~
-Save an image of the current view
-Usage: image [filename]
-
-filename (string) : optional base filename without extension
-~~~~~~~~~~~~~~~~~~~~~~~~
-images
-~~~~~~~~~~~~~~~~~~~~~~~~
-Write images in sequence from current timestep to specified timestep
-
-Usage: images endstep
-
-endstep (integer) : last frame timestep
-~~~~~~~~~~~~~~~~~~~~~~~~
-outwidth
-~~~~~~~~~~~~~~~~~~~~~~~~
-Set output image width (height calculated to match window aspect)
-
-Usage: outwidth value
-
-value (integer) : width in pixels for output images
-~~~~~~~~~~~~~~~~~~~~~~~~
-outheight
-~~~~~~~~~~~~~~~~~~~~~~~~
-Set output image height
-
-Usage: outheight value
-
-value (integer) : height in pixels for output images
-~~~~~~~~~~~~~~~~~~~~~~~~
-movie
-~~~~~~~~~~~~~~~~~~~~~~~~
-Encode video of model running from current timestep to specified timestep
-(Requires libavcodec)
-
-Usage: movie endstep
-
-endstep (integer) : last frame timestep
-~~~~~~~~~~~~~~~~~~~~~~~~
-export
-~~~~~~~~~~~~~~~~~~~~~~~~
-Export object data
-
-Usage: export [format] [object_id/object_name]
-
-format (string) : json/csv/db (left blank: compressed db)
-object_id (integer) : the index of the object to export (see: "list objects")
-object_name (string) : the name of the object to export (see: "list objects")
-If object ommitted all will be exported
-~~~~~~~~~~~~~~~~~~~~~~~~
-json
-~~~~~~~~~~~~~~~~~~~~~~~~
-Export all settings as json state file that can be reloaded with jsonscript or on command line
-
 ###Object commands:
 
 ~~~~~~~~~~~~~~~~~~~~~~~~
@@ -416,7 +430,8 @@ Usage: hide/show geometry_type id
 
 geometry_type : points/labels/vectors/tracers/triangles/quads/shapes/lines
 id (integer, optional) : id of geometry to hide/show
-eg: 'hide points' will hide all point data
+eg: 'hide points' will hide all objects containing point data
+note: 'hide all' will hide all objects
 ~~~~~~~~~~~~~~~~~~~~~~~~
 show
 ~~~~~~~~~~~~~~~~~~~~~~~~
@@ -431,7 +446,8 @@ Usage: hide/show geometry_type id
 
 geometry_type : points/labels/vectors/tracers/triangles/quads/shapes/lines
 id (integer, optional) : id of geometry to hide/show
-eg: 'hide points' will hide all point data
+eg: 'hide points' will hide all objects containing point data
+note: 'hide all' will hide all objects
 ~~~~~~~~~~~~~~~~~~~~~~~~
 delete
 ~~~~~~~~~~~~~~~~~~~~~~~~
@@ -452,13 +468,6 @@ Usage: load object_id/object_name
 
 object_id (integer) : the index of the object to load (see: "list objects")
 object_name (string) : the name of the object to load (see: "list objects")
-~~~~~~~~~~~~~~~~~~~~~~~~
-file
-~~~~~~~~~~~~~~~~~~~~~~~~
-Load database or model file
-Usage: file "filename"
-
-filename (string) : the path to the file, quotes optional but necessary if path contains spaces
 ~~~~~~~~~~~~~~~~~~~~~~~~
 name
 ~~~~~~~~~~~~~~~~~~~~~~~~
@@ -680,3 +689,78 @@ Clear filters on selected object
 sealevel
 ~~~~~~~~~~~~~~~~~~~~~~~~
 Draw a sea level plane at Y=0
+~~~~~~~~~~~~~~~~~~~~~~~~
+cache
+~~~~~~~~~~~~~~~~~~~~~~~~
+Set the timestep cache size
+When cache enabled, timestep data will be loaded into memory for faster access
+(currently any size > 0 attempts to cache all steps)
+
+Usage: cache size
+
+size (integer) : number of timesteps, 0 to disable
+~~~~~~~~~~~~~~~~~~~~~~~~
+noload
+~~~~~~~~~~~~~~~~~~~~~~~~
+Disable initial loading of object data from database
+When set only object names will be loaded, use the "load" command to
+subsequently load selected object data
+
+~~~~~~~~~~~~~~~~~~~~~~~~
+verbose
+~~~~~~~~~~~~~~~~~~~~~~~~
+Switch verbose output mode on/off
+
+Usage: verbose [off]
+~~~~~~~~~~~~~~~~~~~~~~~~
+pngalpha
+~~~~~~~~~~~~~~~~~~~~~~~~
+Toggle transparent png output
+~~~~~~~~~~~~~~~~~~~~~~~~
+swapyz
+~~~~~~~~~~~~~~~~~~~~~~~~
+Set imported model y/z axis swap
+~~~~~~~~~~~~~~~~~~~~~~~~
+trisplit
+~~~~~~~~~~~~~~~~~~~~~~~~
+Set imported model triangle subdivision level
+~~~~~~~~~~~~~~~~~~~~~~~~
+globalcam
+~~~~~~~~~~~~~~~~~~~~~~~~
+Toggle global camera for all models (default is separate cam for each)
+~~~~~~~~~~~~~~~~~~~~~~~~
+localshaders
+~~~~~~~~~~~~~~~~~~~~~~~~
+Toggle loading shaders from working directory
+~~~~~~~~~~~~~~~~~~~~~~~~
+pointspheres
+~~~~~~~~~~~~~~~~~~~~~~~~
+Toggle rendering points as triangulated spheres
+~~~~~~~~~~~~~~~~~~~~~~~~
+volchannels
+~~~~~~~~~~~~~~~~~~~~~~~~
+Set volume rendering channels 1 (luminance) 3/4 (rgba)
+~~~~~~~~~~~~~~~~~~~~~~~~
+volres
+~~~~~~~~~~~~~~~~~~~~~~~~
+Set volume rendering data voxel resolution X Y Z
+~~~~~~~~~~~~~~~~~~~~~~~~
+volmin
+~~~~~~~~~~~~~~~~~~~~~~~~
+Set volume rendering min bound X Y Z
+~~~~~~~~~~~~~~~~~~~~~~~~
+volmax
+~~~~~~~~~~~~~~~~~~~~~~~~
+Set volume rendering max bound X Y Z
+~~~~~~~~~~~~~~~~~~~~~~~~
+inscale
+~~~~~~~~~~~~~~~~~~~~~~~~
+Set scaling of input data X Y Z
+~~~~~~~~~~~~~~~~~~~~~~~~
+volsubsample
+~~~~~~~~~~~~~~~~~~~~~~~~
+Set volume subsampling X Y Z
+~~~~~~~~~~~~~~~~~~~~~~~~
+createvolume
+~~~~~~~~~~~~~~~~~~~~~~~~
+Create a static volume object which will receive all following volumes as timesteps

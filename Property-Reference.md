@@ -76,6 +76,11 @@ Renders surfaces as flat shaded, lines/vectors as 2d, faster but no 3d or lighti
 type: boolean, default:  true  
 Set to false to disable depth test when drawing object so always drawn regardless of 3d position  
 
+**colourmap**
+*Applies to: object* :  
+type: integer, default:  -1  
+id of the colourmap used  
+
 **opacity**
 *Applies to: object* :  
 type: real [0,1], default:  1.0  
@@ -540,4 +545,9 @@ Turn on to keep all volumes in GPU memory between timesteps
 *Applies to: global* :  
 type: boolean, default:  false  
 Turn on to automatically add and switch to a new timestep after loading a data file  
+
+**hideall**
+*Applies to: global* :  
+type: boolean, default:  false  
+Turn on to set initial state of all loaded objects to hidden  
 
