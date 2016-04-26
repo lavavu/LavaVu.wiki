@@ -54,6 +54,7 @@ Colour properties can be specified by html style strings, [X11 colour names](htt
 |*wireframe*     |boolean   |false         |Render object surfaces as wireframe|
 |*flat*          |boolean   |false         |Renders surfaces as flat shaded, lines/vectors as 2d, faster but no 3d or lighting|
 |*depthtest*     |boolean   |true          |Set to false to disable depth test when drawing object so always drawn regardless of 3d position|
+|*colour*        |colour    |{0, 0, 0, 255}|Object colour RGB(A)|
 |*colourmap*     |integer   |-1            |id of the colourmap used|
 |*opacity*       |real [0,1]|1.0           |Opacity of object where 0 is transparent and 1 is opaque|
 |*brightness*    |real [-1,1]|0.0           |Brightness of object from -1 (full dark) to 0 (default) to 1 (full light)|
@@ -102,7 +103,6 @@ Colour properties can be specified by html style strings, [X11 colour names](htt
 |*samples*       |integer   |256           |Number of samples to take per ray cast, higher = better quality, slower|
 |*density*       |real      |5.0           |Density multiplier for volume data|
 |*isovalue*      |real      |0.0           |Isovalue for dynamic isosurface|
-|*colour*        |colour    |{220, 220, 200, 255}|RGBA colour for isosurface|
 |*isoalpha*      |real [0,1]|1.0           |Transparency value for isosurface|
 |*isosmooth*     |real      |0.1           |Isosurface smoothing factor for normal calculation|
 |*isowalls*      |boolean   |true          |Connect isosurface enclosed area with walls|
