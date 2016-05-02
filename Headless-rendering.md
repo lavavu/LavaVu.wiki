@@ -17,20 +17,20 @@ If only an old or single-core version of Mesa is enabled you can build one fairl
 
 Here are my steps from installing dependencies/building on an Ubuntu system here for reference
 
-* Install dependencies
+Install dependencies
 
     sudo apt-get install autoconf scons libedit-dev llvm-dev 
 
-* Download and extract
+Download and extract
 
     wget ftp://ftp.freedesktop.org/pub/mesa/11.0.7/mesa-11.0.7.tar.gz
     tar xvf mesa-11.0.7.tar.gz
     cd mesa-11.0.7
 
-* Builds our own libGL that works with X11/glx apps
+Builds our own libGL that works with X11/glx apps
 
     scons build=release libgl-xlib
 
-* Must be linked in directly when building LavaVu, eg:
+Must be linked in directly when building LavaVu, eg:
 
-  make -j4 TIFF=1 PNG=1 LIBDIR=$HOME/mesa-11.0.4/build/linux-x86_64/gallium/targets/libgl-xlib/
+    make -j4 TIFF=1 PNG=1 LIBDIR=$HOME/mesa-11.0.4/build/linux-x86_64/gallium/targets/libgl-xlib/
