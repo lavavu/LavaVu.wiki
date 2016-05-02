@@ -2,6 +2,8 @@
 
 [Introduction](https://github.com/OKaluza/LavaVu/blob/master/README.md)
 
+[[Compiling Installing]] building the software from source
+
 [[Commandline Arguments]] lists ways LavaVu can be controlled from the command line.
 
 [[Interaction]] provides mouse and keyboard shortcuts for using the viewer interactively.
