@@ -1,4 +1,10 @@
 #Compiling LavaVu
+
+##Dependencies
+OpenGL: make sure you have up to date graphics drivers with development headers installed
+
+Other dependencies are included or optional so shouldn't require installation
+
 ##Basic release build
 
     make -j4
@@ -12,11 +18,15 @@ It can be run with
 
 *PNG=1*
 
-* Build with PNG image output support (requires libpng)
+* Build with PNG image read/write support (requires libpng)
+
+*TIFF=1*
+
+* Build with TIFF image read/write support (requires libtiff)
 
 *VIDEO=1* 
 
-* Build with MP4 video output support (requires libavcodec,libavformat,libavutil (ffmpeg))
+* Build with MP4 video output support (requires libavcodec,libavformat,libavutil from ffmpeg/libav)
 
 *CONFIG=debug* 
 
