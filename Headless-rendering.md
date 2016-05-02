@@ -15,9 +15,10 @@ If limited to a machine without graphics hardware: in order to gain the fastest 
 
 If only an old or single-core version of Mesa is enabled you can build one fairly easily
 
-Here are my steps from installing dependencies/building on an Ubuntu system here for reference
+Here are my steps from installing dependencies/building on an Ubuntu system for reference
+(see also: http://www.mesa3d.org/install.html)
 
-Install dependencies
+Install dependencies (probably missing some here, see link above)
 
     sudo apt-get install autoconf scons libedit-dev llvm-dev 
 
@@ -33,4 +34,4 @@ Builds our own libGL that works with X11/glx apps
 
 Must be linked in directly when building LavaVu, eg:
 
-    make -j4 TIFF=1 PNG=1 LIBDIR=$HOME/mesa-11.0.4/build/linux-x86_64/gallium/targets/libgl-xlib/
+    make -j4 LIBDIR=$HOME/mesa-11.0.7/build/linux-x86_64/gallium/targets/libgl-xlib/
