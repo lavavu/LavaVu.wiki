@@ -1,3 +1,4 @@
+
 ##Property reference
 
 
@@ -13,13 +14,18 @@
 |*name*          |string    |""            |Name of object|
 |*visible*       |boolean   |true          |Set to false to hide object|
 |*static*        |boolean   |false         |Set to true if object remains static regardless of timestep|
+|*geometry*      |string    |"points"      |Geometry type to load when adding new data|
 |*lit*           |boolean   |true          |Apply lighting to object|
 |*cullface*      |boolean   |false         |Cull back facing polygons of object surfaces|
 |*wireframe*     |boolean   |false         |Render object surfaces as wireframe|
 |*flat*          |boolean   |false         |Renders surfaces as flat shaded, lines/vectors as 2d, faster but no 3d or lighting|
 |*depthtest*     |boolean   |true          |Set to false to disable depth test when drawing object so always drawn regardless of 3d position|
+|*geomwidth*     |integer   |0             |width override for geometry|
+|*geomheight*    |integer   |0             |height override for geometry|
+|*geomdepth*     |integer   |0             |depth override for geometry|
 |*colour*        |colour    |{0, 0, 0, 255}|Object colour RGB(A)|
-|*colourmap*     |integer   |-1            |id of the colourmap used|
+|*colourmap*     |integer   |-1            |id of the colourmap to use|
+|*opacitymap*    |integer   |-1            |id of opacity colourmap to use|
 |*opacity*       |real [0,1]|1.0           |Opacity of object where 0 is transparent and 1 is opaque|
 |*brightness*    |real [-1,1]|0.0           |Brightness of object from -1 (full dark) to 0 (default) to 1 (full light)|
 |*contrast*      |real [0,2]|1.0           |Contrast of object from 0 (none, grey) to 2 (max)|
@@ -29,10 +35,10 @@
 |*specular*      |real [0,1]|0.0           |Sepcular highlight lighting level (spot highlights)|
 |*clip*          |boolean   |true          |Allow object to be clipped|
 |*xmin*          |real [0,1]|-FLT_MAX      |Object clipping, minimum x|
-|*ymin*          |real [0,1]|-FLT_MAX      |Object clipping, maximum x|
-|*zmin*          |real [0,1]|-FLT_MAX      |Object clipping, minimum y|
-|*xmax*          |real [0,1]|FLT_MAX       |Object clipping, maximum y|
-|*ymax*          |real [0,1]|FLT_MAX       |Object clipping, minimum z|
+|*ymin*          |real [0,1]|-FLT_MAX      |Object clipping, maximum y|
+|*zmin*          |real [0,1]|-FLT_MAX      |Object clipping, minimum z|
+|*xmax*          |real [0,1]|FLT_MAX       |Object clipping, maximum x|
+|*ymax*          |real [0,1]|FLT_MAX       |Object clipping, maximum y|
 |*zmax*          |real [0,1]|FLT_MAX       |Object clipping, maximum z|
 |*glyphs*        |integer [0,n]|2             |Glyph quality 0=none, 1=low, higher=increasing triangulation detail (arrows/shapes etc)|
 |*scaling*       |real      |1.0           |Object scaling factor|
@@ -92,9 +98,9 @@
 ###object(shape)
 | **Property**     | Type       | Default        | Description                               |
 | ---------------- | ---------- | -------------- | ----------------------------------------- |
-|*width*         |real      |FLT_MIN       |Shape width scaling factor|
-|*height*        |real      |FLT_MIN       |Shape height scaling factor|
-|*length*        |real      |FLT_MIN       |Shape length scaling factor|
+|*shapewidth*    |real      |FLT_MIN       |Shape width scaling factor|
+|*shapeheight*   |real      |FLT_MIN       |Shape height scaling factor|
+|*shapelength*   |real      |FLT_MIN       |Shape length scaling factor|
 |*shape*         |integer   |0             |Shape type: 0=ellipsoid, 1=cuboid|
 |*scaleshapes*   |real      |1.0           |Shape scaling multiplier, applies to all shape objects|
 
@@ -155,3 +161,5 @@
 |*cachevolumes*  |boolean   |false         |Turn on to keep all volumes in GPU memory between timesteps|
 |*filestep*      |boolean   |false         |Turn on to automatically add and switch to a new timestep after loading a data file|
 |*hideall*       |boolean   |false         |Turn on to set initial state of all loaded objects to hidden|
+|*renderserver*  |boolean   |false         |Set to enable image serving to browser|
+|*background*    |colour    |{0, 0, 0, 255}|Background colour RGB(A)|

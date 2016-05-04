@@ -21,6 +21,16 @@ Usage: repeat history count (animate)
 
 count (integer) : repeat every command in history buffer count times
 ~~~~~~~~~~~~~~~~~~~~~~~~
+animate
+~~~~~~~~~~~~~~~~~~~~~~~~
+Update display between each command
+
+Usage: animate rate
+
+rate (integer) : animation timer to fire every (rate) msec, default 50
+When on if multiple commands are issued the frame is re-rendered at set framerate
+When off all commands will be processed before the display is updated
+~~~~~~~~~~~~~~~~~~~~~~~~
 history
 ~~~~~~~~~~~~~~~~~~~~~~~~
 Write command history to output (eg: terminal)Usage: history [filename]
@@ -82,23 +92,16 @@ down : switch to next model if available
 reload
 ~~~~~~~~~~~~~~~~~~~~~~~~
 Reload all data of current model/timestep from database
+(If no database, will still reload window)
 ~~~~~~~~~~~~~~~~~~~~~~~~
-next
+clear
 ~~~~~~~~~~~~~~~~~~~~~~~~
-Go to next timestep in sequence
-~~~~~~~~~~~~~~~~~~~~~~~~
-play
-~~~~~~~~~~~~~~~~~~~~~~~~
-Display model timesteps in sequence from current timestep to specified timestep
+Clear all data of current model/timestep
 
-Usage: play endstep
+Usage: clear [objects]
 
-endstep (integer) : last frame timestep
-If endstep omitted, will loop continually until 'stop' command entered
-~~~~~~~~~~~~~~~~~~~~~~~~
-stop
-~~~~~~~~~~~~~~~~~~~~~~~~
-Stop the looping 'play' command
+objects : optionally clear all object entries
+          (if omitted, only the objects geometry data is cleared)
 
 ###Input commands:
 
@@ -181,7 +184,7 @@ Usage: state ["filename"]
 
 file (string) : name of file to import (default: state.json)
 
-###View/camera commands:
+###View/Camera commands:
 
 ~~~~~~~~~~~~~~~~~~~~~~~~
 rotate
@@ -469,6 +472,38 @@ Usage: load object_id/object_name
 object_id (integer) : the index of the object to load (see: "list objects")
 object_name (string) : the name of the object to load (see: "list objects")
 ~~~~~~~~~~~~~~~~~~~~~~~~
+select
+~~~~~~~~~~~~~~~~~~~~~~~~
+Select object as the active object
+Used for setting properties of objects
+following commands that take an object id will no longer require one)
+
+Usage: select object_id/object_name
+
+object_id (integer) : the index of the object to select (see: "list objects")
+object_name (string) : the name of the object to select (see: "list objects")
+Leave object parameter empty to clear selection.
+~~~~~~~~~~~~~~~~~~~~~~~~
+add
+~~~~~~~~~~~~~~~~~~~~~~~~
+Add a new object and select as the active object
+
+Usage: add [object_nam] [data_type]
+
+object_name (string) : optional name of the object to add
+data_type (string) : optional name of the default data type
+(points/labels/vectors/tracers/triangles/quads/shapes/lines)
+~~~~~~~~~~~~~~~~~~~~~~~~
+read
+~~~~~~~~~~~~~~~~~~~~~~~~
+Read data into selected object, appends to specified data array
+
+Usage: data type
+
+type (string) : data type to load vertices/vectors/normals/values/colours
+Before using this command, store the data a json array in a property of same name
+
+~~~~~~~~~~~~~~~~~~~~~~~~
 name
 ~~~~~~~~~~~~~~~~~~~~~~~~
 Set object name
@@ -478,6 +513,58 @@ Usage: name object_id/object_name newname
 object_id (integer) : the index of the object to delete (see: "list objects")
 object_name (string) : the name of the object to delete (see: "list objects")
 newname (string) : new name to apply
+~~~~~~~~~~~~~~~~~~~~~~~~
+vertex
+~~~~~~~~~~~~~~~~~~~~~~~~
+Add a vertex to selected object, appends to vertex array
+
+Usage: vertex x y z
+
+x (number) : vertex X coord
+y (number) : vertex Y coord
+z (number) : vertex Z coord
+
+(minX/Y/Z or maxX/Y/Z can be used in place of number for model bounding box edges)
+~~~~~~~~~~~~~~~~~~~~~~~~
+normal
+~~~~~~~~~~~~~~~~~~~~~~~~
+Add a normal to selected object, appends to normal array
+
+Usage: normal x y z
+
+x (number) : normal X coord
+y (number) : normal Y coord
+z (number) : normal Z coord
+
+(minX/Y/Z or maxX/Y/Z can be used in place of number for model bounding box edges)
+~~~~~~~~~~~~~~~~~~~~~~~~
+vector
+~~~~~~~~~~~~~~~~~~~~~~~~
+Add a vector to selected object, appends to vector array
+
+Usage: vector x y z
+
+x (number) : vector X coord
+y (number) : vector Y coord
+z (number) : vector Z coord
+
+(minX/Y/Z or maxX/Y/Z can be used in place of number for model bounding box edges)
+~~~~~~~~~~~~~~~~~~~~~~~~
+value
+~~~~~~~~~~~~~~~~~~~~~~~~
+Add a float value to selected object, appends to value array
+
+Usage: value val
+
+val (number) : value to append
+~~~~~~~~~~~~~~~~~~~~~~~~
+colour
+~~~~~~~~~~~~~~~~~~~~~~~~
+Add a colour value to selected object, appends to colour value array
+
+Usage: colour colourval
+
+colourval (string) : json [r,g,b(,a)] or hex RRGGBB(AA)
 
 ###Display commands:
 
@@ -500,14 +587,6 @@ Usage: alpha value
 
 value (integer > 1) : sets alpha as integer in range [1,255] where 255 is fully opaque
 value (number [0,1]) : sets alpha as real number in range [0,1] where 1.0 is fully opaque
-~~~~~~~~~~~~~~~~~~~~~~~~
-toggle
-~~~~~~~~~~~~~~~~~~~~~~~~
-Toggle a boolean property
-
-Usage: toogle (property-name)
-
-property-name : name of global property to switch
 ~~~~~~~~~~~~~~~~~~~~~~~~
 axis
 ~~~~~~~~~~~~~~~~~~~~~~~~
@@ -545,6 +624,9 @@ Enable/disable colourmap lock
 When locked, dynamic range colourmaps will keep current values
 when switching between timesteps instead of being re-calibrated
 ~~~~~~~~~~~~~~~~~~~~~~~~
+lighting
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~
 colourmap
 ~~~~~~~~~~~~~~~~~~~~~~~~
 Set colourmap on object
@@ -557,16 +639,6 @@ colourmap_id (integer) : the index of the colourmap to apply (see: "list colourm
 colourmap_name (string) : the name of the colourmap to apply (see: "list colourmaps")
 add : add a new colourmap to selected object
 data (string) : data to load into selected object's colourmap
-~~~~~~~~~~~~~~~~~~~~~~~~
-colour
-~~~~~~~~~~~~~~~~~~~~~~~~
-Add a colour value to an object, adds to the colour value array
-
-Usage: colour [object_id/object_name] colourval
-
-object_id (integer) : the index of the object to set (see: "list objects")
-object_name (string) : the name of the object to set (see: "list objects")
-colourval (string) : json [r,g,b(,a)] or hex RRGGBB(AA)
 ~~~~~~~~~~~~~~~~~~~~~~~~
 pointtype
 ~~~~~~~~~~~~~~~~~~~~~~~~
@@ -623,13 +695,34 @@ Usage: scale object_id/object_name value/up/down
 object_id (integer) : the index of the object to set (see: "list objects")
 object_name (string) : the name of the object to set (see: "list objects")
 value (number) or 'up/down' : scaling value or use 'up' or 'down' to reduce/increase scaling
-~~~~~~~~~~~~~~~~~~~~~~~~
-select
-~~~~~~~~~~~~~~~~~~~~~~~~
-Select object as the active object
-Used for setting properties of objects
-following commands that take an object id will no longer require one)
 
+###Scripting commands:
+
+~~~~~~~~~~~~~~~~~~~~~~~~
+next
+~~~~~~~~~~~~~~~~~~~~~~~~
+Go to next timestep in sequence
+~~~~~~~~~~~~~~~~~~~~~~~~
+play
+~~~~~~~~~~~~~~~~~~~~~~~~
+Display model timesteps in sequence from current timestep to specified timestep
+
+Usage: play endstep
+
+endstep (integer) : last frame timestep
+If endstep omitted, will loop continually until 'stop' command entered
+~~~~~~~~~~~~~~~~~~~~~~~~
+stop
+~~~~~~~~~~~~~~~~~~~~~~~~
+Stop the looping 'play' command
+~~~~~~~~~~~~~~~~~~~~~~~~
+open
+~~~~~~~~~~~~~~~~~~~~~~~~
+Open the viewer window if not already done, for use in scripts
+~~~~~~~~~~~~~~~~~~~~~~~~
+interactive
+~~~~~~~~~~~~~~~~~~~~~~~~
+Switch to interactive mode, for use in scripts
 
 ###Miscellanious commands:
 
@@ -686,10 +779,6 @@ clearfilters
 ~~~~~~~~~~~~~~~~~~~~~~~~
 Clear filters on selected object
 ~~~~~~~~~~~~~~~~~~~~~~~~
-sealevel
-~~~~~~~~~~~~~~~~~~~~~~~~
-Draw a sea level plane at Y=0
-~~~~~~~~~~~~~~~~~~~~~~~~
 cache
 ~~~~~~~~~~~~~~~~~~~~~~~~
 Set the timestep cache size
@@ -736,6 +825,14 @@ Toggle loading shaders from working directory
 pointspheres
 ~~~~~~~~~~~~~~~~~~~~~~~~
 Toggle rendering points as triangulated spheres
+~~~~~~~~~~~~~~~~~~~~~~~~
+toggle
+~~~~~~~~~~~~~~~~~~~~~~~~
+Toggle a boolean property
+
+Usage: toogle (property-name)
+
+property-name : name of global property to switch
 ~~~~~~~~~~~~~~~~~~~~~~~~
 volchannels
 ~~~~~~~~~~~~~~~~~~~~~~~~
