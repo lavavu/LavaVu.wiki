@@ -59,7 +59,7 @@ objects : enable object list (stays on screen until disabled)
           (dimmed objects are hidden or not in selected viewport)
 colourmaps : show colourmap list (onlt temporarily shown)
 elements : show geometry elements by id in terminal
-data : show available data sets in selected object
+data : show available data sets in selected object or all
 ~~~~~~~~~~~~~~~~~~~~~~~~
 timestep
 ~~~~~~~~~~~~~~~~~~~~~~~~
@@ -169,10 +169,10 @@ export
 ~~~~~~~~~~~~~~~~~~~~~~~~
 Export object data
 
-Usage: export [format] [object_id/object_name]
+Usage: export [format] [object]
 
 format (string) : json/csv/db (left blank: compressed db)
-object_id (integer) : the index of the object to export (see: "list objects")
+object (integer/string) : the index or name of the object to export (see: "list objects")
 object_name (string) : the name of the object to export (see: "list objects")
 If object ommitted all will be exported
 ~~~~~~~~~~~~~~~~~~~~~~~~
@@ -424,10 +424,9 @@ hide
 ~~~~~~~~~~~~~~~~~~~~~~~~
 Hide/show objects/geometry types
 
-Usage: hide/show object_id/object_name
+Usage: hide/show object
 
-object_id (integer) : the index of the object to hide/show (see: "list objects")
-object_name (string) : the name of the object to hide/show (see: "list objects")
+object (integer/string) : the index or name of the object to hide/show (see: "list objects")
 
 Usage: hide/show geometry_type id
 
@@ -440,10 +439,9 @@ show
 ~~~~~~~~~~~~~~~~~~~~~~~~
 Hide/show objects/geometry types
 
-Usage: hide/show object_id/object_name
+Usage: hide/show object
 
-object_id (integer) : the index of the object to hide/show (see: "list objects")
-object_name (string) : the name of the object to hide/show (see: "list objects")
+object (integer/string) : the index or name of the object to hide/show (see: "list objects")
 
 Usage: hide/show geometry_type id
 
@@ -454,23 +452,19 @@ note: 'hide all' will hide all objects
 ~~~~~~~~~~~~~~~~~~~~~~~~
 delete
 ~~~~~~~~~~~~~~~~~~~~~~~~
-Delete objects from database
-WARNING: This is irreversable! Backup your database before using!
+Delete objects
+Usage: delete object
 
-Usage: delete object_id/object_name
-
-object_id (integer) : the index of the object to delete (see: "list objects")
-object_name (string) : the name of the object to delete (see: "list objects")
+object (integer/string) : the index or name of the object to delete (see: "list objects")
 ~~~~~~~~~~~~~~~~~~~~~~~~
 load
 ~~~~~~~~~~~~~~~~~~~~~~~~
 Load objects from database
 Used when running with deferred loading (-N command line switch)
 
-Usage: load object_id/object_name
+Usage: load object
 
-object_id (integer) : the index of the object to load (see: "list objects")
-object_name (string) : the name of the object to load (see: "list objects")
+object (integer/string) : the index or name of the object to load (see: "list objects")
 ~~~~~~~~~~~~~~~~~~~~~~~~
 select
 ~~~~~~~~~~~~~~~~~~~~~~~~
@@ -478,10 +472,9 @@ Select object as the active object
 Used for setting properties of objects
 following commands that take an object id will no longer require one)
 
-Usage: select object_id/object_name
+Usage: select object
 
-object_id (integer) : the index of the object to select (see: "list objects")
-object_name (string) : the name of the object to select (see: "list objects")
+object (integer/string) : the index or name of the object to select (see: "list objects")
 Leave object parameter empty to clear selection.
 ~~~~~~~~~~~~~~~~~~~~~~~~
 add
@@ -508,10 +501,9 @@ name
 ~~~~~~~~~~~~~~~~~~~~~~~~
 Set object name
 
-Usage: name object_id/object_name newname
+Usage: name object newname
 
-object_id (integer) : the index of the object to delete (see: "list objects")
-object_name (string) : the name of the object to delete (see: "list objects")
+object (integer/string) : the index or name of the object to rename (see: "list objects")
 newname (string) : new name to apply
 ~~~~~~~~~~~~~~~~~~~~~~~~
 vertex
@@ -624,19 +616,14 @@ Enable/disable colourmap lock
 When locked, dynamic range colourmaps will keep current values
 when switching between timesteps instead of being re-calibrated
 ~~~~~~~~~~~~~~~~~~~~~~~~
-lighting
-~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~~~~~~~~~~~~~~
 colourmap
 ~~~~~~~~~~~~~~~~~~~~~~~~
 Set colourmap on object
 
-Usage: colourmap object_id/object_name [colourmap_id/colourmap_name/"add" | "data"]
+Usage: colourmap object [colourmap / "add" | "data"]
 
-object_id (integer) : the index of the object to set (see: "list objects")
-object_name (string) : the name of the object to set (see: "list objects")
-colourmap_id (integer) : the index of the colourmap to apply (see: "list colourmaps")
-colourmap_name (string) : the name of the colourmap to apply (see: "list colourmaps")
+object (integer/string) : the index or name of the object to set (see: "list objects")
+colourmap (integer/string) : the index or name of the colourmap to apply (see: "list colourmaps")
 add : add a new colourmap to selected object
 data (string) : data to load into selected object's colourmap
 ~~~~~~~~~~~~~~~~~~~~~~~~
@@ -644,11 +631,10 @@ pointtype
 ~~~~~~~~~~~~~~~~~~~~~~~~
 Set point-rendering type on object
 
-Usage: pointtype all/object_id/object_name type/up/down
+Usage: pointtype all/object type/up/down
 
 all : use 'all' to set the global default point type
-object_id (integer) : the index of the object to set (see: "list objects")
-object_name (string) : the name of the object to set (see: "list objects")
+object (integer/string) : the index or name of the object to set (see: "list objects")
 type (integer) : Point type [0,3] to apply (gaussian/flat/sphere/highlight sphere)
 up/down : use 'up' or 'down' to switch to the previous/next type in list
 ~~~~~~~~~~~~~~~~~~~~~~~~
@@ -690,10 +676,9 @@ Usage: scale geometry_type value/up/down
 geometry_type : points/vectors/tracers/shapes
 value (number) or 'up/down' : scaling value or use 'up' or 'down' to reduce/increase scaling
 
-Usage: scale object_id/object_name value/up/down
+Usage: scale object value/up/down
 
-object_id (integer) : the index of the object to set (see: "list objects")
-object_name (string) : the name of the object to set (see: "list objects")
+object (integer/string) : the index or name of the object to scale (see: "list objects")
 value (number) or 'up/down' : scaling value or use 'up' or 'down' to reduce/increase scaling
 
 ###Scripting commands:
