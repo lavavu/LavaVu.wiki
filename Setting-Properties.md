@@ -45,7 +45,7 @@ To update the properties of an existing object, replace the properties with a ne
 
     fig.properties = fig.properties.update({"title" : "New Title"})
 
-NB: Directly editing dict properties on objects/figures will not work as it the update to LavaVu is only triggered when the entire properties dict is set to a new value:
+NB: Directly editing dict properties on objects/figures will not work as the update to LavaVu is only triggered when the entire properties dict is set to a new value:
 
     fig.properties["title"] = "New Title"
     fig.show() #Title will not be updated as we don't know it has been changed
