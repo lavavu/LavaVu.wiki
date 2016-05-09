@@ -2,6 +2,7 @@
 ##Scripting command reference
 
 
+---
 ###General commands:
 
 
@@ -31,8 +32,8 @@
 > **Usage:** animate rate
 
 > rate (integer) : animation timer to fire every (rate) msec (default: 50)  
-> When on if multiple commands are issued the frame is re-rendered at set framerate  
-> When off all commands will be processed before the display is updated  
+> When on, if multiple commands are issued the frame is re-rendered at set framerate  
+> When off, all commands will be processed before the display is updated  
 
 
 ####history
@@ -66,7 +67,7 @@
 
 > objects : enable object list (stays on screen until disabled)  
 >           (dimmed objects are hidden or not in selected viewport)  
-> colourmaps : show colourmap list (onlt temporarily shown)  
+> colourmaps : show colourmap list  
 > elements : show geometry elements by id in terminal  
 > data : show available data sets in selected object or all  
 
@@ -117,6 +118,7 @@
 > objects : optionally clear all object entries  
 >           (if omitted, only the objects geometry data is cleared)  
 
+---
 ###Input commands:
 
 
@@ -138,6 +140,7 @@
 
 > filename (string) : path and name of the script file to load  
 
+---
 ###Output commands:
 
 
@@ -207,6 +210,7 @@
 
 > file (string) : name of file to import (default: state.json)  
 
+---
 ###View/Camera commands:
 
 
@@ -469,6 +473,7 @@
 > y (number) : y axis shift  
 > z (number) : z axis shift  
 
+---
 ###Object commands:
 
 
@@ -623,6 +628,7 @@
 
 > colourval (string) : json [r,g,b(,a)] or hex RRGGBB(AA)  
 
+---
 ###Display commands:
 
 
@@ -761,6 +767,7 @@
 > object (integer/string) : the index or name of the object to scale (see: "list objects")  
 > value (number) or 'up/down' : scaling value or use 'up' or 'down' to reduce/increase scaling  
 
+---
 ###Scripting commands:
 
 
@@ -794,6 +801,7 @@
 
 > Switch to interactive mode, for use in scripts  
 
+---
 ###Miscellanious commands:
 
 
