@@ -163,3 +163,16 @@
 |*hideall*       |boolean   |false         |Turn on to set initial state of all loaded objects to hidden|
 |*renderserver*  |boolean   |false         |Set to enable image serving to browser|
 |*background*    |colour    |{0, 0, 0, 255}|Background colour RGB(A)|
+|*noload*        |boolean   |false         |Disables initial loading of object data from database, only object names loaded, use the "load" command to subsequently load selected object data|
+|*pointspheres*  |boolean   |false         |Enable rendering points as proper 3d spherical meshes|
+|*pngalpha*      |boolean   |false         |Enable transparent png output|
+|*localshaders*  |boolean   |false         |Enable loading custom shaders from working directory|
+|*swapyz*        |boolean   |false         |Enable imported model y/z axis swap|
+|*trisplit*      |integer   |0             |Imported model triangle subdivision level|
+|*globalcam*     |boolean   |false         |Enable global camera for all models (default is separate cam for each)|
+|*volchannels*   |integer   |1             |Volume rendering output channels 1 (luminance) 3/4 (rgba)|
+|*volres*        |integer[3]|{256, 256, 256}|Volume rendering data voxel resolution X Y Z|
+|*volmin*        |real[3]   |{0., 0., 0.}  |Volume rendering min bound X Y Z|
+|*volmax*        |real[3]   |{1., 1., 1.}  |Volume rendering max bound X Y Z|
+|*volsubsample*  |real[3]   |{1., 1., 1.}  |Volume rendering subsampling X Y Z|
+|*inscale*       |real[3]   |{1., 1., 1.}  |Geometry input scaling X Y Z|

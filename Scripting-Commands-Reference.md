@@ -27,7 +27,7 @@ Update display between each command
 
 Usage: animate rate
 
-rate (integer) : animation timer to fire every (rate) msec, default 50
+rate (integer) : animation timer to fire every (rate) msec (default: 50)
 When on if multiple commands are issued the frame is re-rendered at set framerate
 When off all commands will be processed before the display is updated
 ~~~~~~~~~~~~~~~~~~~~~~~~
@@ -774,42 +774,11 @@ Usage: cache size
 
 size (integer) : number of timesteps, 0 to disable
 ~~~~~~~~~~~~~~~~~~~~~~~~
-noload
-~~~~~~~~~~~~~~~~~~~~~~~~
-Disable initial loading of object data from database
-When set only object names will be loaded, use the "load" command to
-subsequently load selected object data
-
-~~~~~~~~~~~~~~~~~~~~~~~~
 verbose
 ~~~~~~~~~~~~~~~~~~~~~~~~
 Switch verbose output mode on/off
 
 Usage: verbose [off]
-~~~~~~~~~~~~~~~~~~~~~~~~
-pngalpha
-~~~~~~~~~~~~~~~~~~~~~~~~
-Toggle transparent png output
-~~~~~~~~~~~~~~~~~~~~~~~~
-swapyz
-~~~~~~~~~~~~~~~~~~~~~~~~
-Set imported model y/z axis swap
-~~~~~~~~~~~~~~~~~~~~~~~~
-trisplit
-~~~~~~~~~~~~~~~~~~~~~~~~
-Set imported model triangle subdivision level
-~~~~~~~~~~~~~~~~~~~~~~~~
-globalcam
-~~~~~~~~~~~~~~~~~~~~~~~~
-Toggle global camera for all models (default is separate cam for each)
-~~~~~~~~~~~~~~~~~~~~~~~~
-localshaders
-~~~~~~~~~~~~~~~~~~~~~~~~
-Toggle loading shaders from working directory
-~~~~~~~~~~~~~~~~~~~~~~~~
-pointspheres
-~~~~~~~~~~~~~~~~~~~~~~~~
-Toggle rendering points as triangulated spheres
 ~~~~~~~~~~~~~~~~~~~~~~~~
 toggle
 ~~~~~~~~~~~~~~~~~~~~~~~~
@@ -818,30 +787,6 @@ Toggle a boolean property
 Usage: toogle (property-name)
 
 property-name : name of global property to switch
-~~~~~~~~~~~~~~~~~~~~~~~~
-volchannels
-~~~~~~~~~~~~~~~~~~~~~~~~
-Set volume rendering channels 1 (luminance) 3/4 (rgba)
-~~~~~~~~~~~~~~~~~~~~~~~~
-volres
-~~~~~~~~~~~~~~~~~~~~~~~~
-Set volume rendering data voxel resolution X Y Z
-~~~~~~~~~~~~~~~~~~~~~~~~
-volmin
-~~~~~~~~~~~~~~~~~~~~~~~~
-Set volume rendering min bound X Y Z
-~~~~~~~~~~~~~~~~~~~~~~~~
-volmax
-~~~~~~~~~~~~~~~~~~~~~~~~
-Set volume rendering max bound X Y Z
-~~~~~~~~~~~~~~~~~~~~~~~~
-inscale
-~~~~~~~~~~~~~~~~~~~~~~~~
-Set scaling of input data X Y Z
-~~~~~~~~~~~~~~~~~~~~~~~~
-volsubsample
-~~~~~~~~~~~~~~~~~~~~~~~~
-Set volume subsampling X Y Z
 ~~~~~~~~~~~~~~~~~~~~~~~~
 createvolume
 ~~~~~~~~~~~~~~~~~~~~~~~~
