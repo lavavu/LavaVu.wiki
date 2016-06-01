@@ -149,15 +149,17 @@
 |*translate*     |real[3]   |{0., 0., 0.}  |Camera translation [x,y,z]|
 |*focus*         |real[3]   |{0., 0., 0.}  |Camera focal point [x,y,z]|
 |*scale*         |real[3]   |{1., 1., 1.}  |Global model scaling factors [x,y,z]|
-|*min*           |real[3]   |{0., 0., 0.}  |Global model minimum bounds [x,y,z]|
-|*max*           |real[3]   |{1., 1., 1.}  |Global model maximum bounds [x,y,z]|
-|*near*          |real      |0.1           |Near clipping plane position, adjusts where geometry close to the camera is clipped|
-|*far*           |real      |10.0          |Far clip plane position, adjusts where far geometry is clipped|
-|*orientation*   |integer   |1             |Set to determine coordinate system, 1=Right-handed (OpenGL default) -1=Left-handed|
+|*min*           |real[3]   |{0, 0, 0}     |Global model minimum bounds [x,y,z]|
+|*max*           |real[3]   |{0, 0, 0}     |Global model maximum bounds [x,y,z]|
+|*near*          |real      |0.0           |Near clipping plane position, adjusts where geometry close to the camera is clipped|
+|*far*           |real      |0.0           |Far clip plane position, adjusts where far geometry is clipped|
+|*coordsystem*   |integer   |1             |Set to determine coordinate system, 1=Right-handed (OpenGL default) -1=Left-handed|
 
 ###global
 | **Property**     | Type       | Default        | Description                               |
 | ---------------- | ---------- | -------------- | ----------------------------------------- |
+|*caption*       |string    |"LavaVu"      |Title of window for caption area|
+|*resolution*    |resolution[2]|{1024, 768}   |Window resolution X,Y|
 |*cachevolumes*  |boolean   |false         |Turn on to keep all volumes in GPU memory between timesteps|
 |*filestep*      |boolean   |false         |Turn on to automatically add and switch to a new timestep after loading a data file|
 |*hideall*       |boolean   |false         |Turn on to set initial state of all loaded objects to hidden|

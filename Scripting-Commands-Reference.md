@@ -101,6 +101,7 @@
 > value (integer) : the model index to view [1,n]  
 > up : switch to previous model if available  
 > down : switch to next model if available  
+> add : add a new model  
 
 
 ####reload
@@ -139,6 +140,17 @@
 > **Usage:** script filename
 
 > filename (string) : path and name of the script file to load  
+
+
+####figure
+
+> Set figure to view (when available)
+
+> **Usage:** figure up/down/value
+
+> value (integer/string) : the figure index or name to view  
+> up : switch to previous figure if available  
+> down : switch to next figure if available  
 
 ---
 ###Output commands:
@@ -208,7 +220,8 @@
 
 > **Usage:** state ["filename"]
 
-> file (string) : name of file to import (default: state.json)  
+> file (string) : name of file to import  
+> If filename omitted and database loaded, will save the state to db instead  
 
 ---
 ###View/Camera commands:
@@ -437,7 +450,7 @@
 
 ####coordsystem
 
-> Switch between Right-handed and Lef-handed coordinate system  
+> Switch between Right-handed and Left-handed coordinate system  
 
 
 ####sort
@@ -480,34 +493,34 @@
 
 ####hide
 
-> Hide/show objects/geometry types
+> hide objects/geometry types
 
-> **Usage:** hide/show object
+> **Usage:** hide object
 
-> object (integer/string) : the index or name of the object to hide/show (see: "list objects")  
+> object (integer/string) : the index or name of the object to hide (see: "list objects")  
 > 
-**Usage:** hide/show geometry_type id
+**Usage:** hide geometry_type id
 
-> geometry_type : points/labels/vectors/tracers/triangles/quads/shapes/lines  
-> id (integer, optional) : id of geometry to hide/show  
+> geometry_type : points/labels/vectors/tracers/triangles/quads/shapes/lines/volumes  
+> id (integer, optional) : id of geometry to hide  
 > eg: 'hide points' will hide all objects containing point data  
 > note: 'hide all' will hide all objects  
 
 
 ####show
 
-> Hide/show objects/geometry types
+> show objects/geometry types
 
-> **Usage:** hide/show object
+> **Usage:** show object
 
-> object (integer/string) : the index or name of the object to hide/show (see: "list objects")  
+> object (integer/string) : the index or name of the object to show (see: "list objects")  
 > 
-**Usage:** hide/show geometry_type id
+**Usage:** show geometry_type id
 
-> geometry_type : points/labels/vectors/tracers/triangles/quads/shapes/lines  
-> id (integer, optional) : id of geometry to hide/show  
-> eg: 'hide points' will hide all objects containing point data  
-> note: 'hide all' will hide all objects  
+> geometry_type : points/labels/vectors/tracers/triangles/quads/shapes/lines/volumes  
+> id (integer, optional) : id of geometry to show  
+> eg: 'hide points' will show all objects containing point data  
+> note: 'hide all' will show all objects  
 
 
 ####delete
@@ -637,8 +650,9 @@
 
 > Set window background colour
 
-> **Usage:** background value/white/black/grey/invert
+> **Usage:** background colour/value/white/black/grey/invert
 
+> colour (string) : any valid colour string  
 > value (number [0,1]) : sets to greyscale value with luminosity in range [0,1] where 1.0 is white  
 > white/black/grey : sets background to specified value  
 > invert (or omitted value) : inverts current background colour  
@@ -685,9 +699,9 @@
 > Enable/disable multi-sample anti-aliasing (if supported by OpenGL drivers)  
 
 
-####localise
+####valuerange
 
-> Experimental: adjust colourmaps on each object to fit actual value range  
+> Adjust colourmaps on each object to fit actual value range  
 
 
 ####lockscale
@@ -750,12 +764,12 @@
 
 ####scale
 
-> Scale applicable objects up/down in size (points/vectors/shapes)
+> Scale model or applicable objects
 
 > **Usage:** scale axis value
 
 > axis : x/y/z  
-> value (number) : scaling value applied to all geometry on specified axis
+> value (number) : scaling value applied to all geometry on specified axis (multiplies existing)
 
 > **Usage:** scale geometry_type value/up/down
 
@@ -766,6 +780,18 @@
 
 > object (integer/string) : the index or name of the object to scale (see: "list objects")  
 > value (number) or 'up/down' : scaling value or use 'up' or 'down' to reduce/increase scaling  
+
+
+####modelscale
+
+> Set model scaling, replaces existing values
+
+> **Usage:** scale xval yval zval
+
+> xval (number) : scaling value applied to x axis
+
+> yval (number) : scaling value applied to y axis  
+> zval (number) : scaling value applied to z axis  
 
 ---
 ###Scripting commands:
@@ -892,7 +918,8 @@
 
 > **Usage:** toogle (property-name)
 
-> property-name : name of global property to switch  
+> property-name : name of property to switch  
+> If an object is selected, will try there, then view, then global
 
 
 ####createvolume
