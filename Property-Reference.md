@@ -7,6 +7,7 @@
 | ---------------- | ---------- | -------------- | ----------------------------------------- |
 |*font*          |string    |"vector"      |Font typeface vector/small/fixed/sans/serif|
 |*fontscale*     |real      |1.0           |Font scaling, note that only the vector font scales well|
+|*fontcolour*    |colour    |{0, 0, 0, 0}  |Font colour RGB(A)|
 
 ###object
 | **Property**     | Type       | Default        | Description                               |
@@ -20,9 +21,7 @@
 |*wireframe*     |boolean   |false         |Render object surfaces as wireframe|
 |*flat*          |boolean   |false         |Renders surfaces as flat shaded, lines/vectors as 2d, faster but no 3d or lighting|
 |*depthtest*     |boolean   |true          |Set to false to disable depth test when drawing object so always drawn regardless of 3d position|
-|*geomwidth*     |integer   |0             |width override for geometry|
-|*geomheight*    |integer   |0             |height override for geometry|
-|*geomdepth*     |integer   |0             |depth override for geometry|
+|*dims*          |integer[3]|{0, 0, 0}     |width/height/depth override for geometry|
 |*colour*        |colour    |{0, 0, 0, 255}|Object colour RGB(A)|
 |*colourmap*     |integer   |-1            |id of the colourmap to use|
 |*opacitymap*    |integer   |-1            |id of opacity colourmap to use|
@@ -40,6 +39,7 @@
 |*xmax*          |real [0,1]|FLT_MAX       |Object clipping, maximum x|
 |*ymax*          |real [0,1]|FLT_MAX       |Object clipping, maximum y|
 |*zmax*          |real [0,1]|FLT_MAX       |Object clipping, maximum z|
+|*filters*       |object    |json::array() |Filter list|
 |*glyphs*        |integer [0,n]|2             |Glyph quality 0=none, 1=low, higher=increasing triangulation detail (arrows/shapes etc)|
 |*scaling*       |real      |1.0           |Object scaling factor|
 |*texturefile*   |string    |""            |External texture image file path to load and apply to surface or points|
@@ -65,6 +65,7 @@
 | **Property**     | Type       | Default        | Description                               |
 | ---------------- | ---------- | -------------- | ----------------------------------------- |
 |*opaque*        |boolean   |false         |If opaque flag is set skips depth sorting step and allows individual surface properties to be applied|
+|*optimise*      |boolean   |true          |Disable this flag to skip the mesh optimisation step|
 
 ###object(volume)
 | **Property**     | Type       | Default        | Description                               |
@@ -86,6 +87,7 @@
 |*arrowhead*     |real      |2.0           |Arrow head size as a multiple of width|
 |*scalevectors*  |real      |1.0           |Vector scaling multiplier, applies to all vector objects|
 |*radius*        |real      |0.0           |Arrow fixed shaft radius, default is to calculate proportional to length|
+|*autoscale*     |boolean   |false         |Automatically scale vectors based on maximum magnitude|
 
 ###object(tracer)
 | **Property**     | Type       | Default        | Description                               |
@@ -98,9 +100,9 @@
 ###object(shape)
 | **Property**     | Type       | Default        | Description                               |
 | ---------------- | ---------- | -------------- | ----------------------------------------- |
-|*shapewidth*    |real      |FLT_MIN       |Shape width scaling factor|
-|*shapeheight*   |real      |FLT_MIN       |Shape height scaling factor|
-|*shapelength*   |real      |FLT_MIN       |Shape length scaling factor|
+|*shapewidth*    |real      |1.0           |Shape width scaling factor|
+|*shapeheight*   |real      |1.0           |Shape height scaling factor|
+|*shapelength*   |real      |1.0           |Shape length scaling factor|
 |*shape*         |integer   |0             |Shape type: 0=ellipsoid, 1=cuboid|
 |*scaleshapes*   |real      |1.0           |Shape scaling multiplier, applies to all shape objects|
 
@@ -113,6 +115,7 @@
 |*lengthfactor*  |real [0,1]|0.8           |Length of colour bar as ratio of screen width or height|
 |*width*         |integer   |10            |Width of colour bar in pixels|
 |*ticks*         |integer   |0             |Number of additional tick marks to draw besides start and end|
+|*tickvalues*    |float[]   |json::array() |Values of intermediate tick marks|
 |*printticks*    |boolean   |true          |Set to false to disable drawing of tick values|
 |*units*         |string    |""            |Units to print with tick values|
 |*scientific*    |boolean   |false         |Set to true to use scientific exponential notation for tick values|
@@ -123,10 +126,10 @@
 ###colourmap
 | **Property**     | Type       | Default        | Description                               |
 | ---------------- | ---------- | -------------- | ----------------------------------------- |
-|*log*           |boolean   |false         |Set to true to use log scales|
+|*logscale*      |boolean   |false         |Set to true to use log scales|
 |*discrete*      |boolean   |false         |Set to true to apply colours as discrete values rather than gradient|
 |*colours*       |colours   |""            |Colour list, see [Colour map lists] for more information|
-|*dynamic*       |boolean   |true          |Automatically calculate colourmap min/max range based on available data range|
+|*range*         |real[2]   |{0.0, 0.0}    |Fixed scale range, default is to automatically calculate range based on data min/max|
 
 ###view
 | **Property**     | Type       | Default        | Description                               |
@@ -158,8 +161,8 @@
 ###global
 | **Property**     | Type       | Default        | Description                               |
 | ---------------- | ---------- | -------------- | ----------------------------------------- |
-|*caption*       |string    |"LavaVu"      |Title of window for caption area|
-|*resolution*    |resolution[2]|{1024, 768}   |Window resolution X,Y|
+|*caption*       |string    |APPNAME__     |Title of window for caption area|
+|*resolution*    |integer[2]|{1024, 768}   |Window resolution X,Y|
 |*cachevolumes*  |boolean   |false         |Turn on to keep all volumes in GPU memory between timesteps|
 |*filestep*      |boolean   |false         |Turn on to automatically add and switch to a new timestep after loading a data file|
 |*hideall*       |boolean   |false         |Turn on to set initial state of all loaded objects to hidden|
@@ -168,7 +171,6 @@
 |*noload*        |boolean   |false         |Disables initial loading of object data from database, only object names loaded, use the "load" command to subsequently load selected object data|
 |*pointspheres*  |boolean   |false         |Enable rendering points as proper 3d spherical meshes|
 |*pngalpha*      |boolean   |false         |Enable transparent png output|
-|*localshaders*  |boolean   |false         |Enable loading custom shaders from working directory|
 |*swapyz*        |boolean   |false         |Enable imported model y/z axis swap|
 |*trisplit*      |integer   |0             |Imported model triangle subdivision level|
 |*globalcam*     |boolean   |false         |Enable global camera for all models (default is separate cam for each)|
@@ -178,3 +180,7 @@
 |*volmax*        |real[3]   |{1., 1., 1.}  |Volume rendering max bound X Y Z|
 |*volsubsample*  |real[3]   |{1., 1., 1.}  |Volume rendering subsampling X Y Z|
 |*inscale*       |real[3]   |{1., 1., 1.}  |Geometry input scaling X Y Z|
+|*pointsubsample*|integer   |0             |Point render sub-sampling factor|
+|*pointdistsample*|integer   |0             |Point distance sub-sampling factor|
+|*pointattribs*  |boolean   |true          |Point size/type attributes can be applied per object (requires more GPU ram)|
+|*pointattenuate*|boolean   |true          |Point distance size attenuation (points shrink when further from viewer ie: perspective)|

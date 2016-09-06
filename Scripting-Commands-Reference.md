@@ -152,6 +152,24 @@
 > up : switch to previous figure if available  
 > down : switch to next figure if available  
 
+
+####view
+
+> Set view (when available)
+
+> **Usage:** view up/down/value
+
+> value (integer) : the view index to switch to  
+> up : switch to previous view if available  
+> down : switch to next view if available  
+
+
+####scan
+
+> Rescan the current directory for timestep database files  
+> based on currently loaded filename
+
+
 ---
 ###Output commands:
 
@@ -214,14 +232,15 @@
 > If object ommitted all will be exported  
 
 
-####state
+####save
 
 > Export all settings as json state file that can be reloaded later
 
-> **Usage:** state ["filename"]
+> **Usage:** save ["filename"]
 
 > file (string) : name of file to import  
-> If filename omitted and database loaded, will save the state to db instead  
+> If filename omitted and database loaded, will save the state  
+> to the active figure in the database instead  
 
 ---
 ###View/Camera commands:
@@ -412,6 +431,11 @@
 > Reset the camera to the default model view  
 
 
+####bounds
+
+> Recalculate the model bounding box from geometry  
+
+
 ####camera
 
 > Output camera state for use in model scripts  
@@ -462,6 +486,7 @@
 > on : (default) sort after model rotation  
 > off : no sorting  
 > timer : sort after 1.5 second timeout  
+> If no options passed, flags re-sort required  
 
 
 ####rotation
@@ -568,7 +593,7 @@
 
 > Read data into selected object, appends to specified data array
 
-> **Usage:** data type
+> **Usage:** read type
 
 > type (string) : data type to load vertices/vectors/normals/values/colours  
 > Before using this command, store the data a json array in a property of same name
@@ -662,10 +687,10 @@
 
 > Set global transparency value
 
-> **Usage:** alpha value
+> **Usage:** opacity/alpha value
 
-> value (integer > 1) : sets alpha as integer in range [1,255] where 255 is fully opaque  
-> value (number [0,1]) : sets alpha as real number in range [0,1] where 1.0 is fully opaque  
+> value (integer > 1) : sets opacity as integer in range [1,255] where 255 is fully opaque  
+> value (number [0,1]) : sets opacity as real number in range [0,1] where 1.0 is fully opaque  
 
 
 ####axis
@@ -685,13 +710,6 @@
 ####rulers
 
 > Enable/disable axis rulers (unfinished)  
-
-
-####log
-
-> Over-ride colourmap settings to use log scales  
-> Cycles between ON/OFF/DEFAULT  
-> (default uses original settings for each colourmap)  
 
 
 ####antialias
@@ -759,7 +777,7 @@
 
 ####title
 
-> Set title heading to following text, use double quotes for titles with spaces  
+> Set title heading to following text  
 
 
 ####scale
@@ -784,7 +802,7 @@
 
 ####modelscale
 
-> Set model scaling, replaces existing values
+> Set model scaling, multiples by existing values
 
 > **Usage:** scale xval yval zval
 
@@ -877,16 +895,24 @@
 
 > **Usage:** filter index min max [range]
 
-> index (integer) : the index of the data set to filter on (see: "list objects")  
+> index (integer) : the index of the data set to filter on (see: "list data")  
 > min (number) : the minimum value of the range to filter in or out  
 > max (number) : the maximum value of the range to filter in or out  
-> range (literal) : add range keyword for min/max [0,1] on available data range  
+> map (literal) : add map keyword for min/max [0,1] on available data range  
 >                   eg: 0.1-0.9 will filter the lowest and highest 10% of values  
 
 
 ####filterout
 
-> Toggle filters on selected object to filter set data range out or in  
+> Set a data filter on selected object
+
+> **Usage:** filter index min max [range]
+
+> index (integer) : the index of the data set to filter on (see: "list data")  
+> min (number) : the minimum value of the range to filter in or out  
+> max (number) : the maximum value of the range to filter in or out  
+> map (literal) : add map keyword for min/max [0,1] on available data range  
+>                   eg: 0.1-0.9 will filter the lowest and highest 10% of values  
 
 
 ####clearfilters

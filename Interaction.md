@@ -34,7 +34,6 @@ Hold [ALT] plus:
 [B]          Background colour grey
 [c]          Camera info: output to console current camera parameters
 [f]          Frame border ON/OFF
-[g]          Colour map log scales override DEFAULT/ON/OFF
 [i]          Take screen-shot and save as png/jpeg image file
 [j]          Localise colour scales, minimum and maximum calibrated to each object drawn
 [k]          Lock colour scale calibrations to current values ON/OFF

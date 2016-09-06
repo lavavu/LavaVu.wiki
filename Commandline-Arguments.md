@@ -4,21 +4,20 @@
 | ------- | ---------------
 | -#      | Any integer entered as a switch will be interpreted as the initial timestep to load. Any following integer switch will be interpreted as the final timestep for output. eg: -10 -20 will run all output commands on timestep 10 to 20 inclusive
 | -c#     | caching, set # of timesteps to cache data in memory for
-| -P#     | subsample points, loading only every #'th
 | -A      | All objects hidden initially, use 'show object' to display
 | -N      | No load, deferred loading mode, use 'load object' to load & display from database
 | -S      | Skip default script, don't run init.script
 | -v      | Verbose output, debugging info displayed to console
-| -o      | Output mode: all commands entered dumped to standard output, useful for redirecting to a script file.
+useful for redirecting to a script file.
 | -a      | Automation mode, don't activate event processing loop
 | -p#     | port, web server interface listen on port #
 | -q#     | quality, web server jpeg quality (0=don't serve images)
 | -n#     | number of threads to launch for web server #
-| -l      | use local shaders, locate in working directory not executable directory
 | -Q      | quiet mode, no status updates to screen
 
 |         | Model options
 | ------- | -------------
+| -f#     | Load initial figure number # [1-n]
 | -C      | Global camera, each model shares the same camera view
 | -y      | Swap z/y axes of imported static models
 | -T#     | Subdivide imported static model triangles into #
