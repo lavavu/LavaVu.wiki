@@ -722,13 +722,6 @@
 > Adjust colourmaps on each object to fit actual value range  
 
 
-####lockscale
-
-> Enable/disable colourmap lock  
-> When locked, dynamic range colourmaps will keep current values  
-> when switching between timesteps instead of being re-calibrated  
-
-
 ####colourmap
 
 > Set colourmap on object

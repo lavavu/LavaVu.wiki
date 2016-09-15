@@ -8,7 +8,6 @@
 | -N      | No load, deferred loading mode, use 'load object' to load & display from database
 | -S      | Skip default script, don't run init.script
 | -v      | Verbose output, debugging info displayed to console
-useful for redirecting to a script file.
 | -a      | Automation mode, don't activate event processing loop
 | -p#     | port, web server interface listen on port #
 | -q#     | quality, web server jpeg quality (0=don't serve images)

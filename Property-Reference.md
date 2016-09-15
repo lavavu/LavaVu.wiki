@@ -74,7 +74,7 @@
 |*samples*       |integer   |256           |Number of samples to take per ray cast, higher = better quality, slower|
 |*density*       |real      |5.0           |Density multiplier for volume data|
 |*isovalue*      |real      |0.0           |Isovalue for dynamic isosurface|
-|*isoalpha*      |real [0,1]|1.0           |Transparency value for isosurface|
+|*isoalpha*      |real [0,1]|0.0           |Transparency value for isosurface|
 |*isosmooth*     |real      |0.1           |Isosurface smoothing factor for normal calculation|
 |*isowalls*      |boolean   |true          |Connect isosurface enclosed area with walls|
 |*tricubicfilter*|boolean   |false         |Apply a tricubic filter for increased smoothness|
@@ -130,6 +130,7 @@
 |*discrete*      |boolean   |false         |Set to true to apply colours as discrete values rather than gradient|
 |*colours*       |colours   |""            |Colour list, see [Colour map lists] for more information|
 |*range*         |real[2]   |{0.0, 0.0}    |Fixed scale range, default is to automatically calculate range based on data min/max|
+|*locked*        |boolean   |false         |Set to true to lock colourmap ranges to current values|
 
 ###view
 | **Property**     | Type       | Default        | Description                               |
@@ -161,12 +162,11 @@
 ###global
 | **Property**     | Type       | Default        | Description                               |
 | ---------------- | ---------- | -------------- | ----------------------------------------- |
-|*caption*       |string    |APPNAME__     |Title of window for caption area|
+|*caption*       |string    |"LavaVu"      |Title of window for caption area|
 |*resolution*    |integer[2]|{1024, 768}   |Window resolution X,Y|
 |*cachevolumes*  |boolean   |false         |Turn on to keep all volumes in GPU memory between timesteps|
 |*filestep*      |boolean   |false         |Turn on to automatically add and switch to a new timestep after loading a data file|
 |*hideall*       |boolean   |false         |Turn on to set initial state of all loaded objects to hidden|
-|*renderserver*  |boolean   |false         |Set to enable image serving to browser|
 |*background*    |colour    |{0, 0, 0, 255}|Background colour RGB(A)|
 |*noload*        |boolean   |false         |Disables initial loading of object data from database, only object names loaded, use the "load" command to subsequently load selected object data|
 |*pointspheres*  |boolean   |false         |Enable rendering points as proper 3d spherical meshes|
