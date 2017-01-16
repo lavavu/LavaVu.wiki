@@ -31,21 +31,13 @@ Colour properties can be specified by html style strings, [X11 colour names](htt
     colour=rgba(255,0,0,1)
     colour=[1,0,0,1]
 
-From Underworld 2, properties are passed to LavaVu as python dictionaries.
-To set a property, pass a dict to the object (for individual object properties) or figure (for global/view properties):
+From Underworld 2, properties are passed to LavaVu as additional arguments when creating figures or objects.
+To set a property, pass to the object (for individual object properties) or figure (for global/view properties):
 
-    fig = glucifer.Figure(properties={"margin" : 50})
-    arrows = glucifer.objects.VectorArrows(mesh, velocityField, properties={"arrowhead" : 2})
+    fig = glucifer.Figure(margin=50)
+    arrows = glucifer.objects.VectorArrows(mesh, velocityField, arrowhead=2)
 
-To update the properties of an existing object, replace the properties with a new updated dict. To merge with existing properties use the update method of the dict:
+To update the properties of an existing object, simply modify as you would a python dict:
 
-    props = arrows.properties;
-    props["arrowhead"] = 3
-    arrows.properties = props
-
-    fig.properties = fig.properties.update({"title" : "New Title"})
-
-NB: Directly editing dict properties on objects/figures will not work as the update to LavaVu is only triggered when the entire properties dict is set to a new value:
-
-    fig.properties["title"] = "New Title"
-    fig.show() #Title will not be updated as we don't know it has been changed
+    arrows["arrowhead"] = 3
+    fig["title"] = "New Title"
