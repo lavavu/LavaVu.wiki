@@ -63,3 +63,4 @@ Optional but recommended:
 
  - pip install numpy scipy 
 
+More detailed instructions here [[LavaVu and IPython Install Recipe]]
