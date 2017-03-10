@@ -9,7 +9,7 @@ Other dependencies are included or optional so shouldn't require installation
 
     make -j4
 
-The main executable is build in the ./bin subdirectory
+The main executable is built in the ./bin subdirectory
 It can be run with
 
     bin/LavaVu
