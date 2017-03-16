@@ -37,11 +37,11 @@ It can be run with
 * Adds lib path, can be used to point to a specific libGL location to use
 
 ##Python bindings
-First you must install **Swig**, then run:
+If **swig** is installed, the python bindings will be built automatically, to rebuild, invoke:
 
-    make swig
+    make swig -B
 
-Then you can load it from Python:
+To test from Python:
     
     python
     > import lavavu
@@ -57,10 +57,6 @@ To allow access from outside the install directory, add it to your python path, 
 
 To use the IPython notebook integration features of LavaVu you need to install a few python packages
 
- - pip install ipython jupyter
-
-Optional but recommended:
-
- - pip install numpy scipy 
+ - pip install ipython jupyter numpy
 
 More detailed instructions here [[LavaVu and IPython Install Recipe]]
