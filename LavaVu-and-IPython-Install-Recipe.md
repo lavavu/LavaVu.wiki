@@ -52,7 +52,6 @@ Install LavaVu and build with python bindings
 git clone https://github.com/okaluza/LavaVu
 cd LavaVu
 make -j4
-make swig
 ```
 
 Test (ESC,ENTER to exit):
