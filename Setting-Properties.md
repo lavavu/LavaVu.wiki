@@ -1,4 +1,4 @@
-##Setting properties
+## Setting properties
 
 Most of the variables controlling display of objects and views are controlled by properties (see: [[Property Reference]])
 None of the properties are case sensitive and will be converted to lower case when processing.

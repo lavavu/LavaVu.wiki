@@ -1,15 +1,17 @@
 
-##Property reference
+## Property reference
 
 
-###all
+### all
+
 | **Property**     | Type       | Default        | Description                               |
 | ---------------- | ---------- | -------------- | ----------------------------------------- |
 |*font*          |string    |"vector"      |Font typeface vector/small/fixed/sans/serif|
 |*fontscale*     |real      |1.0           |Font scaling, note that only the vector font scales well|
 |*fontcolour*    |colour    |{0, 0, 0, 0}  |Font colour RGB(A)|
 
-###object
+### object
+
 | **Property**     | Type       | Default        | Description                               |
 | ---------------- | ---------- | -------------- | ----------------------------------------- |
 |*name*          |string    |""            |Name of object|
@@ -49,7 +51,8 @@
 |*colourby*      |integer [0,n]|0             |Index of data set to colour object by (requires colour map)|
 |*opacityby*     |integer [0,n]|1             |Index of data set to apply transparency to object by (requires opacity map)|
 
-###object(line)
+### object(line)
+
 | **Property**     | Type       | Default        | Description                               |
 | ---------------- | ---------- | -------------- | ----------------------------------------- |
 |*limit*         |real      |0             |Line length limit, can be used to skip drawing line segments that cross periodic boundary|
@@ -58,7 +61,8 @@
 |*linewidth*     |real      |1.0           |Line width scaling|
 |*tubes*         |boolean   |false         |Draw lines as 3D tubes|
 
-###object(point)
+### object(point)
+
 | **Property**     | Type       | Default        | Description                               |
 | ---------------- | ---------- | -------------- | ----------------------------------------- |
 |*pointsize*     |real      |1.0           |Point size scaling|
@@ -66,14 +70,16 @@
 |*scalepoints*   |real      |1.0           |Point scaling multiplier, applies to all points objects|
 |*sizeby*        |integer [0,n]|1             |Index of data set to apply to point sizes|
 
-###object(surface)
+### object(surface)
+
 | **Property**     | Type       | Default        | Description                               |
 | ---------------- | ---------- | -------------- | ----------------------------------------- |
 |*opaque*        |boolean   |false         |If opaque flag is set skips depth sorting step and allows individual surface properties to be applied|
 |*optimise*      |boolean   |true          |Disable this flag to skip the mesh optimisation step|
 |*vertexnormals* |boolean   |true          |Disable this flag to skip calculating vertex normals|
 
-###object(volume)
+### object(volume)
+
 | **Property**     | Type       | Default        | Description                               |
 | ---------------- | ---------- | -------------- | ----------------------------------------- |
 |*power*         |real      |1.0           |Power used when applying transfer function, 1.0=linear mapping|
@@ -90,7 +96,8 @@
 |*texturesize*   |int[3]    |{0, 0, 0}     |Volume texture size limit (for crop)|
 |*textureoffset* |int[3]    |{0, 0, 0}     |Volume texture offset (for crop)|
 
-###object(vector)
+### object(vector)
+
 | **Property**     | Type       | Default        | Description                               |
 | ---------------- | ---------- | -------------- | ----------------------------------------- |
 |*arrowhead*     |real      |2.0           |Arrow head size as a multiple of width|
@@ -98,7 +105,8 @@
 |*radius*        |real      |0.0           |Arrow fixed shaft radius, default is to calculate proportional to length|
 |*autoscale*     |boolean   |true          |Automatically scale vectors based on maximum magnitude|
 
-###object(tracer)
+### object(tracer)
+
 | **Property**     | Type       | Default        | Description                               |
 | ---------------- | ---------- | -------------- | ----------------------------------------- |
 |*steps*         |integer   |0             |Number of time steps to trace particle path|
@@ -106,7 +114,8 @@
 |*fade*          |boolean   |false         |Fade opacity of tracer arrow in from transparent as we get closer to current timestep|
 |*scaletracers*  |real      |1.0           |Tracer scaling multiplier, applies to all tracer objects|
 
-###object(shape)
+### object(shape)
+
 | **Property**     | Type       | Default        | Description                               |
 | ---------------- | ---------- | -------------- | ----------------------------------------- |
 |*shapewidth*    |real      |1.0           |Shape width scaling factor|
@@ -118,7 +127,8 @@
 |*heightby*      |integer [0,n]|2             |Index of data set to apply to shape heights|
 |*lengthby*      |integer [0,n]|3             |Index of data set to apply to shape lengths|
 
-###colourbar
+### colourbar
+
 | **Property**     | Type       | Default        | Description                               |
 | ---------------- | ---------- | -------------- | ----------------------------------------- |
 |*colourbar*     |boolean   |false         |Indicates object is a colourbar|
@@ -133,7 +143,8 @@
 |*offset*        |real      |0             |Margin to parallel edge in pixels or viewport size ratio|
 |*position*      |real      |0             |Margin to perpendicular edge in pixels or viewport size ratio, >0=towards left/bottom, 0=centre (horizontal only), <0=towards right/top|
 
-###colourmap
+### colourmap
+
 | **Property**     | Type       | Default        | Description                               |
 | ---------------- | ---------- | -------------- | ----------------------------------------- |
 |*logscale*      |boolean   |false         |Set to true to use log scales|
@@ -142,7 +153,8 @@
 |*range*         |real[2]   |{0.0, 0.0}    |Fixed scale range, default is to automatically calculate range based on data min/max|
 |*locked*        |boolean   |false         |Set to true to lock colourmap ranges to current values|
 
-###view
+### view
+
 | **Property**     | Type       | Default        | Description                               |
 | ---------------- | ---------- | -------------- | ----------------------------------------- |
 |*title*         |string    |""            |Title to display at top centre of view|
@@ -169,7 +181,8 @@
 |*far*           |real      |0.0           |Far clip plane position, adjusts where far geometry is clipped|
 |*coordsystem*   |integer   |1             |Set to determine coordinate system, 1=Right-handed (OpenGL default) -1=Left-handed|
 
-###global
+### global
+
 | **Property**     | Type       | Default        | Description                               |
 | ---------------- | ---------- | -------------- | ----------------------------------------- |
 |*caption*       |string    |"LavaVu"      |Title of window for caption area|

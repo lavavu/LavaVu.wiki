@@ -1,11 +1,11 @@
-#Compiling LavaVu
+# Compiling LavaVu
 
-##Dependencies
+## Dependencies
 OpenGL: make sure you have up-to-date graphics drivers with development headers installed
 
 Other dependencies are included or optional so shouldn't require installation
 
-##Basic release build
+## Basic release build
 
     make -j4
 
@@ -14,7 +14,7 @@ It can be run with
 
     bin/LavaVu
 
-##Build options
+## Build options
 
 *LIBPNG=1*
 
@@ -36,7 +36,7 @@ It can be run with
 
 * Adds lib path, can be used to point to a specific libGL location to use
 
-##Python bindings
+## Python bindings
 If **swig** is installed, the python bindings will be built automatically, to rebuild, invoke:
 
     make swig -B
@@ -53,7 +53,7 @@ To allow access from outside the install directory, add it to your python path, 
 
     export PYTHONPATH=${PYTHONPATH}:${HOME}/LavaVu
 
-##IPython
+## IPython
 
 To use the IPython notebook integration features of LavaVu you need to install a few python packages
 

@@ -1,4 +1,4 @@
-#LavaVu Documentation
+# LavaVu Documentation
 
 [Introduction](https://github.com/OKaluza/LavaVu/blob/master/README.md)
 

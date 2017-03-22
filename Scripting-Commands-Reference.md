@@ -1,18 +1,18 @@
 
-##Scripting command reference
+## Scripting command reference
 
 
 ---
-###General commands:
+### General commands:
 
 
 
-####quit
+#### quit
 
 > Quit the program  
 
 
-####repeat
+#### repeat
 
 > Repeat commands from history
 
@@ -25,7 +25,7 @@
 > count (integer) : repeat every command in history buffer count times  
 
 
-####animate
+#### animate
 
 > Update display between each command
 
@@ -36,7 +36,7 @@
 > When off, all commands will be processed before the display is updated  
 
 
-####history
+#### history
 
 > Write command history to output (eg: terminal)
 
@@ -45,12 +45,12 @@
 > filename (string) : optional file to write data to  
 
 
-####clearhistory
+#### clearhistory
 
 > Clear command history  
 
 
-####pause
+#### pause
 
 > Pause execution (for scripting)
 
@@ -59,7 +59,7 @@
 > msecs (integer) : how long to pause for in milliseconds  
 
 
-####list
+#### list
 
 > List available data
 
@@ -72,7 +72,7 @@
 > data : show available data sets in selected object or all  
 
 
-####timestep
+#### timestep
 
 > Set timestep to view
 
@@ -83,7 +83,7 @@
 > down : switch to next timestep if available  
 
 
-####jump
+#### jump
 
 > Jump from current timestep forward/backwards
 
@@ -92,7 +92,7 @@
 > value (integer) : how many timesteps to jump (negative for backwards)  
 
 
-####model
+#### model
 
 > Set model to view (when multiple models loaded)
 
@@ -104,7 +104,7 @@
 > add : add a new model  
 
 
-####reload
+#### reload
 
 > Reload all data of current model/timestep from database  
 
@@ -114,7 +114,7 @@
 > (If no database, will still reload data to gpu)  
 
 
-####clear
+#### clear
 
 > Clear all data of current model/timestep
 
@@ -124,11 +124,11 @@
 >           (if omitted, only the objects geometry data is cleared)  
 
 ---
-###Input commands:
+### Input commands:
 
 
 
-####file
+#### file
 
 > Load database or model file  
 > **Usage:** file "filename"
@@ -136,7 +136,7 @@
 > filename (string) : the path to the file, quotes necessary if path contains spaces  
 
 
-####script
+#### script
 
 > Run script file  
 > Load a saved script of viewer commands from a file
@@ -146,7 +146,7 @@
 > filename (string) : path and name of the script file to load  
 
 
-####figure
+#### figure
 
 > Set figure to view (when available)
 
@@ -158,7 +158,7 @@
 > down : switch to next figure if available  
 
 
-####view
+#### view
 
 > Set view (when available)
 
@@ -169,18 +169,18 @@
 > down : switch to next view if available  
 
 
-####scan
+#### scan
 
 > Rescan the current directory for timestep database files  
 > based on currently loaded filename
 
 
 ---
-###Output commands:
+### Output commands:
 
 
 
-####image
+#### image
 
 > Save an image of the current view  
 > **Usage:** image [filename]
@@ -188,7 +188,7 @@
 > filename (string) : optional base filename without extension  
 
 
-####images
+#### images
 
 > Write images in sequence from current timestep to specified timestep
 
@@ -197,7 +197,7 @@
 > endstep (integer) : last frame timestep  
 
 
-####outwidth
+#### outwidth
 
 > Set output image width (height calculated to match window aspect)
 
@@ -206,7 +206,7 @@
 > value (integer) : width in pixels for output images  
 
 
-####outheight
+#### outheight
 
 > Set output image height
 
@@ -215,7 +215,7 @@
 > value (integer) : height in pixels for output images  
 
 
-####movie
+#### movie
 
 > Encode video of model running from current timestep to specified timestep  
 > (Requires libavcodec)
@@ -226,7 +226,7 @@
 > endstep (integer) : last frame timestep (defaults to final)  
 
 
-####export
+#### export
 
 > Export object data
 
@@ -238,7 +238,7 @@
 > If object ommitted all will be exported  
 
 
-####save
+#### save
 
 > Export all settings as json state file that can be reloaded later
 
@@ -249,11 +249,11 @@
 > to the active figure in the database instead  
 
 ---
-###View/Camera commands:
+### View/Camera commands:
 
 
 
-####rotate
+#### rotate
 
 > Rotate model
 
@@ -269,7 +269,7 @@
 > z (number) : z axis degrees of rotation  
 
 
-####rotatex
+#### rotatex
 
 > Rotate model about x-axis
 
@@ -278,7 +278,7 @@
 > degrees (number) : degrees of rotation  
 
 
-####rotatey
+#### rotatey
 
 > Rotate model about y-axis
 
@@ -287,7 +287,7 @@
 > degrees (number) : degrees of rotation  
 
 
-####rotatez
+#### rotatez
 
 > Rotate model about z-axis
 
@@ -296,7 +296,7 @@
 > degrees (number) : degrees of rotation  
 
 
-####rotation
+#### rotation
 
 > Set model rotation in 3d coords about given axis vector (replaces any previous rotation)
 
@@ -308,7 +308,7 @@
 > degrees (number) : degrees of rotation  
 
 
-####zoom
+#### zoom
 
 > Translate model in Z direction (zoom)
 
@@ -319,7 +319,7 @@
 >                  negative to zoom out, positive in  
 
 
-####translate
+#### translate
 
 > Translate model in 3 dimensions
 
@@ -335,7 +335,7 @@
 > z (number) : z axis shift  
 
 
-####translatex
+#### translatex
 
 > Translate model in X direction
 
@@ -344,7 +344,7 @@
 > shift (number) : x axis shift  
 
 
-####translatey
+#### translatey
 
 > Translate model in Y direction
 
@@ -353,7 +353,7 @@
 > shift (number) : y axis shift  
 
 
-####translatez
+#### translatez
 
 > Translate model in Z direction
 
@@ -362,7 +362,7 @@
 > shift (number) : z axis shift  
 
 
-####focus
+#### focus
 
 > Set model focal point in 3d coords
 
@@ -373,7 +373,7 @@
 > z (number) : z coord  
 
 
-####aperture
+#### aperture
 
 > Set camera aperture (field-of-view)
 
@@ -382,7 +382,7 @@
 > degrees (number) : degrees of viewing range  
 
 
-####focallength
+#### focallength
 
 > Set camera focal length (for stereo viewing)
 
@@ -391,7 +391,7 @@
 > len (number) : distance from camera to focal point  
 
 
-####eyeseparation
+#### eyeseparation
 
 > Set camera stereo eye separation
 
@@ -400,7 +400,7 @@
 > len (number) : distance between left and right eye camera viewpoints  
 
 
-####nearclip
+#### nearclip
 
 > Set near clip plane, before which geometry is not displayed
 
@@ -409,7 +409,7 @@
 > dist (number) : distance from camera to near clip plane  
 
 
-####farclip
+#### farclip
 
 > Set far clip plane, beyond which geometry is not displayed
 
@@ -418,7 +418,7 @@
 > dist (number) : distance from camera to far clip plane  
 
 
-####zoomclip
+#### zoomclip
 
 > Adjust near clip plane relative to current value
 
@@ -427,27 +427,27 @@
 > multiplier (number) : multiply current near clip plane by this value  
 
 
-####zerocam
+#### zerocam
 
 > Set the camera postiion to the origin (for scripting, not generally advisable)  
 
 
-####reset
+#### reset
 
 > Reset the camera to the default model view  
 
 
-####bounds
+#### bounds
 
 > Recalculate the model bounding box from geometry  
 
 
-####camera
+#### camera
 
 > Output camera state for use in model scripts  
 
 
-####resize
+#### resize
 
 > Resize view window
 
@@ -457,33 +457,33 @@
 > height (integer) : height in pixels  
 
 
-####fullscreen
+#### fullscreen
 
 > Switch viewer to full-screen mode and back to windowed mode  
 
 
-####fit
+#### fit
 
 > Adjust camera view to fit the model in window  
 
 
-####autozoom
+#### autozoom
 
 > Automatically adjust camera view to always fit the model in window (enable/disable)  
 
 
-####stereo
+#### stereo
 
 > Enable/disable stereo projection  
 > If no stereo hardware found will use red/cyan anaglyph mode  
 
 
-####coordsystem
+#### coordsystem
 
 > Switch between Right-handed and Left-handed coordinate system  
 
 
-####sort
+#### sort
 
 > Sort geometry on demand (with idle timer)
 
@@ -495,7 +495,7 @@
 > If no options passed, flags re-sort required  
 
 
-####rotation
+#### rotation
 
 > Set model rotation in 3d coords about given axis vector (replaces any previous rotation)
 
@@ -507,7 +507,7 @@
 > degrees (number) : degrees of rotation  
 
 
-####translation
+#### translation
 
 > Set model translation in 3d coords (replaces any previous translation)
 
@@ -518,11 +518,11 @@
 > z (number) : z axis shift  
 
 ---
-###Object commands:
+### Object commands:
 
 
 
-####hide
+#### hide
 
 > hide objects/geometry types
 
@@ -538,7 +538,7 @@
 > note: 'hide all' will hide all objects  
 
 
-####show
+#### show
 
 > show objects/geometry types
 
@@ -554,7 +554,7 @@
 > note: 'hide all' will show all objects  
 
 
-####delete
+#### delete
 
 > Delete objects  
 > **Usage:** delete object
@@ -562,7 +562,7 @@
 > object (integer/string) : the index or name of the object to delete (see: "list objects")  
 
 
-####load
+#### load
 
 > Load objects from database  
 > Used when running with deferred loading (-N command line switch)
@@ -572,7 +572,7 @@
 > object (integer/string) : the index or name of the object to load (see: "list objects")  
 
 
-####select
+#### select
 
 > Select object as the active object  
 > Used for setting properties of objects  
@@ -584,7 +584,7 @@
 > Leave object parameter empty to clear selection.  
 
 
-####add
+#### add
 
 > Add a new object and select as the active object
 
@@ -595,7 +595,7 @@
 > (points/labels/vectors/tracers/triangles/quads/shapes/lines)  
 
 
-####read
+#### read
 
 > Read data into selected object, appends to specified data array
 
@@ -606,7 +606,7 @@
 
 
 
-####label
+#### label
 
 > Label vertices of selected object
 
@@ -616,7 +616,7 @@
 
 
 
-####name
+#### name
 
 > Set object name
 
@@ -626,7 +626,7 @@
 > newname (string) : new name to apply  
 
 
-####vertex
+#### vertex
 
 > Add a vertex to selected object, appends to vertex array
 
@@ -639,7 +639,7 @@
 > (minX/Y/Z or maxX/Y/Z can be used in place of number for model bounding box edges)  
 
 
-####normal
+#### normal
 
 > Add a normal to selected object, appends to normal array
 
@@ -652,7 +652,7 @@
 > (minX/Y/Z or maxX/Y/Z can be used in place of number for model bounding box edges)  
 
 
-####vector
+#### vector
 
 > Add a vector to selected object, appends to vector array
 
@@ -665,7 +665,7 @@
 > (minX/Y/Z or maxX/Y/Z can be used in place of number for model bounding box edges)  
 
 
-####value
+#### value
 
 > Add a float value to selected object, appends to value array
 
@@ -675,7 +675,7 @@
 > val (number) : value to append  
 
 
-####colour
+#### colour
 
 > Add a colour value to selected object, appends to colour value array
 
@@ -684,11 +684,11 @@
 > colourval (string) : json [r,g,b(,a)] or hex RRGGBB(AA)  
 
 ---
-###Display commands:
+### Display commands:
 
 
 
-####background
+#### background
 
 > Set window background colour
 
@@ -700,7 +700,7 @@
 > invert (or omitted value) : inverts current background colour  
 
 
-####alpha
+#### alpha
 
 > Set global transparency value
 
@@ -710,7 +710,7 @@
 > value (number [0,1]) : sets opacity as real number in range [0,1] where 1.0 is fully opaque  
 
 
-####axis
+#### axis
 
 > Display/hide the axis legend
 
@@ -719,27 +719,27 @@
 > on/off (optional) : show/hide the axis, if omitted switches state  
 
 
-####scaling
+#### scaling
 
 > Disable/enable scaling, default is on, disable to view model un-scaled  
 
 
-####rulers
+#### rulers
 
 > Enable/disable axis rulers (unfinished)  
 
 
-####antialias
+#### antialias
 
 > Enable/disable multi-sample anti-aliasing (if supported by OpenGL drivers)  
 
 
-####valuerange
+#### valuerange
 
 > Adjust colourmaps on each object to fit actual value range  
 
 
-####colourmap
+#### colourmap
 
 > Set colourmap on object
 
@@ -751,7 +751,7 @@
 > data (string) : data to load into selected object's colourmap  
 
 
-####colourbar
+#### colourbar
 
 > Add a colour bar display to selected object
 
@@ -760,7 +760,7 @@
 > alignment (string) : viewport alignment (left/right/top/bottom)  
 
 
-####pointtype
+#### pointtype
 
 > Set point-rendering type on object
 
@@ -772,7 +772,7 @@
 > up/down : use 'up' or 'down' to switch to the previous/next type in list  
 
 
-####pointsample
+#### pointsample
 
 > Set point sub-sampling value
 
@@ -782,7 +782,7 @@
 > up/down : use 'up' or 'down' to sample more (up) or less (down) points  
 
 
-####border
+#### border
 
 > Set model border frame
 
@@ -794,12 +794,12 @@
 > (no value) : switch between possible values  
 
 
-####title
+#### title
 
 > Set title heading to following text  
 
 
-####scale
+#### scale
 
 > Scale model or applicable objects
 
@@ -819,7 +819,7 @@
 > value (number) or 'up/down' : scaling value or use 'up' or 'down' to reduce/increase scaling  
 
 
-####modelscale
+#### modelscale
 
 > Set model scaling, multiples by existing values
 
@@ -831,16 +831,16 @@
 > zval (number) : scaling value applied to z axis  
 
 ---
-###Scripting commands:
+### Scripting commands:
 
 
 
-####next
+#### next
 
 > Go to next timestep in sequence  
 
 
-####play
+#### play
 
 > Display model timesteps in sequence from current timestep to specified timestep
 
@@ -850,31 +850,31 @@
 > If endstep omitted, will loop continually until 'stop' command entered  
 
 
-####stop
+#### stop
 
 > Stop the looping 'play' command  
 
 
-####open
+#### open
 
 > Open the viewer window if not already done, for use in scripts  
 
 
-####interactive
+#### interactive
 
 > Switch to interactive mode, for use in scripts  
 
 ---
-###Miscellanious commands:
+### Miscellanious commands:
 
 
 
-####shaders
+#### shaders
 
 > Reload shader program files from disk  
 
 
-####blend
+#### blend
 
 > Select blending type
 
@@ -883,32 +883,32 @@
 > mode (string) : normal: multiplicative, add: additive, png: premultiplied for png output  
 
 
-####props
+#### props
 
 > Print properties on active object or global and view if none selected  
 
 
-####defaults
+#### defaults
 
 > Print all available properties and their default values  
 
 
-####test
+#### test
 
 > Create and display some test data, points, lines, quads  
 
 
-####voltest
+#### voltest
 
 > Create and display a test volume dataset  
 
 
-####newstep
+#### newstep
 
 > Add a new timestep after the current one  
 
 
-####filter
+#### filter
 
 > Set a data filter on selected object
 
@@ -921,7 +921,7 @@
 >                   eg: 0.1-0.9 will filter the lowest and highest 10% of values  
 
 
-####filterout
+#### filterout
 
 > Set a data filter on selected object
 
@@ -934,7 +934,7 @@
 >                   eg: 0.1-0.9 will filter the lowest and highest 10% of values  
 
 
-####filtermin
+#### filtermin
 
 > Modify a data filter on selected object
 
@@ -944,7 +944,7 @@
 > value (number) : the minimum value of the range to filter in or out  
 
 
-####filtermax
+#### filtermax
 
 > Modify a data filter on selected object
 
@@ -954,19 +954,19 @@
 > value (number) : the maximum value of the range to filter in or out  
 
 
-####clearfilters
+#### clearfilters
 
 > Clear filters on selected object  
 
 
-####verbose
+#### verbose
 
 > Switch verbose output mode on/off
 
 > **Usage:** verbose [off]  
 
 
-####toggle
+#### toggle
 
 > Toggle a boolean property
 
@@ -976,11 +976,11 @@
 > If an object is selected, will try there, then view, then global
 
 
-####createvolume
+#### createvolume
 
 > Create a static volume object which will receive all following volumes as timesteps  
 
 
-####clearvolume
+#### clearvolume
 
 > Clear global static volume object, any future volume loads will create a new object automatically  

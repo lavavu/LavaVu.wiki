@@ -1,4 +1,4 @@
-#LavaVu with IPython Notebooks install recipe  
+# LavaVu with IPython Notebooks install recipe  
 
 First install pip if it is not already installed:
 
