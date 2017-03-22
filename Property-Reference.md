@@ -23,7 +23,7 @@
 | ---------------- | ---------- | -------------- | ----------------------------------------- |
 |*font*          |string    |"vector"      |Font typeface vector/small/fixed/sans/serif|
 |*fontscale*     |real      |1.0           |Font scaling, note that only the vector font scales well|
-|*fontcolour*    |colour    |{0, 0, 0, 0}  |Font colour RGB(A)|
+|*fontcolour*    |colour    |[0, 0, 0, 0]  |Font colour RGB(A)|
 
 ### object
 
@@ -38,9 +38,9 @@
 |*wireframe*     |boolean   |false         |Render object surfaces as wireframe|
 |*flat*          |boolean   |false         |Renders surfaces as flat shaded, lines/vectors as 2d, faster but no 3d or lighting|
 |*depthtest*     |boolean   |true          |Set to false to disable depth test when drawing object so always drawn regardless of 3d position|
-|*dims*          |integer[3]|{0, 0, 0}     |width/height/depth override for geometry|
+|*dims*          |integer[3]|[0, 0, 0]     |width/height/depth override for geometry|
 |*rotatable*     |boolean   |true          |Set to true to apply the view rotation to this object|
-|*colour*        |colour    |{0, 0, 0, 255}|Object colour RGB(A)|
+|*colour*        |colour    |[0, 0, 0, 255]|Object colour RGB(A)|
 |*colourmap*     |integer   |-1            |id of the colourmap to use|
 |*opacitymap*    |integer   |-1            |id of opacity colourmap to use|
 |*opacity*       |real [0,1]|1.0           |Opacity of object where 0 is transparent and 1 is opaque|
@@ -52,12 +52,12 @@
 |*specular*      |real [0,1]|0.0           |Sepcular highlight lighting level (spot highlights)|
 |*clip*          |boolean   |true          |Allow object to be clipped|
 |*clipmap*       |boolean   |true          |Clipping mapped to range normalised [0,1]|
-|*xmin*          |real [0,1]|-FLT_MAX      |Object clipping, minimum x|
-|*ymin*          |real [0,1]|-FLT_MAX      |Object clipping, maximum y|
-|*zmin*          |real [0,1]|-FLT_MAX      |Object clipping, minimum z|
-|*xmax*          |real [0,1]|FLT_MAX       |Object clipping, maximum x|
-|*ymax*          |real [0,1]|FLT_MAX       |Object clipping, maximum y|
-|*zmax*          |real [0,1]|FLT_MAX       |Object clipping, maximum z|
+|*xmin*          |real [0,1]|-Infinity     |Object clipping, minimum x|
+|*ymin*          |real [0,1]|-Infinity     |Object clipping, maximum y|
+|*zmin*          |real [0,1]|-Infinity     |Object clipping, minimum z|
+|*xmax*          |real [0,1]|Infinity      |Object clipping, maximum x|
+|*ymax*          |real [0,1]|Infinity      |Object clipping, maximum y|
+|*zmax*          |real [0,1]|Infinity      |Object clipping, maximum z|
 |*filters*       |object    |json::array() |Filter list|
 |*glyphs*        |integer [0,n]|2             |Glyph quality 0=none, 1=low, higher=increasing triangulation detail (arrows/shapes etc)|
 |*scaling*       |real      |1.0           |Object scaling factor|
@@ -100,7 +100,7 @@
 |*power*         |real      |1.0           |Power used when applying transfer function, 1.0=linear mapping|
 |*samples*       |integer   |256           |Number of samples to take per ray cast, higher = better quality, slower|
 |*density*       |real      |5.0           |Density multiplier for volume data|
-|*isovalue*      |real      |FLT_MAX       |Isovalue for dynamic isosurface|
+|*isovalue*      |real      |Infinity      |Isovalue for dynamic isosurface|
 |*isoalpha*      |real [0,1]|1.0           |Transparency value for isosurface|
 |*isosmooth*     |real      |0.1           |Isosurface smoothing factor for normal calculation|
 |*isowalls*      |boolean   |true          |Connect isosurface enclosed area with walls|
@@ -108,8 +108,8 @@
 |*dminclip*      |real      |0.0           |Minimum density value to map, lower discarded|
 |*dmaxclip*      |real      |1.0           |Maximum density value to map, higher discarded|
 |*compresstextures*|boolean   |false         |Compress volume textures where possible|
-|*texturesize*   |int[3]    |{0, 0, 0}     |Volume texture size limit (for crop)|
-|*textureoffset* |int[3]    |{0, 0, 0}     |Volume texture offset (for crop)|
+|*texturesize*   |int[3]    |[0, 0, 0]     |Volume texture size limit (for crop)|
+|*textureoffset* |int[3]    |[0, 0, 0]     |Volume texture offset (for crop)|
 
 ### object(vector)
 
@@ -148,7 +148,7 @@
 | ---------------- | ---------- | -------------- | ----------------------------------------- |
 |*colourbar*     |boolean   |false         |Indicates object is a colourbar|
 |*align*         |string    |"bottom"      |Alignment of colour bar to screen edge, top/bottom/left/right|
-|*size*          |real[2]   |{0, 0}        |Dimensions of colour bar (length/breadth) in pixels or viewport size ratio|
+|*size*          |real[2]   |[0, 0]        |Dimensions of colour bar (length/breadth) in pixels or viewport size ratio|
 |*ticks*         |integer   |0             |Number of additional tick marks to draw besides start and end|
 |*tickvalues*    |float[]   |json::array() |Values of intermediate tick marks|
 |*printticks*    |boolean   |true          |Set to false to disable drawing of tick values|
@@ -165,7 +165,7 @@
 |*logscale*      |boolean   |false         |Set to true to use log scales|
 |*discrete*      |boolean   |false         |Set to true to apply colours as discrete values rather than gradient|
 |*colours*       |colours   |""            |Colour list, see [Colour map lists] for more information|
-|*range*         |real[2]   |{0.0, 0.0}    |Fixed scale range, default is to automatically calculate range based on data min/max|
+|*range*         |real[2]   |[0.0, 0.0]    |Fixed scale range, default is to automatically calculate range based on data min/max|
 |*locked*        |boolean   |false         |Set to true to lock colourmap ranges to current values|
 
 ### view
@@ -186,12 +186,12 @@
 |*timestep*      |boolean   |false         |Draw a timestep label at top right of view - CURRENTLY NOT IMPLEMENTED|
 |*antialias*     |boolean   |true          |Enable multisample anti-aliasing, only works with interactive viewing|
 |*shift*         |real      |0.            |Apply a shift to object depth sort index by this amount multiplied by id, improves visualising objects drawn at same depth|
-|*rotate*        |real[4]   |{0., 0., 0., 1.}|Camera rotation quaternion [x,y,z,w]|
-|*translate*     |real[3]   |{0., 0., 0.}  |Camera translation [x,y,z]|
-|*focus*         |real[3]   |{0., 0., 0.}  |Camera focal point [x,y,z]|
-|*scale*         |real[3]   |{1., 1., 1.}  |Global model scaling factors [x,y,z]|
-|*min*           |real[3]   |{0, 0, 0}     |Global model minimum bounds [x,y,z]|
-|*max*           |real[3]   |{0, 0, 0}     |Global model maximum bounds [x,y,z]|
+|*rotate*        |real[4]   |[0., 0., 0., 1.]|Camera rotation quaternion [x,y,z,w]|
+|*translate*     |real[3]   |[0., 0., 0.]  |Camera translation [x,y,z]|
+|*focus*         |real[3]   |[0., 0., 0.]  |Camera focal point [x,y,z]|
+|*scale*         |real[3]   |[1., 1., 1.]  |Global model scaling factors [x,y,z]|
+|*min*           |real[3]   |[0, 0, 0]     |Global model minimum bounds [x,y,z]|
+|*max*           |real[3]   |[0, 0, 0]     |Global model maximum bounds [x,y,z]|
 |*near*          |real      |0.0           |Near clipping plane position, adjusts where geometry close to the camera is clipped|
 |*far*           |real      |0.0           |Far clip plane position, adjusts where far geometry is clipped|
 |*coordsystem*   |integer   |1             |Set to determine coordinate system, 1=Right-handed (OpenGL default) -1=Left-handed|
@@ -201,11 +201,11 @@
 | **Property**     | Type       | Default        | Description                               |
 | ---------------- | ---------- | -------------- | ----------------------------------------- |
 |*caption*       |string    |"LavaVu"      |Title of window for caption area|
-|*resolution*    |integer[2]|{1024, 768}   |Window resolution X,Y|
+|*resolution*    |integer[2]|[1024, 768]   |Window resolution X,Y|
 |*fps*           |boolean   |false         |Turn on to display FPS count|
 |*filestep*      |boolean   |false         |Turn on to automatically add and switch to a new timestep after loading a data file|
 |*hideall*       |boolean   |false         |Turn on to set initial state of all loaded objects to hidden|
-|*background*    |colour    |{0, 0, 0, 255}|Background colour RGB(A)|
+|*background*    |colour    |[0, 0, 0, 255]|Background colour RGB(A)|
 |*alpha*         |real [0,1]|1.0           |Global opacity multiplier where 0 is transparent and 1 is opaque, this is combined with "opacity" prop|
 |*noload*        |boolean   |false         |Disables initial loading of object data from database, only object names loaded, use the "load" command to subsequently load selected object data|
 |*pointspheres*  |boolean   |false         |Enable rendering points as proper 3d spherical meshes|
@@ -215,13 +215,13 @@
 |*globalcam*     |boolean   |false         |Enable global camera for all models (default is separate cam for each)|
 |*vectorfont*    |boolean   |false         |Always use vector font regardless of individual object properties|
 |*volchannels*   |integer   |1             |Volume rendering output channels 1 (luminance) 3/4 (rgba)|
-|*volres*        |integer[3]|{256, 256, 256}|Volume rendering data voxel resolution X Y Z|
-|*volmin*        |real[3]   |{0., 0., 0.}  |Volume rendering min bound X Y Z|
-|*volmax*        |real[3]   |{1., 1., 1.}  |Volume rendering max bound X Y Z|
-|*volsubsample*  |int[3]    |{1, 1, 1}     |Volume rendering subsampling factor X Y Z|
+|*volres*        |integer[3]|[256, 256, 256]|Volume rendering data voxel resolution X Y Z|
+|*volmin*        |real[3]   |[0., 0., 0.]  |Volume rendering min bound X Y Z|
+|*volmax*        |real[3]   |[1., 1., 1.]  |Volume rendering max bound X Y Z|
+|*volsubsample*  |int[3]    |[1, 1, 1]     |Volume rendering subsampling factor X Y Z|
 |*slicevolumes*  |boolean   |false         |Convert full volume data sets to slices (allows cropping and sub-sampling)|
 |*slicedump*     |boolean   |false         |Export full volume data sets to slices|
-|*inscale*       |real[3]   |{1., 1., 1.}  |Geometry input scaling X Y Z|
+|*inscale*       |real[3]   |[1., 1., 1.]  |Geometry input scaling X Y Z|
 |*pointsubsample*|integer   |0             |Point render sub-sampling factor|
 |*pointdistsample*|integer   |0             |Point distance sub-sampling factor|
 |*pointattribs*  |boolean   |true          |Point size/type attributes can be applied per object (requires more GPU ram)|
