@@ -19,8 +19,8 @@
 > **Usage:** repeat count
 
 > count (integer) : repeat the last entered command count times  
-> 
-**Usage:** repeat history count (animate)
+
+> **Usage:** repeat history count (animate)
 
 > count (integer) : repeat every command in history buffer count times  
 
@@ -261,8 +261,8 @@
 
 > axis (x/y/z) : axis of rotation  
 > degrees (number) : degrees of rotation  
-> 
-**Usage:** rotate x y z
+
+> **Usage:** rotate x y z
 
 > x (number) : x axis degrees of rotation  
 > y (number) : y axis degrees of rotation  
@@ -327,8 +327,8 @@
 
 > dir (x/y/z) : direction to translate  
 > shift (number) : amount of translation  
-> 
-**Usage:** translation x y z
+
+> **Usage:** translation x y z
 
 > x (number) : x axis shift  
 > y (number) : y axis shift  
@@ -529,8 +529,8 @@
 > **Usage:** hide object
 
 > object (integer/string) : the index or name of the object to hide (see: "list objects")  
-> 
-**Usage:** hide geometry_type id
+
+> **Usage:** hide geometry_type id
 
 > geometry_type : points/labels/vectors/tracers/triangles/quads/shapes/lines/volumes  
 > id (integer, optional) : id of geometry to hide  
@@ -545,8 +545,8 @@
 > **Usage:** show object
 
 > object (integer/string) : the index or name of the object to show (see: "list objects")  
-> 
-**Usage:** show geometry_type id
+
+> **Usage:** show geometry_type id
 
 > geometry_type : points/labels/vectors/tracers/triangles/quads/shapes/lines/volumes  
 > id (integer, optional) : id of geometry to show  
@@ -588,11 +588,21 @@
 
 > Add a new object and select as the active object
 
-> **Usage:** add [object_nam] [data_type]
+> **Usage:** add [object_name] [data_type]
 
 > object_name (string) : optional name of the object to add  
 > data_type (string) : optional name of the default data type  
 > (points/labels/vectors/tracers/triangles/quads/shapes/lines)  
+
+
+#### append
+
+> Append a new geometry container to an object
+> eg: to divide line objects into segments  
+
+> **Usage:** append [object]
+
+> object (integer/string) : the index or name of the object to select (see: "list objects")  
 
 
 #### read
@@ -706,6 +716,8 @@
 
 > **Usage:** opacity/alpha value
 
+> 'opacity' is global default, applies to all objects without own opacity setting
+> 'alpha' is global override, is combined with opacity setting of all objects
 > value (integer > 1) : sets opacity as integer in range [1,255] where 255 is fully opaque  
 > value (number [0,1]) : sets opacity as real number in range [0,1] where 1.0 is fully opaque  
 
@@ -812,8 +824,8 @@
 
 > geometry_type : points/vectors/tracers/shapes  
 > value (number) or 'up/down' : scaling value or use 'up' or 'down' to reduce/increase scaling  
-> 
-**Usage:** scale object value/up/down
+
+> **Usage:** scale object value/up/down
 
 > object (integer/string) : the index or name of the object to scale (see: "list objects")  
 > value (number) or 'up/down' : scaling value or use 'up' or 'down' to reduce/increase scaling  
