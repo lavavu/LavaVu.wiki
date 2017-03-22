@@ -588,7 +588,7 @@
 #### stereo
 
 > Enable/disable stereo projection  
-> If no stereo hardware found will use red/cyan anaglyph mode  
+> If no stereo hardware found will use side-by-side mode  
 
 
 #### coordsystem
