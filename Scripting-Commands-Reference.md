@@ -107,7 +107,11 @@
 ####reload
 
 > Reload all data of current model/timestep from database  
-> (If no database, will still reload window)  
+
+> **Usage:** reload [object_id]
+
+> If an object is selected, reload will apply to that object only  
+> (If no database, will still reload data to gpu)  
 
 
 ####clear
@@ -149,6 +153,7 @@
 > **Usage:** figure up/down/value
 
 > value (integer/string) : the figure index or name to view  
+>                          if it doesn't exist it will be created  
 > up : switch to previous figure if available  
 > down : switch to next figure if available  
 
@@ -215,9 +220,10 @@
 > Encode video of model running from current timestep to specified timestep  
 > (Requires libavcodec)
 
-> **Usage:** movie endstep
+> **Usage:** movie [startstep] [endstep]
 
-> endstep (integer) : last frame timestep  
+> startstep (integer) : first frame timestep (defaults to first)  
+> endstep (integer) : last frame timestep (defaults to final)  
 
 
 ####export
@@ -600,6 +606,16 @@
 
 
 
+####label
+
+> Label vertices of selected object
+
+> **Usage:** label "labels"
+
+> labels (string) : list of newline separated label data
+
+
+
 ####name
 
 > Set object name
@@ -653,8 +669,9 @@
 
 > Add a float value to selected object, appends to value array
 
-> **Usage:** value val
+> **Usage:** value val label
 
+> label (string) : name of data set to append to  
 > val (number) : value to append  
 
 
@@ -732,6 +749,15 @@
 > colourmap (integer/string) : the index or name of the colourmap to apply (see: "list colourmaps")  
 > add : add a new colourmap to selected object  
 > data (string) : data to load into selected object's colourmap  
+
+
+####colourbar
+
+> Add a colour bar display to selected object
+
+> **Usage:** colourbar [alignment] [size]
+
+> alignment (string) : viewport alignment (left/right/top/bottom)  
 
 
 ####pointtype
@@ -886,7 +912,7 @@
 
 > Set a data filter on selected object
 
-> **Usage:** filter index min max [range]
+> **Usage:** filter index min max [map]
 
 > index (integer) : the index of the data set to filter on (see: "list data")  
 > min (number) : the minimum value of the range to filter in or out  
@@ -899,7 +925,7 @@
 
 > Set a data filter on selected object
 
-> **Usage:** filter index min max [range]
+> **Usage:** filter index min max [map]
 
 > index (integer) : the index of the data set to filter on (see: "list data")  
 > min (number) : the minimum value of the range to filter in or out  
@@ -908,20 +934,29 @@
 >                   eg: 0.1-0.9 will filter the lowest and highest 10% of values  
 
 
+####filtermin
+
+> Modify a data filter on selected object
+
+> **Usage:** filtermin index value
+
+> index (integer) : the index filter to set [0 - N-1] where N = # of filters added  
+> value (number) : the minimum value of the range to filter in or out  
+
+
+####filtermax
+
+> Modify a data filter on selected object
+
+> **Usage:** filtermax index value
+
+> index (integer) : the index filter to set [0 - N-1] where N = # of filters added  
+> value (number) : the maximum value of the range to filter in or out  
+
+
 ####clearfilters
 
 > Clear filters on selected object  
-
-
-####cache
-
-> Set the timestep cache size  
-> When cache enabled, timestep data will be loaded into memory for faster access  
-> (currently any size > 0 attempts to cache all steps)
-
-> **Usage:** cache size
-
-> size (integer) : number of timesteps, 0 to disable  
 
 
 ####verbose
@@ -944,3 +979,8 @@
 ####createvolume
 
 > Create a static volume object which will receive all following volumes as timesteps  
+
+
+####clearvolume
+
+> Clear global static volume object, any future volume loads will create a new object automatically  

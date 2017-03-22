@@ -22,6 +22,7 @@
 |*flat*          |boolean   |false         |Renders surfaces as flat shaded, lines/vectors as 2d, faster but no 3d or lighting|
 |*depthtest*     |boolean   |true          |Set to false to disable depth test when drawing object so always drawn regardless of 3d position|
 |*dims*          |integer[3]|{0, 0, 0}     |width/height/depth override for geometry|
+|*rotatable*     |boolean   |true          |Set to true to apply the view rotation to this object|
 |*colour*        |colour    |{0, 0, 0, 255}|Object colour RGB(A)|
 |*colourmap*     |integer   |-1            |id of the colourmap to use|
 |*opacitymap*    |integer   |-1            |id of opacity colourmap to use|
@@ -33,6 +34,7 @@
 |*diffuse*       |real [0,1]|0.8           |Diffuse lighting level (shading light/dark)|
 |*specular*      |real [0,1]|0.0           |Sepcular highlight lighting level (spot highlights)|
 |*clip*          |boolean   |true          |Allow object to be clipped|
+|*clipmap*       |boolean   |true          |Clipping mapped to range normalised [0,1]|
 |*xmin*          |real [0,1]|-FLT_MAX      |Object clipping, minimum x|
 |*ymin*          |real [0,1]|-FLT_MAX      |Object clipping, maximum y|
 |*zmin*          |real [0,1]|-FLT_MAX      |Object clipping, minimum z|
@@ -43,7 +45,9 @@
 |*glyphs*        |integer [0,n]|2             |Glyph quality 0=none, 1=low, higher=increasing triangulation detail (arrows/shapes etc)|
 |*scaling*       |real      |1.0           |Object scaling factor|
 |*texturefile*   |string    |""            |External texture image file path to load and apply to surface or points|
+|*fliptexture*   |boolean   |true          |Flip texture image after loading, usually required|
 |*colourby*      |integer [0,n]|0             |Index of data set to colour object by (requires colour map)|
+|*opacityby*     |integer [0,n]|1             |Index of data set to apply transparency to object by (requires opacity map)|
 
 ###object(line)
 | **Property**     | Type       | Default        | Description                               |
@@ -60,12 +64,14 @@
 |*pointsize*     |real      |1.0           |Point size scaling|
 |*pointtype*     |integer/string|1             |Point type 0/blur, 1/smooth, 2/sphere, 3/shiny, 4/flat|
 |*scalepoints*   |real      |1.0           |Point scaling multiplier, applies to all points objects|
+|*sizeby*        |integer [0,n]|1             |Index of data set to apply to point sizes|
 
 ###object(surface)
 | **Property**     | Type       | Default        | Description                               |
 | ---------------- | ---------- | -------------- | ----------------------------------------- |
 |*opaque*        |boolean   |false         |If opaque flag is set skips depth sorting step and allows individual surface properties to be applied|
 |*optimise*      |boolean   |true          |Disable this flag to skip the mesh optimisation step|
+|*vertexnormals* |boolean   |true          |Disable this flag to skip calculating vertex normals|
 
 ###object(volume)
 | **Property**     | Type       | Default        | Description                               |
@@ -73,13 +79,16 @@
 |*power*         |real      |1.0           |Power used when applying transfer function, 1.0=linear mapping|
 |*samples*       |integer   |256           |Number of samples to take per ray cast, higher = better quality, slower|
 |*density*       |real      |5.0           |Density multiplier for volume data|
-|*isovalue*      |real      |0.0           |Isovalue for dynamic isosurface|
-|*isoalpha*      |real [0,1]|0.0           |Transparency value for isosurface|
+|*isovalue*      |real      |FLT_MAX       |Isovalue for dynamic isosurface|
+|*isoalpha*      |real [0,1]|1.0           |Transparency value for isosurface|
 |*isosmooth*     |real      |0.1           |Isosurface smoothing factor for normal calculation|
 |*isowalls*      |boolean   |true          |Connect isosurface enclosed area with walls|
 |*tricubicfilter*|boolean   |false         |Apply a tricubic filter for increased smoothness|
 |*dminclip*      |real      |0.0           |Minimum density value to map, lower discarded|
 |*dmaxclip*      |real      |1.0           |Maximum density value to map, higher discarded|
+|*compresstextures*|boolean   |false         |Compress volume textures where possible|
+|*texturesize*   |int[3]    |{0, 0, 0}     |Volume texture size limit (for crop)|
+|*textureoffset* |int[3]    |{0, 0, 0}     |Volume texture offset (for crop)|
 
 ###object(vector)
 | **Property**     | Type       | Default        | Description                               |
@@ -87,7 +96,7 @@
 |*arrowhead*     |real      |2.0           |Arrow head size as a multiple of width|
 |*scalevectors*  |real      |1.0           |Vector scaling multiplier, applies to all vector objects|
 |*radius*        |real      |0.0           |Arrow fixed shaft radius, default is to calculate proportional to length|
-|*autoscale*     |boolean   |false         |Automatically scale vectors based on maximum magnitude|
+|*autoscale*     |boolean   |true          |Automatically scale vectors based on maximum magnitude|
 
 ###object(tracer)
 | **Property**     | Type       | Default        | Description                               |
@@ -105,23 +114,24 @@
 |*shapelength*   |real      |1.0           |Shape length scaling factor|
 |*shape*         |integer   |0             |Shape type: 0=ellipsoid, 1=cuboid|
 |*scaleshapes*   |real      |1.0           |Shape scaling multiplier, applies to all shape objects|
+|*widthby*       |integer [0,n]|1             |Index of data set to apply to shape widths|
+|*heightby*      |integer [0,n]|2             |Index of data set to apply to shape heights|
+|*lengthby*      |integer [0,n]|3             |Index of data set to apply to shape lengths|
 
 ###colourbar
 | **Property**     | Type       | Default        | Description                               |
 | ---------------- | ---------- | -------------- | ----------------------------------------- |
 |*colourbar*     |boolean   |false         |Indicates object is a colourbar|
-|*position*      |integer   |0             |Align position of colour bar, 1=towards left/bottom, 0=centre, -1=towards right/top|
 |*align*         |string    |"bottom"      |Alignment of colour bar to screen edge, top/bottom/left/right|
-|*lengthfactor*  |real [0,1]|0.8           |Length of colour bar as ratio of screen width or height|
-|*width*         |integer   |10            |Width of colour bar in pixels|
+|*size*          |real[2]   |{0, 0}        |Dimensions of colour bar (length/breadth) in pixels or viewport size ratio|
 |*ticks*         |integer   |0             |Number of additional tick marks to draw besides start and end|
 |*tickvalues*    |float[]   |json::array() |Values of intermediate tick marks|
 |*printticks*    |boolean   |true          |Set to false to disable drawing of tick values|
-|*units*         |string    |""            |Units to print with tick values|
-|*scientific*    |boolean   |false         |Set to true to use scientific exponential notation for tick values|
-|*precision*     |integer   |2             |Number of significant decimal digits to show|
+|*format*        |string    |"%.5g"        |Format specifier for tick values, eg: %.3[f/e/g] standard, scientific, both|
 |*scalevalue*    |real      |1.0           |Multiplier to scale tick values|
-|*border*        |integer   |1.0           |Border width to draw around colour bar|
+|*outline*       |integer   |1.0           |Outline width to draw around colour bar|
+|*offset*        |real      |0             |Margin to parallel edge in pixels or viewport size ratio|
+|*position*      |real      |0             |Margin to perpendicular edge in pixels or viewport size ratio, >0=towards left/bottom, 0=centre (horizontal only), <0=towards right/top|
 
 ###colourmap
 | **Property**     | Type       | Default        | Description                               |
@@ -148,7 +158,7 @@
 |*axislength*    |real      |0.1           |Axis legend scaling factor|
 |*timestep*      |boolean   |false         |Draw a timestep label at top right of view - CURRENTLY NOT IMPLEMENTED|
 |*antialias*     |boolean   |true          |Enable multisample anti-aliasing, only works with interactive viewing|
-|*shift*         |integer   |0             |Apply a shift to object depth sort index by this amount multiplied by id, improves visualising objects drawn at same depth|
+|*shift*         |real      |0.            |Apply a shift to object depth sort index by this amount multiplied by id, improves visualising objects drawn at same depth|
 |*rotate*        |real[4]   |{0., 0., 0., 1.}|Camera rotation quaternion [x,y,z,w]|
 |*translate*     |real[3]   |{0., 0., 0.}  |Camera translation [x,y,z]|
 |*focus*         |real[3]   |{0., 0., 0.}  |Camera focal point [x,y,z]|
@@ -164,23 +174,30 @@
 | ---------------- | ---------- | -------------- | ----------------------------------------- |
 |*caption*       |string    |"LavaVu"      |Title of window for caption area|
 |*resolution*    |integer[2]|{1024, 768}   |Window resolution X,Y|
-|*cachevolumes*  |boolean   |false         |Turn on to keep all volumes in GPU memory between timesteps|
+|*fps*           |boolean   |false         |Turn on to display FPS count|
 |*filestep*      |boolean   |false         |Turn on to automatically add and switch to a new timestep after loading a data file|
 |*hideall*       |boolean   |false         |Turn on to set initial state of all loaded objects to hidden|
 |*background*    |colour    |{0, 0, 0, 255}|Background colour RGB(A)|
+|*alpha*         |real [0,1]|1.0           |Global opacity multiplier where 0 is transparent and 1 is opaque, this is combined with "opacity" prop|
 |*noload*        |boolean   |false         |Disables initial loading of object data from database, only object names loaded, use the "load" command to subsequently load selected object data|
 |*pointspheres*  |boolean   |false         |Enable rendering points as proper 3d spherical meshes|
 |*pngalpha*      |boolean   |false         |Enable transparent png output|
 |*swapyz*        |boolean   |false         |Enable imported model y/z axis swap|
 |*trisplit*      |integer   |0             |Imported model triangle subdivision level|
 |*globalcam*     |boolean   |false         |Enable global camera for all models (default is separate cam for each)|
+|*vectorfont*    |boolean   |false         |Always use vector font regardless of individual object properties|
 |*volchannels*   |integer   |1             |Volume rendering output channels 1 (luminance) 3/4 (rgba)|
 |*volres*        |integer[3]|{256, 256, 256}|Volume rendering data voxel resolution X Y Z|
 |*volmin*        |real[3]   |{0., 0., 0.}  |Volume rendering min bound X Y Z|
 |*volmax*        |real[3]   |{1., 1., 1.}  |Volume rendering max bound X Y Z|
-|*volsubsample*  |real[3]   |{1., 1., 1.}  |Volume rendering subsampling X Y Z|
+|*volsubsample*  |int[3]    |{1, 1, 1}     |Volume rendering subsampling factor X Y Z|
+|*slicevolumes*  |boolean   |false         |Convert full volume data sets to slices (allows cropping and sub-sampling)|
+|*slicedump*     |boolean   |false         |Export full volume data sets to slices|
 |*inscale*       |real[3]   |{1., 1., 1.}  |Geometry input scaling X Y Z|
 |*pointsubsample*|integer   |0             |Point render sub-sampling factor|
 |*pointdistsample*|integer   |0             |Point distance sub-sampling factor|
 |*pointattribs*  |boolean   |true          |Point size/type attributes can be applied per object (requires more GPU ram)|
 |*pointattenuate*|boolean   |true          |Point distance size attenuation (points shrink when further from viewer ie: perspective)|
+|*sort*          |integer   |-1            |Automatic depth sorting, -1=on, 0=disabled, >0=timer|
+|*cache*         |boolean   |false         |Cache timestep varying data in ram|
+|*gpucache*      |boolean   |false         |Cache timestep varying data on gpu as well as ram (only if model size permits)|
