@@ -19,16 +19,16 @@
 
 ### all
 
-**Property name**     | Data type       | Default value       | Description                              
---------------------- | --------------- | ------------------- | -----------------------------------------
+| Property         | Type       | Default        | Description                               |
+| ---------------- | ---------- | -------------- | ----------------------------------------- |
 |*font*          |string    |"vector"      |Font typeface vector/small/fixed/sans/serif|
 |*fontscale*     |real      |1.0           |Font scaling, note that only the vector font scales well|
 |*fontcolour*    |colour    |[0, 0, 0, 0]  |Font colour RGB(A)|
 
 ### object
 
-**Property name**     | Data type       | Default value       | Description                              
---------------------- | --------------- | ------------------- | -----------------------------------------
+| Property         | Type       | Default        | Description                               |
+| ---------------- | ---------- | -------------- | ----------------------------------------- |
 |*name*          |string    |""            |Name of object|
 |*visible*       |boolean   |true          |Set to false to hide object|
 |*static*        |boolean   |false         |Set to true if object remains static regardless of timestep|
@@ -58,7 +58,7 @@
 |*xmax*          |real [0,1]|Infinity      |Object clipping, maximum x|
 |*ymax*          |real [0,1]|Infinity      |Object clipping, maximum y|
 |*zmax*          |real [0,1]|Infinity      |Object clipping, maximum z|
-|*filters*       |object    |json::array() |Filter list|
+|*filters*       |object    |[]            |Filter list|
 |*glyphs*        |integer [0,n]|2             |Glyph quality 0=none, 1=low, higher=increasing triangulation detail (arrows/shapes etc)|
 |*scaling*       |real      |1.0           |Object scaling factor|
 |*texturefile*   |string    |""            |External texture image file path to load and apply to surface or points|
@@ -68,8 +68,8 @@
 
 ### object(line)
 
-**Property name**     | Data type       | Default value       | Description                              
---------------------- | --------------- | ------------------- | -----------------------------------------
+| Property         | Type       | Default        | Description                               |
+| ---------------- | ---------- | -------------- | ----------------------------------------- |
 |*limit*         |real      |0             |Line length limit, can be used to skip drawing line segments that cross periodic boundary|
 |*link*          |boolean   |false         |To chain line vertices into longer lines set to true|
 |*scalelines*    |real      |1.0           |Line scaling multiplier, applies to all line objects|
@@ -78,8 +78,8 @@
 
 ### object(point)
 
-**Property name**     | Data type       | Default value       | Description                              
---------------------- | --------------- | ------------------- | -----------------------------------------
+| Property         | Type       | Default        | Description                               |
+| ---------------- | ---------- | -------------- | ----------------------------------------- |
 |*pointsize*     |real      |1.0           |Point size scaling|
 |*pointtype*     |integer/string|1             |Point type 0/blur, 1/smooth, 2/sphere, 3/shiny, 4/flat|
 |*scalepoints*   |real      |1.0           |Point scaling multiplier, applies to all points objects|
@@ -87,16 +87,16 @@
 
 ### object(surface)
 
-**Property name**     | Data type       | Default value       | Description                              
---------------------- | --------------- | ------------------- | -----------------------------------------
+| Property         | Type       | Default        | Description                               |
+| ---------------- | ---------- | -------------- | ----------------------------------------- |
 |*opaque*        |boolean   |false         |If opaque flag is set skips depth sorting step and allows individual surface properties to be applied|
 |*optimise*      |boolean   |true          |Disable this flag to skip the mesh optimisation step|
 |*vertexnormals* |boolean   |true          |Disable this flag to skip calculating vertex normals|
 
 ### object(volume)
 
-**Property name**     | Data type       | Default value       | Description                              
---------------------- | --------------- | ------------------- | -----------------------------------------
+| Property         | Type       | Default        | Description                               |
+| ---------------- | ---------- | -------------- | ----------------------------------------- |
 |*power*         |real      |1.0           |Power used when applying transfer function, 1.0=linear mapping|
 |*samples*       |integer   |256           |Number of samples to take per ray cast, higher = better quality, slower|
 |*density*       |real      |5.0           |Density multiplier for volume data|
@@ -113,8 +113,8 @@
 
 ### object(vector)
 
-**Property name**     | Data type       | Default value       | Description                              
---------------------- | --------------- | ------------------- | -----------------------------------------
+| Property         | Type       | Default        | Description                               |
+| ---------------- | ---------- | -------------- | ----------------------------------------- |
 |*arrowhead*     |real      |2.0           |Arrow head size as a multiple of width|
 |*scalevectors*  |real      |1.0           |Vector scaling multiplier, applies to all vector objects|
 |*radius*        |real      |0.0           |Arrow fixed shaft radius, default is to calculate proportional to length|
@@ -122,8 +122,8 @@
 
 ### object(tracer)
 
-**Property name**     | Data type       | Default value       | Description                              
---------------------- | --------------- | ------------------- | -----------------------------------------
+| Property         | Type       | Default        | Description                               |
+| ---------------- | ---------- | -------------- | ----------------------------------------- |
 |*steps*         |integer   |0             |Number of time steps to trace particle path|
 |*taper*         |boolean   |true          |Taper width of tracer arrow up as we get closer to current timestep|
 |*fade*          |boolean   |false         |Fade opacity of tracer arrow in from transparent as we get closer to current timestep|
@@ -131,8 +131,8 @@
 
 ### object(shape)
 
-**Property name**     | Data type       | Default value       | Description                              
---------------------- | --------------- | ------------------- | -----------------------------------------
+| Property         | Type       | Default        | Description                               |
+| ---------------- | ---------- | -------------- | ----------------------------------------- |
 |*shapewidth*    |real      |1.0           |Shape width scaling factor|
 |*shapeheight*   |real      |1.0           |Shape height scaling factor|
 |*shapelength*   |real      |1.0           |Shape length scaling factor|
@@ -144,13 +144,13 @@
 
 ### colourbar
 
-**Property name**     | Data type       | Default value       | Description                              
---------------------- | --------------- | ------------------- | -----------------------------------------
+| Property         | Type       | Default        | Description                               |
+| ---------------- | ---------- | -------------- | ----------------------------------------- |
 |*colourbar*     |boolean   |false         |Indicates object is a colourbar|
 |*align*         |string    |"bottom"      |Alignment of colour bar to screen edge, top/bottom/left/right|
 |*size*          |real[2]   |[0, 0]        |Dimensions of colour bar (length/breadth) in pixels or viewport size ratio|
 |*ticks*         |integer   |0             |Number of additional tick marks to draw besides start and end|
-|*tickvalues*    |float[]   |json::array() |Values of intermediate tick marks|
+|*tickvalues*    |float[]   |[]            |Values of intermediate tick marks|
 |*printticks*    |boolean   |true          |Set to false to disable drawing of tick values|
 |*format*        |string    |"%.5g"        |Format specifier for tick values, eg: %.3[f/e/g] standard, scientific, both|
 |*scalevalue*    |real      |1.0           |Multiplier to scale tick values|
@@ -160,8 +160,8 @@
 
 ### colourmap
 
-**Property name**     | Data type       | Default value       | Description                              
---------------------- | --------------- | ------------------- | -----------------------------------------
+| Property         | Type       | Default        | Description                               |
+| ---------------- | ---------- | -------------- | ----------------------------------------- |
 |*logscale*      |boolean   |false         |Set to true to use log scales|
 |*discrete*      |boolean   |false         |Set to true to apply colours as discrete values rather than gradient|
 |*colours*       |colours   |""            |Colour list, see [Colour map lists] for more information|
@@ -170,12 +170,13 @@
 
 ### view
 
-**Property name**     | Data type       | Default value       | Description                              
---------------------- | --------------- | ------------------- | -----------------------------------------
+| Property         | Type       | Default        | Description                               |
+| ---------------- | ---------- | -------------- | ----------------------------------------- |
 |*title*         |string    |""            |Title to display at top centre of view|
 |*zoomstep*      |integer   |-1            |When to apply camera auto-zoom to fit model to window, -1=never, 0=first timestep only, 1=every timestep|
 |*margin*        |integer   |20            |Margin in pixels to leave around edge of model when to applying camera auto-zoom|
 |*rulers*        |boolean   |false         |Draw rulers around object axes|
+|*ruleraxes*     |string    |"xyz"         |Which figure axes to draw rulers beside (xyzXYZ) lowercase = min, capital = max |
 |*rulerticks*    |integer   |5             |Number of tick marks to display on rulers|
 |*rulerwidth*    |real      |1.5           |Width of ruler lines|
 |*border*        |integer   |1.0           |Border width around model boundary, 0=disabled|
@@ -198,8 +199,8 @@
 
 ### global
 
-**Property name**     | Data type       | Default value       | Description                              
---------------------- | --------------- | ------------------- | -----------------------------------------
+| Property         | Type       | Default        | Description                               |
+| ---------------- | ---------- | -------------- | ----------------------------------------- |
 |*caption*       |string    |"LavaVu"      |Title of window for caption area|
 |*resolution*    |integer[2]|[1024, 768]   |Window resolution X,Y|
 |*fps*           |boolean   |false         |Turn on to display FPS count|
