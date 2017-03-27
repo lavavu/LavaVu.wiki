@@ -25,28 +25,7 @@ Install required packages, numpy and scipy are optional but recommended:
 pip install ipython jupyter numpy scipy
 ```
 
-Install Swig
-
-**LINUX (Debian/Ubuntu)**
-
-```
-sudo apt-get install swig
-```
-
-**MAC**
-
-(With Homebrew)
-```
-sudo brew install swig
-```
-
-(With Macports)
-```
-sudo port install swig
-sudo port install swig-python
-```
-
-Install LavaVu and build with python bindings
+Install LavaVu and build
 
 ```
 git clone https://github.com/okaluza/LavaVu
