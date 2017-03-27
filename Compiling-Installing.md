@@ -37,9 +37,7 @@ It can be run with
 * Adds lib path, can be used to point to a specific libGL location to use
 
 ## Python bindings
-If **swig** is installed, the python bindings will be built automatically, to rebuild, invoke:
-
-    make swig -B
+The python bindings will be built automatically using the pre-generated interface files.
 
 To test from Python:
     
@@ -52,6 +50,10 @@ To test from Python:
 To allow access from outside the install directory, add it to your python path, eg:
 
     export PYTHONPATH=${PYTHONPATH}:${HOME}/LavaVu
+
+If **swig** is installed, the interface can be rebuilt by invoking:
+
+    make swig
 
 ## IPython
 
