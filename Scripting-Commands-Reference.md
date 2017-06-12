@@ -8,13 +8,13 @@
  - **[Output](#output-commands)**  
 [image](#image), [images](#images), [outwidth](#outwidth), [outheight](#outheight), [movie](#movie), [export](#export), [save](#save)
  - **[View](#view-commands)**  
-[rotate](#rotate), [rotatex](#rotatex), [rotatey](#rotatey), [rotatez](#rotatez), [rotation](#rotation), [zoom](#zoom), [translate](#translate), [translatex](#translatex), [translatey](#translatey), [translatez](#translatez), [focus](#focus), [aperture](#aperture), [focallength](#focallength), [eyeseparation](#eyeseparation), [nearclip](#nearclip), [farclip](#farclip), [zoomclip](#zoomclip), [zerocam](#zerocam), [reset](#reset), [bounds](#bounds), [camera](#camera), [resize](#resize), [fullscreen](#fullscreen), [fit](#fit), [autozoom](#autozoom), [stereo](#stereo), [coordsystem](#coordsystem), [sort](#sort), [rotation](#rotation), [translation](#translation)
+[rotate](#rotate), [rotatex](#rotatex), [rotatey](#rotatey), [rotatez](#rotatez), [rotation](#rotation), [zoom](#zoom), [translate](#translate), [translatex](#translatex), [translatey](#translatey), [translatez](#translatez), [autorotate](#autorotate), [focus](#focus), [aperture](#aperture), [focallength](#focallength), [eyeseparation](#eyeseparation), [nearclip](#nearclip), [farclip](#farclip), [zoomclip](#zoomclip), [zerocam](#zerocam), [reset](#reset), [bounds](#bounds), [camera](#camera), [resize](#resize), [fullscreen](#fullscreen), [fit](#fit), [autozoom](#autozoom), [stereo](#stereo), [coordsystem](#coordsystem), [sort](#sort), [rotation](#rotation), [translation](#translation)
  - **[Object](#object-commands)**  
-[hide](#hide), [show](#show), [delete](#delete), [load](#load), [select](#select), [add](#add), [append](#append), [read](#read), [label](#label), [name](#name), [vertex](#vertex), [normal](#normal), [vector](#vector), [value](#value), [colour](#colour)
+[hide](#hide), [show](#show), [delete](#delete), [load](#load), [select](#select), [add](#add), [append](#append), [read](#read), [label](#label), [name](#name), [vertex](#vertex), [normal](#normal), [vector](#vector), [value](#value), [colour](#colour), [isosurface](#isosurface)
  - **[Display](#display-commands)**  
 [background](#background), [alpha](#alpha), [axis](#axis), [scaling](#scaling), [rulers](#rulers), [antialias](#antialias), [valuerange](#valuerange), [colourmap](#colourmap), [colourbar](#colourbar), [pointtype](#pointtype), [pointsample](#pointsample), [border](#border), [title](#title), [scale](#scale), [modelscale](#modelscale)
  - **[Scripting](#scripting-commands)**  
-[next](#next), [play](#play), [stop](#stop), [open](#open), [interactive](#interactive)
+[next](#next), [play](#play), [stop](#stop), [open](#open), [interactive](#interactive), [event](#event)
  - **[Miscellanious](#miscellanious-commands)**  
 [shaders](#shaders), [blend](#blend), [props](#props), [defaults](#defaults), [test](#test), [voltest](#voltest), [newstep](#newstep), [filter](#filter), [filterout](#filterout), [filtermin](#filtermin), [filtermax](#filtermax), [clearfilters](#clearfilters), [verbose](#verbose), [toggle](#toggle), [createvolume](#createvolume), [clearvolume](#clearvolume)
 
@@ -247,7 +247,7 @@
  >   
  > **Usage:** export [format] [object]  
  >   
- > format (string) : json/csv/db (left blank: compressed db)  
+ > format (string) : json/csv/db/dbz (default: dbz = compressed db)  
  > object (integer/string) : the index or name of the object to export (see: "list objects")  
  > object_name (string) : the name of the object to export (see: "list objects")  
  > If object ommitted all will be exported  
@@ -375,6 +375,12 @@
  > **Usage:** translationz shift  
  >   
  > shift (number) : z axis shift  
+
+
+### autorotate
+
+ > Auto-Rotate model to face camera if flat in X or Y dimensions  
+ >   
 
 
 ### focus
@@ -709,6 +715,16 @@
  > colourval (string) : json [r,g,b(,a)] or hex RRGGBB(AA)  
 
 
+### isosurface
+
+ > Generate an isosurface from a volume object  
+ >   
+ > **Usage:** isosurface [isovalue]  
+ >   
+ > isovalue (number) : isovalue to draw the surface at,  
+ >                     if not specified, will use 'isovalues' property  
+
+
 ---
 ## Display commands:
 
@@ -890,6 +906,11 @@
 ### interactive
 
  > Switch to interactive mode, for use in scripts  
+
+
+### event
+
+ > Check for and process input events, for use in animated scripts  
 
 
 ---

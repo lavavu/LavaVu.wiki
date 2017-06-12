@@ -56,7 +56,7 @@ Hold [ALT] plus:
 [v] [ENTER]  hide/show all vector arrow fields
 [t] [ENTER]  hide/show all tracer trajectories
 [q] [ENTER]  hide/show all quad surfaces (scalar fields, cross sections etc.)
-[u] [ENTER]  hide/show all triangle surfaces (isosurfaces)
+[u] [ENTER]  hide/show all triangle surfaces
 [s] [ENTER]  hide/show all shapes
 [l] [ENTER]  hide/show all lines
 [ESC][ENTER] quit program
