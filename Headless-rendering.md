@@ -35,3 +35,11 @@ Builds our own libGL that works with X11/glx apps
 Must be linked in directly when building LavaVu, eg:
 
     make -j4 LIBDIR=$HOME/mesa-11.0.7/build/linux-x86_64/gallium/targets/libgl-xlib/
+
+### Headless testing on OS X
+The user must be logged in to the local machine or OpenGL will not work, this is an OS X limitation and can't be worked around unfortunately.  
+
+The error message if not logged in will be something like:
+```
+RegisterApplication(), FAILED TO establish the default connection to the WindowServer, _CGSDefaultConnection() is NULL.
+```
