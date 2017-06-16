@@ -2,13 +2,13 @@
 # Scripting command reference
 
  - **[General](#general-commands)**  
-[quit](#quit), [repeat](#repeat), [animate](#animate), [history](#history), [clearhistory](#clearhistory), [pause](#pause), [list](#list), [timestep](#timestep), [jump](#jump), [model](#model), [reload](#reload), [clear](#clear)
+[quit](#quit), [repeat](#repeat), [animate](#animate), [history](#history), [clearhistory](#clearhistory), [pause](#pause), [list](#list), [timestep](#timestep), [jump](#jump), [model](#model), [reload](#reload), [redraw](#redraw), [clear](#clear)
  - **[Input](#input-commands)**  
-[file](#file), [script](#script), [figure](#figure), [view](#view), [scan](#scan)
+[file](#file), [script](#script), [figure](#figure), [savefigure](#savefigure), [view](#view), [scan](#scan)
  - **[Output](#output-commands)**  
 [image](#image), [images](#images), [outwidth](#outwidth), [outheight](#outheight), [movie](#movie), [export](#export), [save](#save)
  - **[View](#view-commands)**  
-[rotate](#rotate), [rotatex](#rotatex), [rotatey](#rotatey), [rotatez](#rotatez), [rotation](#rotation), [zoom](#zoom), [translate](#translate), [translatex](#translatex), [translatey](#translatey), [translatez](#translatez), [autorotate](#autorotate), [focus](#focus), [aperture](#aperture), [focallength](#focallength), [eyeseparation](#eyeseparation), [nearclip](#nearclip), [farclip](#farclip), [zoomclip](#zoomclip), [zerocam](#zerocam), [reset](#reset), [bounds](#bounds), [camera](#camera), [resize](#resize), [fullscreen](#fullscreen), [fit](#fit), [autozoom](#autozoom), [stereo](#stereo), [coordsystem](#coordsystem), [sort](#sort), [rotation](#rotation), [translation](#translation)
+[rotate](#rotate), [rotatex](#rotatex), [rotatey](#rotatey), [rotatez](#rotatez), [rotation](#rotation), [zoom](#zoom), [translate](#translate), [translatex](#translatex), [translatey](#translatey), [translatez](#translatez), [translation](#translation), [autorotate](#autorotate), [focus](#focus), [aperture](#aperture), [focallength](#focallength), [eyeseparation](#eyeseparation), [nearclip](#nearclip), [farclip](#farclip), [zoomclip](#zoomclip), [zerocam](#zerocam), [reset](#reset), [bounds](#bounds), [camera](#camera), [resize](#resize), [fullscreen](#fullscreen), [fit](#fit), [autozoom](#autozoom), [stereo](#stereo), [coordsystem](#coordsystem), [sort](#sort)
  - **[Object](#object-commands)**  
 [hide](#hide), [show](#show), [delete](#delete), [load](#load), [select](#select), [add](#add), [append](#append), [read](#read), [label](#label), [name](#name), [vertex](#vertex), [normal](#normal), [vector](#vector), [value](#value), [colour](#colour), [isosurface](#isosurface)
  - **[Display](#display-commands)**  
@@ -129,6 +129,11 @@
  > (If no database, will still reload data to gpu)  
 
 
+### redraw
+
+ > Redraw all object data, required after changing some parameters but may be slow  
+
+
 ### clear
 
  > Clear all data of current model/timestep  
@@ -163,14 +168,24 @@
 
 ### figure
 
- > Set figure to view (when available)  
+ > Set figure to view  
  >   
  > **Usage:** figure up/down/value  
  >   
  > value (integer/string) : the figure index or name to view  
- >                          if it doesn't exist it will be created  
  > up : switch to previous figure if available  
  > down : switch to next figure if available  
+
+
+### savefigure
+
+ > Store current vis settings in a figure  
+ >   
+ > **Usage:** figure name  
+ >   
+ > name (string) : the figure name to save  
+ >                 if ommitted, currently active or default figure will be saved  
+ >                 if it doesn't exist it will be created  
 
 
 ### view
@@ -377,6 +392,17 @@
  > shift (number) : z axis shift  
 
 
+### translation
+
+ > Set model translation in 3d coords (replaces any previous translation)  
+ >   
+ > **Usage:** translation x y z  
+ >   
+ > x (number) : x axis shift  
+ > y (number) : y axis shift  
+ > z (number) : z axis shift  
+
+
 ### autorotate
 
  > Auto-Rotate model to face camera if flat in X or Y dimensions  
@@ -514,29 +540,6 @@
  > off : no sorting  
  > timer : sort after 1.5 second timeout  
  > If no options passed, flags re-sort required  
-
-
-### rotation
-
- > Set model rotation in 3d coords about given axis vector (replaces any previous rotation)  
- >   
- > **Usage:** rotation x y z degrees  
- >   
- > x (number) : axis of rotation x component  
- > y (number) : axis of rotation y component  
- > z (number) : axis of rotation z component  
- > degrees (number) : degrees of rotation  
-
-
-### translation
-
- > Set model translation in 3d coords (replaces any previous translation)  
- >   
- > **Usage:** translation x y z  
- >   
- > x (number) : x axis shift  
- > y (number) : y axis shift  
- > z (number) : z axis shift  
 
 
 ---

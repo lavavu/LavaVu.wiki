@@ -201,7 +201,7 @@
 
 | Property         | Type       | Default        | Description                               |
 | ---------------- | ---------- | -------------- | ----------------------------------------- |
-|*bounds*          | object     | []             | Read only bounding box (min/max)|
+|*bounds*          | real[][]   | []             | Read only bounding box (min/max)|
 |*caption*         | string     | "default"      | Title for caption area and image output filenames|
 |*resolution*      | integer[2] | [1024,768]     | Window resolution X,Y|
 |*fps*             | boolean    | false          | Turn on to display FPS count|
