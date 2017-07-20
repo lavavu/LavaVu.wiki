@@ -43,3 +43,29 @@ The error message if not logged in will be something like:
 ```
 RegisterApplication(), FAILED TO establish the default connection to the WindowServer, _CGSDefaultConnection() is NULL.
 ```
+
+### Building Mesa llvmpipe on NCI Raijin
+
+This is what worked for me with Mesa 17.1.5:
+```bash
+wget https://mesa.freedesktop.org/archive/mesa-17.1.5.tar.xz
+tar xvf mesa-17.1.5.tar.xz 
+cd mesa-17.1.5
+module load gcc/5.2.0
+module load scons
+module load python/2.7.11
+pip install --user Mako
+
+LLVM_BASE=/apps/llvm/4.0.0-gcc520
+CPLUS_INCLUDE_PATH=${LLVM_BASE}/include:${CPLUS_INCLUDE_PATH}
+LIBRARY_PATH=${LLVM_BASE}/lib:${PATH}
+LD_LIBRARY_PATH=${LLVM_BASE}/lib:${LD_LIBRARY_PATH}
+CPATH=${LLVM_BASE}/include:${CPATH}
+PATH=${LLVM_BASE}/bin:${PATH}
+LLVM_ROOT=${LLVM_BASE}
+C_INCLUDE_PATH=${LLVM_BASE}/include:${C_INCLUDE_PATH}
+LD_RUN_PATH=${LLVM_BASE}/lib:${LD_RUN_PATH}
+LLVM_VERSION=4.0.0
+
+scons build=release libgl-xlib
+```
