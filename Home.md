@@ -2,7 +2,7 @@
 
 [Introduction](https://github.com/OKaluza/LavaVu/blob/master/README.md)
 
-[[Compiling Installing]] building the software from source
+[[Compiling Installing]] building the software from source  
 [[LavaVu and IPython Install Recipe]] installation with IPython
 
 [[Commandline Arguments]] lists ways LavaVu can be controlled from the command line.
