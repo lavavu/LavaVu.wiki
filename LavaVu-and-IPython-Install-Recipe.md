@@ -19,7 +19,7 @@ virtualenv python-default
 source ~/python-default/bin/activate;
 ```
 
-Install required packages, numpy and scipy are optional but recommended:
+Install required packages, scipy is optional but useful:
 
 ```
 pip install ipython jupyter numpy scipy
