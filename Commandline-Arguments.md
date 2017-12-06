@@ -13,6 +13,7 @@
 | -q#     | quality, web server jpeg quality (0=don't serve images)
 | -n#     | number of threads to launch for web server #
 | -Q      | quiet mode, no status updates to screen
+| -s      | stereo, request a quad-buffer stereo context
 
 |         | Model options
 | ------- | -------------

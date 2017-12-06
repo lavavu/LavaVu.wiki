@@ -2,11 +2,11 @@
 # Scripting command reference
 
  - **[General](#general-commands)**  
-[quit](#quit), [repeat](#repeat), [animate](#animate), [history](#history), [clearhistory](#clearhistory), [pause](#pause), [list](#list), [timestep](#timestep), [jump](#jump), [model](#model), [reload](#reload), [redraw](#redraw), [clear](#clear)
+[quit](#quit), [repeat](#repeat), [animate](#animate), [history](#history), [clearhistory](#clearhistory), [pause](#pause), [list](#list), [step](#step), [timestep](#timestep), [jump](#jump), [model](#model), [reload](#reload), [redraw](#redraw), [clear](#clear)
  - **[Input](#input-commands)**  
 [file](#file), [script](#script), [figure](#figure), [savefigure](#savefigure), [view](#view), [scan](#scan)
  - **[Output](#output-commands)**  
-[image](#image), [images](#images), [outwidth](#outwidth), [outheight](#outheight), [movie](#movie), [export](#export), [save](#save)
+[image](#image), [images](#images), [outwidth](#outwidth), [outheight](#outheight), [movie](#movie), [record](#record), [export](#export), [save](#save)
  - **[View](#view-commands)**  
 [rotate](#rotate), [rotatex](#rotatex), [rotatey](#rotatey), [rotatez](#rotatez), [rotation](#rotation), [zoom](#zoom), [translate](#translate), [translatex](#translatex), [translatey](#translatey), [translatez](#translatez), [translation](#translation), [autorotate](#autorotate), [focus](#focus), [aperture](#aperture), [focallength](#focallength), [eyeseparation](#eyeseparation), [nearclip](#nearclip), [farclip](#farclip), [zoomclip](#zoomclip), [zerocam](#zerocam), [reset](#reset), [bounds](#bounds), [camera](#camera), [resize](#resize), [fullscreen](#fullscreen), [fit](#fit), [autozoom](#autozoom), [stereo](#stereo), [coordsystem](#coordsystem), [sort](#sort)
  - **[Object](#object-commands)**  
@@ -14,7 +14,7 @@
  - **[Display](#display-commands)**  
 [background](#background), [alpha](#alpha), [axis](#axis), [scaling](#scaling), [rulers](#rulers), [antialias](#antialias), [valuerange](#valuerange), [colourmap](#colourmap), [colourbar](#colourbar), [pointtype](#pointtype), [pointsample](#pointsample), [border](#border), [title](#title), [scale](#scale), [modelscale](#modelscale)
  - **[Scripting](#scripting-commands)**  
-[next](#next), [play](#play), [stop](#stop), [open](#open), [interactive](#interactive), [event](#event)
+[next](#next), [play](#play), [stop](#stop), [open](#open), [interactive](#interactive)
  - **[Miscellanious](#miscellanious-commands)**  
 [shaders](#shaders), [blend](#blend), [props](#props), [defaults](#defaults), [test](#test), [voltest](#voltest), [newstep](#newstep), [filter](#filter), [filterout](#filterout), [filtermin](#filtermin), [filtermax](#filtermax), [clearfilters](#clearfilters), [verbose](#verbose), [toggle](#toggle), [createvolume](#createvolume), [clearvolume](#clearvolume)
 
@@ -31,13 +31,10 @@
 
  > Repeat commands from history  
  >   
- > **Usage:** repeat count  
+ > **Usage:** repeat [count=1] [N=1]  
  >   
- > count (integer) : repeat the last entered command count times  
- >   
- > **Usage:** repeat history count (animate)  
- >   
- > count (integer) : repeat every command in history buffer count times  
+ > count (integer) : repeat commands count times  
+ > N (integer) : repeat the last N commands  
 
 
 ### animate
@@ -85,6 +82,17 @@
  > colourmaps : show colourmap list  
  > elements : show geometry elements by id in terminal  
  > data : show available data sets in selected object or all  
+
+
+### step
+
+ > Set timestep to view  
+ >   
+ > **Usage:** timestep up/down/value  
+ >   
+ > value (integer) : the timestep to view  
+ > up : switch to previous timestep if available  
+ > down : switch to next timestep if available  
 
 
 ### timestep
@@ -254,6 +262,17 @@
  >   
  > startstep (integer) : first frame timestep (defaults to first)  
  > endstep (integer) : last frame timestep (defaults to final)  
+ > fps (integer) : fps, default=30  
+
+
+### record
+
+ > Encode video of all frames displayed at specified framerate  
+ > (Requires libavcodec)  
+ >   
+ > **Usage:** record (framerate)  
+ >   
+ > framerate (integer): frames per second (default 30)  
 
 
 ### export
@@ -328,14 +347,19 @@
 
 ### rotation
 
- > Set model rotation in 3d coords about given axis vector (replaces any previous rotation)  
+ > Set model rotation (replaces any previous rotation)  
  >   
- > **Usage:** rotation x y z degrees  
+ > **Usage:** rotation x y z [w]  
  >   
- > x (number) : axis of rotation x component  
- > y (number) : axis of rotation y component  
- > z (number) : axis of rotation z component  
- > degrees (number) : degrees of rotation  
+ > x (number) : rotation x component  
+ > y (number) : rotation y component  
+ > z (number) : rotation z component  
+ > w (number) : rotation w component  
+ > If only x,y,z are provided they determine the rotation  
+ > about these axis (roll/pitch/yaw)  
+ > If x,y,z,w are provided, the rotation is loaded  
+ > as a quaternion with these components  
+ >   
 
 
 ### zoom
@@ -534,12 +558,11 @@
 
  > Sort geometry on demand (with idle timer)  
  >   
- > **Usage:** sort on/off/timer  
+ > **Usage:** sort on/off  
  >   
  > on : (default) sort after model rotation  
  > off : no sorting  
- > timer : sort after 1.5 second timeout  
- > If no options passed, flags re-sort required  
+ > If no options passed, does immediate re-sort  
 
 
 ---
@@ -909,11 +932,6 @@
 ### interactive
 
  > Switch to interactive mode, for use in scripts  
-
-
-### event
-
- > Check for and process input events, for use in animated scripts  
 
 
 ---
