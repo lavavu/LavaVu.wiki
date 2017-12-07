@@ -20,26 +20,25 @@ source ~/python-default/bin/activate;
 ```
 
 Install required packages, scipy is optional but useful:
-
+(If not using virtualenv, use pip install --user)
 ```
 pip install ipython jupyter numpy scipy
 ```
 
-Install LavaVu and build
+Install LavaVu
 
+```
+pip install lavavu
+```
+
+(Or alternatively, build from source)
 ```
 git clone https://github.com/okaluza/LavaVu
 cd LavaVu
 make -j4
 ```
 
-Test (ESC,ENTER to exit):
-
-```
-bin/LavaVu
-```
-
-Test with python (ESC,ENTER to exit):
+Test with python (ESC,ENTER to exit interactive mode):
 
 ```
 python
