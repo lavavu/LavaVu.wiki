@@ -1,7 +1,9 @@
 # Compiling LavaVu
 
 ## Dependencies
-OpenGL: make sure you have up-to-date graphics drivers with development headers installed
+OpenGL: make sure you have up-to-date graphics drivers with development headers installed  
+On Linux you may need some developer tools and headers first, eg: Ubuntu:
+`sudo apt install build-essential libgl1-mesa-dev libx11-dev`
 
 Other dependencies are included or optional so shouldn't require installation
 
