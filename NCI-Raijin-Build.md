@@ -1,4 +1,4 @@
-
+```
 module purge
 #module load dot pbs gcc/5.2.0 hdf5/1.8.14p python/2.7.11 python/2.7.11-matplotlib openmpi/1.8.4
 module load underworld/2.3.0
@@ -38,3 +38,4 @@ cd LavaVu/
 jupyter notebook --no-browser --ip 0.0.0.0
 #Copy token and go to
 #http://raijin.nci.org.au:8888/?token=TOKEN
+```
