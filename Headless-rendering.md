@@ -69,3 +69,10 @@ LLVM_VERSION=4.0.0
 
 scons build=release libgl-xlib
 ```
+
+### Mesa 18
+The Scons build no longer appears to support the target libgl-xlib...
+
+ftp://ftp.freedesktop.org/pub/mesa/mesa-18.0.2.tar.gz
+sudo apt-get install autoconf scons libedit-dev llvm-dev bison flex python-mako pkg-config libexpat1-dev
+./configure --enable-glx=gallium-xlib --with-gallium-drivers=swrast --disable-dri --disable-gbm --disable-egl
