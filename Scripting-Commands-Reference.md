@@ -6,7 +6,7 @@
  - **[Input](#input-commands)**  
 [file](#file), [script](#script), [figure](#figure), [savefigure](#savefigure), [view](#view), [scan](#scan)
  - **[Output](#output-commands)**  
-[image](#image), [images](#images), [outwidth](#outwidth), [outheight](#outheight), [movie](#movie), [record](#record), [export](#export), [save](#save)
+[image](#image), [images](#images), [outwidth](#outwidth), [outheight](#outheight), [movie](#movie), [record](#record), [bake](#bake), [export](#export), [csv](#csv), [json](#json), [save](#save), [tiles](#tiles)
  - **[View](#view-commands)**  
 [rotate](#rotate), [rotatex](#rotatex), [rotatey](#rotatey), [rotatez](#rotatez), [rotation](#rotation), [zoom](#zoom), [translate](#translate), [translatex](#translatex), [translatey](#translatey), [translatez](#translatez), [translation](#translation), [autorotate](#autorotate), [focus](#focus), [aperture](#aperture), [focallength](#focallength), [eyeseparation](#eyeseparation), [nearclip](#nearclip), [farclip](#farclip), [zoomclip](#zoomclip), [zerocam](#zerocam), [reset](#reset), [bounds](#bounds), [camera](#camera), [resize](#resize), [fullscreen](#fullscreen), [fit](#fit), [autozoom](#autozoom), [stereo](#stereo), [coordsystem](#coordsystem), [sort](#sort)
  - **[Object](#object-commands)**  
@@ -14,7 +14,7 @@
  - **[Display](#display-commands)**  
 [background](#background), [alpha](#alpha), [axis](#axis), [scaling](#scaling), [rulers](#rulers), [antialias](#antialias), [valuerange](#valuerange), [colourmap](#colourmap), [colourbar](#colourbar), [pointtype](#pointtype), [pointsample](#pointsample), [border](#border), [title](#title), [scale](#scale), [modelscale](#modelscale)
  - **[Scripting](#scripting-commands)**  
-[next](#next), [play](#play), [stop](#stop), [open](#open), [interactive](#interactive)
+[next](#next), [play](#play), [stop](#stop), [open](#open), [server](#server), [interactive](#interactive), [display](#display)
  - **[Miscellanious](#miscellanious-commands)**  
 [shaders](#shaders), [blend](#blend), [props](#props), [defaults](#defaults), [test](#test), [voltest](#voltest), [newstep](#newstep), [filter](#filter), [filterout](#filterout), [filtermin](#filtermin), [filtermax](#filtermax), [clearfilters](#clearfilters), [verbose](#verbose), [toggle](#toggle), [createvolume](#createvolume), [clearvolume](#clearvolume)
 
@@ -88,22 +88,22 @@
 
  > Set timestep to view  
  >   
- > **Usage:** timestep up/down/value  
+ > **Usage:** timestep -/+/value  
  >   
  > value (integer) : the timestep to view  
- > up : switch to previous timestep if available  
- > down : switch to next timestep if available  
+ > - : switch to previous timestep if available  
+ > + : switch to next timestep if available  
 
 
 ### timestep
 
  > Set timestep to view  
  >   
- > **Usage:** timestep up/down/value  
+ > **Usage:** timestep -/+/value  
  >   
  > value (integer) : the timestep to view  
- > up : switch to previous timestep if available  
- > down : switch to next timestep if available  
+ > - : switch to previous timestep if available  
+ > + : switch to next timestep if available  
 
 
 ### jump
@@ -270,20 +270,53 @@
  > Encode video of all frames displayed at specified framerate  
  > (Requires libavcodec)  
  >   
- > **Usage:** record (framerate)  
+ > **Usage:** record (framerate) (quality)  
  >   
  > framerate (integer): frames per second (default 30)  
+ > quality (integer): 1=low/2=medium/3=high (default 3)  
+
+
+### bake
+
+ > 'Bake' model geometry, turns dynamic meshes into static by permanently replacing higher level  
+ > glyph types (vector/tracer/shape) with generated low-level primitives (point/line/triangle)  
+ > This removes the ability to change the glyph properties used to create primitives,  
+ > but makes the meshes render much faster in animations as they don't need to be regenerated  
+ >   
+ > **Usage:** bake [object]  
+ >   
+ > object (integer/string) : the index or name of object to bake, defaults to all (see: "list objects")  
 
 
 ### export
 
- > Export object data  
+ > Export model database  
  >   
- > **Usage:** export [format] [object]  
+ > **Usage:** export [filename] [objects] [uncompressed]  
  >   
- > format (string) : json/csv/db/dbz (default: dbz = compressed db)  
- > object (integer/string) : the index or name of the object to export (see: "list objects")  
- > object_name (string) : the name of the object to export (see: "list objects")  
+ > filename (string) : the name of the file to export to, extension must be .gldb  
+ > objects (integer/string) : the indices or names of the objects to export (see: "list objects")  
+ > uncompressed : add this to skip the zlib compression step in the export process  
+ > If object ommitted all will be exported  
+
+
+### csv
+
+ > Export CSV data  
+ >   
+ > **Usage:** csv [objects]  
+ >   
+ > objects (integer/string) : the indices or names of the objects to export (see: "list objects")  
+ > If object ommitted all will be exported  
+
+
+### json
+
+ > Export json data  
+ >   
+ > **Usage:** json [object]  
+ >   
+ > objects (integer/string) : the indices or names of the objects to export (see: "list objects")  
  > If object ommitted all will be exported  
 
 
@@ -296,6 +329,12 @@
  > file (string) : name of file to import  
  > If filename omitted and database loaded, will save the state  
  > to the active figure in the database instead  
+
+
+### tiles
+
+ > Save a tiled image of selected volume dataset  
+ > **Usage:** tiles (object)  
 
 
 ---
@@ -805,19 +844,18 @@
 
 ### valuerange
 
- > Adjust colourmaps on each object to fit actual value range  
+ > Adjust colourmaps on object to fit actual value range  
 
 
 ### colourmap
 
  > Set colourmap on object  
  >   
- > **Usage:** colourmap object [colourmap / "add" | "data"]  
+ > **Usage:** colourmap object [colourmap / data]  
  >   
  > object (integer/string) : the index or name of the object to set (see: "list objects")  
  > colourmap (integer/string) : the index or name of the colourmap to apply (see: "list colourmaps")  
- > add : add a new colourmap to selected object  
- > data (string) : data to load into selected object's colourmap  
+ > data (string) : data to load into selected object's colourmap, if no colourmap one will be added  
 
 
 ### colourbar
@@ -929,9 +967,23 @@
  > Open the viewer window if not already done, for use in scripts  
 
 
+### server
+
+ > Start web server  
+ >   
+ > **Usage:** server [port]  
+ >   
+ > port (integer) : server port, default 8080 or next available  
+
+
 ### interactive
 
  > Switch to interactive mode, for use in scripts  
+ >   
+ > **Usage:** interactive [noshow]  
+ >   
+ > noshow (literal) : default is to show visible interactive window, set this to activate event loop  
+ > without showing window, can use browser interactive mode  
 
 
 ---

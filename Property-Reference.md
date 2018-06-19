@@ -19,7 +19,9 @@
 
 | Property         | Type       | Default        | Description                               |
 | ---------------- | ---------- | -------------- | ----------------------------------------- |
-|*renderlist*      | string     | "sortedtriangles quads vectors tracers shapes sortedpoints labels lines volume" | List of renderers created and order they are displayed. Valid types are: volume,triangles,sortedtriangles,quads,vectors,tracers,shapes,points,sortedpoints,labels,lines,links|
+|*renderers*       | object     | [["labels"],["points","sortedpoints","particles","spheres"],["quads","grid"],["triangles","sortedtriangles","mesh","surface"],["vectors","arrows"],["tracers","streamlines"],["lines","sortedlines","links","tubes"],["shapes"],["volume","volumes"],["screen","fullscreen"]] | Holds list of available renderer types that can be created and their aliases, grouped in order of base types (label/point/grid/tri/vector/tracer/line/shape/volume/screen) read only.|
+|*renderlist*      | string     | "sortedtriangles quads vectors tracers shapes sortedpoints labels lines volume screen" | List of default renderers created and order they are displayed. For valid types see "renderers" property.|
+|*glyphrenderlist* | string     | "sortedtriangles points lines" | List of renderers created for glyph rendering and order they are displayed.|
 |*font*            | string     | "vector"       | Font typeface vector/small/fixed/sans/serif|
 |*fontscale*       | real       | 1.0            | Font scaling, note that only the 'vector' font scales well|
 |*fontcolour*      | colour     | [0,0,0,0]      | Font colour RGB(A)|
@@ -30,12 +32,17 @@
 | ---------------- | ---------- | -------------- | ----------------------------------------- |
 |*name*            | string     | ""             | Name of object|
 |*visible*         | boolean    | true           | Set to false to hide object|
-|*geometry*        | string     | "points"       | Geometry type to load when adding new data|
+|*geometry*        | string     | "points"       | Geometry renderer type to load into when adding new data|
+|*renderer*        | string     | ""             | Create a custom renderer using label provided instead of using the default renderers, type of renderer created based on the "geometry" property|
+|*shaders*         | object     | []             | Custom shaders for rendering object, either filenames or source strings, provide either [fragment], [vertex, fragment] or [geometry, vertex, fragment]|
+|*uniforms*        | object     | []             | Custom shader uniforms for rendering objects, list of uniform names, will be copied from property data|
+|*steprange*       | boolean    | true           | Calculate dynamic range values per step rather than over full time range|
 |*lit*             | boolean    | true           | Apply lighting to object|
 |*cullface*        | boolean    | false          | Cull back facing polygons of object surfaces|
 |*wireframe*       | boolean    | false          | Render object surfaces as wireframe|
 |*flat*            | boolean    | false          | Renders surfaces as flat shaded, lines/vectors/tracers as 2d, faster but no 3d or lighting|
 |*depthtest*       | boolean    | true           | Set to false to disable depth test when drawing object so always drawn regardless of 3d position|
+|*depthwrite*      | boolean    | true           | Set to false to disable depth buffer write when drawing object, so other objects behind it will still be drawn and will appear in front if drawn after this object|
 |*dims*            | integer[3] | [0,0,0]        | width/height/depth override for geometry|
 |*rotatable*       | boolean    | false          | Set to true to apply the view rotation to this object|
 |*shift*           | real       | 0.0            | Apply a shift to object position by this amount multiplied by model size, to fix depth fighting when visualising objects drawn at same depth|
@@ -49,6 +56,7 @@
 |*ambient*         | real [0,1] | 0.4            | Ambient lighting level (background constant light)|
 |*diffuse*         | real [0,1] | 0.65           | Diffuse lighting level (shading light/dark)|
 |*specular*        | real [0,1] | 0.0            | Specular highlight lighting level (spot highlights)|
+|*shininess*       | real [0,1] | 0.5            | Specular shininess factor, controls size of highlight|
 |*lightpos*        | real[3]    | [0.1,-0.1,2.0] | Light position X Y Z relative to camera position (follows camera)|
 |*clip*            | boolean    | true           | Allow object to be clipped|
 |*clipmap*         | boolean    | true           | Clipping mapped to range normalised [0,1]|
@@ -61,10 +69,11 @@
 |*filters*         | object     | []             | Filter list|
 |*glyphs*          | integer [0,n] | 2              | Glyph quality 0=none, 1=low, higher=increasing triangulation detail (arrows/shapes etc)|
 |*scaling*         | real       | 1.0            | Object scaling factor|
-|*texture*         | string     | ""             | External texture image file path to load and apply to surface or points|
+|*texture*         | string     | ""             | Apply a texture, either external texture image file path to load or colourmap|
 |*fliptexture*     | boolean    | true           | Flip texture image after loading, usually required|
+|*repeat*          | boolean    | false          | Repeat texture image enabled, default is clamp to edges|
 |*colourby*        | string or integer | 0              | Index or label of data set to colour object by (requires colour map)|
-|*opacityby*       | string or integer | 1              | Index or label of data set to apply transparency to object by (requires opacity map)|
+|*opacityby*       | string or integer | ""             | Index or label of data set to apply transparency to object by (requires opacity map)|
 
 ### object(line)
 
@@ -83,7 +92,7 @@
 |*pointsize*       | real       | 1.0            | Point size scaling|
 |*pointtype*       | integer/string | 1              | Point type 0/blur, 1/smooth, 2/sphere, 3/shiny, 4/flat|
 |*scalepoints*     | real       | 1.0            | Point scaling multiplier, applies to all points objects|
-|*sizeby*          | string or integer | 1              | Index or label of data set to apply to point sizes|
+|*sizeby*          | string or integer | ""             | Index or label of data set to apply to point sizes|
 
 ### object(surface)
 
@@ -92,6 +101,7 @@
 |*opaque*          | boolean    | false          | If opaque flag is set skips depth sorting step and allows individual surface properties to be applied|
 |*optimise*        | boolean    | true           | Disable this flag to skip the mesh optimisation step|
 |*vertexnormals*   | boolean    | true           | Disable this flag to skip calculating vertex normals|
+|*flip*            | boolean    | false          | Set this flag to reverse the surface faces (currently implemented for grids only)|
 
 ### object(volume)
 
@@ -101,12 +111,13 @@
 |*samples*         | integer    | 256            | Number of samples to take per ray cast, higher = better quality, slower|
 |*density*         | real       | 5.0            | Density multiplier for volume data|
 |*isovalue*        | real       | Infinity       | Isovalue for dynamic isosurface|
+|*isovalues*       | real[]     | []             | Isovalues to extract from volume into mesh isosurface|
 |*isoalpha*        | real [0,1] | 1.0            | Transparency value for isosurface|
 |*isosmooth*       | real       | 0.1            | Isosurface smoothing factor for normal calculation|
 |*isowalls*        | boolean    | true           | Connect isosurface enclosed area with walls|
 |*tricubicfilter*  | boolean    | false          | Apply a tricubic filter for increased smoothness|
-|*dminclip*        | real       | 0.0            | Minimum density value to map, lower discarded|
-|*dmaxclip*        | real       | 1.0            | Maximum density value to map, higher discarded|
+|*minclip*         | real       | 0.0            | Minimum density value to map, lower discarded|
+|*maxclip*         | real       | 1.0            | Maximum density value to map, higher discarded|
 |*compresstextures*| boolean    | false          | Compress volume textures where possible|
 |*texturesize*     | int[3]     | [0,0,0]        | Volume texture size limit (for crop)|
 |*textureoffset*   | int[3]     | [0,0,0]        | Volume texture offset (for crop)|
@@ -115,11 +126,12 @@
 
 | Property         | Type       | Default        | Description                               |
 | ---------------- | ---------- | -------------- | ----------------------------------------- |
+|*scalemax*        | real       | 0.0            | Length scaling maximum, sets the range over which vectors will be scaled [0,scalemax]. Default automatically calculated based on data max|
 |*arrowhead*       | real       | 5.0            | Arrow head size as a multiple of length or radius, if < 1.0 is multiple of length, if > 1.0 is multiple of radius|
 |*scalevectors*    | real       | 1.0            | Vector scaling multiplier, applies to all vector objects|
 |*radius*          | real       | 0.02           | Arrow shaft radius as ratio of vector length|
+|*thickness*       | real       | 0.0            | Arrow shaft thickness as fixed value (overrides "radius")|
 |*length*          | real       | 0.0            | Arrow fixed length, default is to use vector magnitude|
-|*minlen*          | real       | 0.0            | Minimum length, below which lines will be drawn instead of 3d arrows|
 |*normalise*       | real       | 1.0            | Normalisation factor to adjust between vector arrows scaled to their vector length or all arrows having a constant length. If 0.0 vectors are scaled to their vector length, if 1.0 vectors are all scaled to the constant "length" property (if property length=0.0, this is ignored).|
 |*autoscale*       | boolean    | true           | Automatically scale vectors based on maximum magnitude|
 
@@ -130,7 +142,7 @@
 |*steps*           | integer    | 0              | Number of time steps to trace particle path|
 |*taper*           | boolean    | true           | Taper width of tracer arrow up as we get closer to current timestep|
 |*fade*            | boolean    | false          | Fade opacity of tracer arrow in from transparent as we get closer to current timestep|
-|*connect*         | boolean    | true           | Set falst to render tracers as points instead of connected lines|
+|*connect*         | boolean    | true           | Set false to render tracers as points instead of connected lines|
 |*scaletracers*    | real       | 1.0            | Tracer scaling multiplier, applies to all tracer objects|
 
 ### object(shape)
@@ -169,7 +181,7 @@
 | ---------------- | ---------- | -------------- | ----------------------------------------- |
 |*logscale*        | boolean    | false          | Set to true to use log scales|
 |*discrete*        | boolean    | false          | Set to true to apply colours as discrete values rather than gradient|
-|*colours*         | colours    | []             | Colour list, see [Colour map lists] for more information|
+|*colours*         | colours    | []             | Colour list (or string), see [Colour map lists] for more information|
 |*range*           | real[2]    | [0.0,0.0]      | Fixed scale range, default is to automatically calculate range based on data min/max|
 |*locked*          | boolean    | false          | Set to true to lock colourmap ranges to current values|
 
@@ -189,7 +201,7 @@
 |*bordercolour*    | colour     | "grey"         | Colour of model boundary border|
 |*axis*            | boolean    | true           | Draw X/Y/Z legend showing model axes orientation|
 |*axislength*      | real       | 0.1            | Axis legend scaling factor|
-|*quality*         | integer    | 2              | Read only: Over-sample antialiasing level, for off-screen rendering|
+|*axisbox*         | real[4]    | [0,0,0,0]      | Custom dimensions of viewport for drawing the axis (x, y, width, height) proportional to main viewport size|
 |*rotate*          | real[4]    | [0.0,0.0,0.0,1.0] | Camera rotation quaternion [x,y,z,w]|
 |*xyzrotate*       | real[3]    | [0.0,0.0,0.0]  | Camera rotation as Euler angles [x,y,z] - output only|
 |*translate*       | real[3]    | [0.0,0.0,0.0]  | Camera translation [x,y,z]|
@@ -199,6 +211,8 @@
 |*max*             | real[3]    | [0,0,0]        | Global model maximum bounds [x,y,z]|
 |*near*            | real       | 0.0            | Near clipping plane position, adjusts where geometry close to the camera is clipped|
 |*far*             | real       | 0.0            | Far clip plane position, adjusts where far geometry is clipped|
+|*aperture*        | real       | 45.0           | Aperture or Field-Of-View in degrees|
+|*orthographic*    | boolean    | false          | Enable to switch to an orthographic projection instead of the default perspective projection|
 |*coordsystem*     | integer    | 1              | Set to determine coordinate system, 1=Right-handed (OpenGL default) -1=Left-handed|
 |*follow*          | boolean    | false          | Enable to follow the model bounding box centre with camera as it changes|
 
@@ -206,6 +220,7 @@
 
 | Property         | Type       | Default        | Description                               |
 | ---------------- | ---------- | -------------- | ----------------------------------------- |
+|*quality*         | integer    | 2              | Read only: Over-sample antialiasing level, for off-screen rendering|
 |*bounds*          | real[][]   | []             | Read only bounding box (min/max)|
 |*caption*         | string     | "default"      | Title for caption area and image output filenames|
 |*resolution*      | integer[2] | [1024,768]     | Window resolution X,Y|
@@ -216,7 +231,7 @@
 |*background*      | colour     | [0,0,0,255]    | Background colour RGB(A)|
 |*alpha*           | real [0,1] | 1.0            | Global opacity multiplier where 0 is transparent and 1 is opaque, this is combined with "opacity" prop|
 |*noload*          | boolean    | false          | Disables initial loading of object data from database, only object names loaded, use the "load" command to subsequently load selected object data|
-|*pointspheres*    | boolean    | false          | Enable rendering points as proper 3d spherical meshes, TODO: deprecate and implement as a renderer type 'particles' that can plot points or spheres|
+|*merge*           | boolean    | false          | Enable to load subsequent databases into the current model, if disabled then each database is loaded into a new model|
 |*pngalpha*        | boolean    | false          | Enable transparent png output|
 |*swapyz*          | boolean    | false          | Enable imported model y/z axis swap|
 |*trisplit*        | integer    | 0              | Imported model triangle subdivision level. Can also be set to 1 to force vertex normals to be recalculated by ignoring any present in the loaded model data.|
@@ -236,7 +251,8 @@
 |*pointattribs*    | boolean    | true           | Point size/type attributes can be applied per object (requires more GPU ram)|
 |*pointattenuate*  | boolean    | true           | Point distance size attenuation (points shrink when further from viewer ie: perspective)|
 |*sort*            | boolean    | true           | Automatic depth sorting enabled|
-|*cache*           | boolean    | false          | Cache timestep varying data in ram|
+|*cache*           | boolean    | false          | Cache all time varying data in ram on initial load|
 |*gpucache*        | boolean    | false          | Cache timestep varying data on gpu as well as ram (only if model size permits)|
+|*clearstep*       | boolean    | false          | Clear all time varying data from previous step on loading another|
 |*timestep*        | integer    | -1             | Holds the current model timestep, read only, -1 indicates no time varying data loaded|
 |*data*            | dict       | null           | Holds a dictionary of data sets in the current model by label, read only|
