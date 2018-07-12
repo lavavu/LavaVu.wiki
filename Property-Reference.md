@@ -244,7 +244,6 @@
 |*volsubsample*    | int[3]     | [1,1,1]        | Volume rendering subsampling factor X Y Z|
 |*slicevolumes*    | boolean    | false          | Convert full volume data sets to slices (allows cropping and sub-sampling)|
 |*slicedump*       | boolean    | false          | Export full volume data sets to slices|
-|*inscale*         | real[3]    | [1.0,1.0,1.0]  | Geometry input scaling X Y Z|
 |*pointsubsample*  | integer    | 0              | Point render sub-sampling factor|
 |*pointmaxcount*   | integer    | 0              | Point render maximum count before auto sub-sampling|
 |*pointdistsample* | integer    | 0              | Point distance sub-sampling factor|
