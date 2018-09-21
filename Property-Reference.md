@@ -108,7 +108,7 @@
 | Property         | Type       | Default        | Description                               |
 | ---------------- | ---------- | -------------- | ----------------------------------------- |
 |*power*           | real       | 1.0            | Power used when applying transfer function, 1.0=linear mapping|
-|*samples*         | integer    | 256            | Number of samples to take per ray cast, higher = better quality, slower|
+|*samples*         | integer    | 256            | Number of samples to take per ray cast, higher = better quality, but slower|
 |*density*         | real       | 5.0            | Density multiplier for volume data|
 |*isovalue*        | real       | Infinity       | Isovalue for dynamic isosurface|
 |*isovalues*       | real[]     | []             | Isovalues to extract from volume into mesh isosurface|
@@ -166,7 +166,7 @@
 |*align*           | string     | "bottom"       | Alignment of colour bar to screen edge, top/bottom/left/right|
 |*size*            | real[2]    | [0,0]          | Dimensions of colour bar (length/breadth) in pixels or viewport size ratio|
 |*ticks*           | integer    | 0              | Number of additional tick marks to draw besides start and end|
-|*tickvalues*      | float[]    | []             | Values of intermediate tick marks|
+|*tickvalues*      | real[]     | []             | Values of intermediate tick marks|
 |*printticks*      | boolean    | true           | Set to false to disable drawing of intermediate tick values|
 |*format*          | string     | "%.5g"         | Format specifier for tick values, eg: %.3[f/e/g] standard, scientific, both|
 |*scalevalue*      | real       | 1.0            | Multiplier to scale tick values|
@@ -191,7 +191,7 @@
 | ---------------- | ---------- | -------------- | ----------------------------------------- |
 |*title*           | string     | ""             | Title to display at top centre of view|
 |*zoomstep*        | integer    | -1             | When to apply camera auto-zoom to fit model to window, -1=never, 0=first timestep only, 1=every timestep|
-|*margin*          | integer    | 20             | Margin in pixels to leave around edge of model when to applying camera auto-zoom|
+|*margin*          | real       | 0.025          | Margin in pixels (when >= 1) or ratio of viewport width (when < 1.0) around edges of model when to applying camera auto-zoom|
 |*rulers*          | boolean    | false          | Draw rulers around object axes|
 |*ruleraxes*       | string     | "xyz"          | Which figure axes to draw rulers beside (xyzXYZ) lowercase = min, capital = max |
 |*rulerticks*      | integer    | 5              | Number of tick marks to display on rulers|

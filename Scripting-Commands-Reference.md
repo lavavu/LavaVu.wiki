@@ -16,7 +16,7 @@
  - **[Scripting](#scripting-commands)**  
 [next](#next), [play](#play), [stop](#stop), [open](#open), [server](#server), [interactive](#interactive), [display](#display)
  - **[Miscellanious](#miscellanious-commands)**  
-[shaders](#shaders), [blend](#blend), [props](#props), [defaults](#defaults), [test](#test), [voltest](#voltest), [newstep](#newstep), [filter](#filter), [filterout](#filterout), [filtermin](#filtermin), [filtermax](#filtermax), [clearfilters](#clearfilters), [verbose](#verbose), [toggle](#toggle), [createvolume](#createvolume), [clearvolume](#clearvolume)
+[shaders](#shaders), [blend](#blend), [props](#props), [defaults](#defaults), [test](#test), [voltest](#voltest), [newstep](#newstep), [filter](#filter), [filterout](#filterout), [filtermin](#filtermin), [filtermax](#filtermax), [clearfilters](#clearfilters), [verbose](#verbose), [toggle](#toggle), [createvolume](#createvolume), [clearvolume](#clearvolume), [palette](#palette)
 
 ---
 ## General commands:
@@ -258,7 +258,9 @@
  > Encode video of model running from current timestep to specified timestep  
  > (Requires libavcodec)  
  >   
+ > **Usage:** movie [endstep]  
  > **Usage:** movie [startstep] [endstep]  
+ > **Usage:** movie [startstep] [endstep] [fps]  
  >   
  > startstep (integer) : first frame timestep (defaults to first)  
  > endstep (integer) : last frame timestep (defaults to final)  
@@ -1105,4 +1107,13 @@
 ### clearvolume
 
  > Clear global static volume object, any future volume loads will create a new object automatically  
+
+
+### palette
+
+ > Export colour data of selected object  
+ >   
+ > **Usage:** palette [type]  
+ >   
+ > type (string) : type of export (image/json/text) default = text  
 
