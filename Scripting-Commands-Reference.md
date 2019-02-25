@@ -8,13 +8,13 @@
  - **[Output](#output-commands)**  
 [image](#image), [images](#images), [outwidth](#outwidth), [outheight](#outheight), [movie](#movie), [record](#record), [bake](#bake), [export](#export), [csv](#csv), [json](#json), [save](#save), [tiles](#tiles)
  - **[View](#view-commands)**  
-[rotate](#rotate), [rotatex](#rotatex), [rotatey](#rotatey), [rotatez](#rotatez), [rotation](#rotation), [zoom](#zoom), [translate](#translate), [translatex](#translatex), [translatey](#translatey), [translatez](#translatez), [translation](#translation), [autorotate](#autorotate), [focus](#focus), [aperture](#aperture), [focallength](#focallength), [eyeseparation](#eyeseparation), [nearclip](#nearclip), [farclip](#farclip), [zoomclip](#zoomclip), [zerocam](#zerocam), [reset](#reset), [bounds](#bounds), [camera](#camera), [resize](#resize), [fullscreen](#fullscreen), [fit](#fit), [autozoom](#autozoom), [stereo](#stereo), [coordsystem](#coordsystem), [sort](#sort)
+[rotate](#rotate), [rotatex](#rotatex), [rotatey](#rotatey), [rotatez](#rotatez), [rotation](#rotation), [zoom](#zoom), [translate](#translate), [translatex](#translatex), [translatey](#translatey), [translatez](#translatez), [translation](#translation), [autorotate](#autorotate), [spin](#spin), [focus](#focus), [aperture](#aperture), [focallength](#focallength), [eyeseparation](#eyeseparation), [nearclip](#nearclip), [farclip](#farclip), [zoomclip](#zoomclip), [zerocam](#zerocam), [reset](#reset), [bounds](#bounds), [camera](#camera), [resize](#resize), [fullscreen](#fullscreen), [fit](#fit), [autozoom](#autozoom), [stereo](#stereo), [coordsystem](#coordsystem), [sort](#sort)
  - **[Object](#object-commands)**  
 [hide](#hide), [show](#show), [delete](#delete), [load](#load), [select](#select), [add](#add), [append](#append), [read](#read), [label](#label), [name](#name), [vertex](#vertex), [normal](#normal), [vector](#vector), [value](#value), [colour](#colour), [isosurface](#isosurface)
  - **[Display](#display-commands)**  
-[background](#background), [alpha](#alpha), [axis](#axis), [scaling](#scaling), [rulers](#rulers), [antialias](#antialias), [valuerange](#valuerange), [colourmap](#colourmap), [colourbar](#colourbar), [pointtype](#pointtype), [pointsample](#pointsample), [border](#border), [title](#title), [scale](#scale), [modelscale](#modelscale)
+[background](#background), [alpha](#alpha), [axis](#axis), [rulers](#rulers), [antialias](#antialias), [valuerange](#valuerange), [colourmap](#colourmap), [colourbar](#colourbar), [pointtype](#pointtype), [pointsample](#pointsample), [border](#border), [title](#title), [scale](#scale), [modelscale](#modelscale)
  - **[Scripting](#scripting-commands)**  
-[next](#next), [play](#play), [stop](#stop), [open](#open), [server](#server), [interactive](#interactive), [display](#display)
+[next](#next), [play](#play), [stop](#stop), [open](#open), [interactive](#interactive), [display](#display)
  - **[Miscellanious](#miscellanious-commands)**  
 [shaders](#shaders), [blend](#blend), [props](#props), [defaults](#defaults), [test](#test), [voltest](#voltest), [newstep](#newstep), [filter](#filter), [filterout](#filterout), [filtermin](#filtermin), [filtermax](#filtermax), [clearfilters](#clearfilters), [verbose](#verbose), [toggle](#toggle), [createvolume](#createvolume), [clearvolume](#clearvolume), [palette](#palette)
 
@@ -275,7 +275,7 @@
  > **Usage:** record (framerate) (quality)  
  >   
  > framerate (integer): frames per second (default 30)  
- > quality (integer): 1=low/2=medium/3=high (default 3)  
+ > quality (integer): 1=low/2=medium/3=high (default 1)  
 
 
 ### bake
@@ -471,6 +471,17 @@
 ### autorotate
 
  > Auto-Rotate model to face camera if flat in X or Y dimensions  
+ >   
+
+
+### spin
+
+ > Auto-spin model, animates  
+ >   
+ > **Usage:** spin axis degrees  
+ >   
+ > axis (x/y/z) : axis of rotation  
+ > degrees (number) : degrees of rotation per frame  
  >   
 
 
@@ -829,11 +840,6 @@
  > on/off (optional) : show/hide the axis, if omitted switches state  
 
 
-### scaling
-
- > Disable/enable scaling, default is on, disable to view model un-scaled  
-
-
 ### rulers
 
  > Enable/disable axis rulers (unfinished)  
@@ -969,23 +975,16 @@
  > Open the viewer window if not already done, for use in scripts  
 
 
-### server
-
- > Start web server  
- >   
- > **Usage:** server [port]  
- >   
- > port (integer) : server port, default 8080 or next available  
-
-
 ### interactive
 
  > Switch to interactive mode, for use in scripts  
  >   
  > **Usage:** interactive [noshow]  
  >   
- > noshow (literal) : default is to show visible interactive window, set this to activate event loop  
- > without showing window, can use browser interactive mode  
+ > options (string) : "noshow" default is to show visible interactive window, set this to activate event loop  
+ >                    without showing window, can use browser interactive mode  
+ >                    "noloop" : set this option to show the interactive window only,  
+ >                    and handle events outside on returning  
 
 
 ---
@@ -1113,7 +1112,7 @@
 
  > Export colour data of selected object  
  >   
- > **Usage:** palette [type]  
+ > **Usage:** palette [type] [filename]  
  >   
  > type (string) : type of export (image/json/text) default = text  
 

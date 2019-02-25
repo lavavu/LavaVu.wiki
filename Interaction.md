@@ -21,6 +21,7 @@ Hold [shift] and use the scroll wheel to move the clip plane in and out.
 
 
 Hold [ALT] plus:
+[space]      Play/pause animation or stop recording
 [*]          Auto zoom to fit ON/OFF
 [/]          Stereo ON/OFF
 [\]          Switch coordinate system Right-handed/Left-handed

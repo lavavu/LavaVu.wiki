@@ -14,6 +14,8 @@
  * [colourmap](#colourmap)
  * [view](#view)
  * [global](#global)
+ * [view](#view)
+ * [global](#global)
 
 ### all
 
@@ -60,12 +62,12 @@
 |*lightpos*        | real[3]    | [0.1,-0.1,2.0] | Light position X Y Z relative to camera position (follows camera)|
 |*clip*            | boolean    | true           | Allow object to be clipped|
 |*clipmap*         | boolean    | true           | Clipping mapped to range normalised [0,1]|
-|*xmin*            | real [0,1] | -Infinity      | Object clipping, minimum x|
-|*ymin*            | real [0,1] | -Infinity      | Object clipping, maximum y|
-|*zmin*            | real [0,1] | -Infinity      | Object clipping, minimum z|
-|*xmax*            | real [0,1] | Infinity       | Object clipping, maximum x|
-|*ymax*            | real [0,1] | Infinity       | Object clipping, maximum y|
-|*zmax*            | real [0,1] | Infinity       | Object clipping, maximum z|
+|*xmin*            | real [0,1] | 1.0            | Object clipping, minimum x|
+|*ymin*            | real [0,1] | 1.0            | Object clipping, maximum y|
+|*zmin*            | real [0,1] | 1.0            | Object clipping, minimum z|
+|*xmax*            | real [0,1] | 0.0            | Object clipping, maximum x|
+|*ymax*            | real [0,1] | 0.0            | Object clipping, maximum y|
+|*zmax*            | real [0,1] | 0.0            | Object clipping, maximum z|
 |*filters*         | object     | []             | Filter list|
 |*glyphs*          | integer [0,n] | 2              | Glyph quality 0=none, 1=low, higher=increasing triangulation detail (arrows/shapes etc)|
 |*scaling*         | real       | 1.0            | Object scaling factor|
@@ -110,7 +112,7 @@
 |*power*           | real       | 1.0            | Power used when applying transfer function, 1.0=linear mapping|
 |*samples*         | integer    | 256            | Number of samples to take per ray cast, higher = better quality, but slower|
 |*density*         | real       | 5.0            | Density multiplier for volume data|
-|*isovalue*        | real       | Infinity       | Isovalue for dynamic isosurface|
+|*isovalue*        | real       | 0.0            | Isovalue for dynamic isosurface|
 |*isovalues*       | real[]     | []             | Isovalues to extract from volume into mesh isosurface|
 |*isoalpha*        | real [0,1] | 1.0            | Transparency value for isosurface|
 |*isosmooth*       | real       | 0.1            | Isosurface smoothing factor for normal calculation|
@@ -195,6 +197,8 @@
 |*rulers*          | boolean    | false          | Draw rulers around object axes|
 |*ruleraxes*       | string     | "xyz"          | Which figure axes to draw rulers beside (xyzXYZ) lowercase = min, capital = max |
 |*rulerticks*      | integer    | 5              | Number of tick marks to display on rulers|
+|*rulerformat*     | string     | "%-10.3f"      | Format specifier for ruler tick values, eg: %.3[f/e/g] standard, scientific, both|
+|*rulerlabels*     | string[][] | []             | Tick labels to display on rulers, 2d array, one dimension per model axis, replaces rulerticks. If values are numeric, will define the position value, otherwise define the label only.|
 |*rulerwidth*      | real       | 1.5            | Width of ruler lines|
 |*border*          | integer    | 1.0            | Border width around model boundary, 0=disabled|
 |*fillborder*      | boolean    | false          | Draw filled background box around model boundary|
@@ -202,7 +206,7 @@
 |*axis*            | boolean    | true           | Draw X/Y/Z legend showing model axes orientation|
 |*axislength*      | real       | 0.1            | Axis legend scaling factor|
 |*axisbox*         | real[4]    | [0,0,0,0]      | Custom dimensions of viewport for drawing the axis (x, y, width, height) proportional to main viewport size|
-|*rotate*          | real[4]    | [0.0,0.0,0.0,1.0] | Camera rotation quaternion [x,y,z,w]|
+|*rotate*          | quaternion | [0.0,0.0,0.0,1.0] | Camera rotation quaternion [x,y,z,w]|
 |*xyzrotate*       | real[3]    | [0.0,0.0,0.0]  | Camera rotation as Euler angles [x,y,z] - output only|
 |*translate*       | real[3]    | [0.0,0.0,0.0]  | Camera translation [x,y,z]|
 |*focus*           | real[3]    | [0.0,0.0,0.0]  | Camera focal point [x,y,z]|
@@ -228,7 +232,17 @@
 |*fps*             | boolean    | false          | Turn on to display FPS count|
 |*filestep*        | boolean    | false          | Turn on to automatically add and switch to a new timestep after loading a data file|
 |*hideall*         | boolean    | false          | Turn on to set initial state of all loaded objects to hidden|
+
+### view
+
+| Property         | Type       | Default        | Description                               |
+| ---------------- | ---------- | -------------- | ----------------------------------------- |
 |*background*      | colour     | [0,0,0,255]    | Background colour RGB(A)|
+
+### global
+
+| Property         | Type       | Default        | Description                               |
+| ---------------- | ---------- | -------------- | ----------------------------------------- |
 |*alpha*           | real [0,1] | 1.0            | Global opacity multiplier where 0 is transparent and 1 is opaque, this is combined with "opacity" prop|
 |*noload*          | boolean    | false          | Disables initial loading of object data from database, only object names loaded, use the "load" command to subsequently load selected object data|
 |*merge*           | boolean    | false          | Enable to load subsequent databases into the current model, if disabled then each database is loaded into a new model|
