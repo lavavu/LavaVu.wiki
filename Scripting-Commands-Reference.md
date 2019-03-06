@@ -1115,4 +1115,5 @@
  > **Usage:** palette [type] [filename]  
  >   
  > type (string) : type of export (image/json/text) default = text  
+ > filename (string) : defaults to palette.[png/json/txt]  
 
