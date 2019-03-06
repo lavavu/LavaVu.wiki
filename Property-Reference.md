@@ -12,11 +12,6 @@
  * [object(shape)](#objectshape)
  * [colourbar](#colourbar)
  * [colourmap](#colourmap)
- * [global](#global)
- * [view](#view)
- * [global](#global)
- * [view](#view)
- * [global](#global)
  * [view](#view)
  * [global](#global)
 
@@ -191,23 +186,31 @@
 |*range*           | real[2]    | [0.0,0.0]      | Fixed scale range, default is to automatically calculate range based on data min/max|
 |*locked*          | boolean    | false          | Set to true to lock colourmap ranges to current values|
 
-### global
-
-| Property         | Type       | Default        | Description                               |
-| ---------------- | ---------- | -------------- | ----------------------------------------- |
-|*title*           | string     | ""             | Title to display at top centre of view|
-
 ### view
 
 | Property         | Type       | Default        | Description                               |
 | ---------------- | ---------- | -------------- | ----------------------------------------- |
 |*zoomstep*        | integer    | -1             | When to apply camera auto-zoom to fit model to window, -1=never, 0=first timestep only, 1=every timestep|
 |*margin*          | real       | 0.025          | Margin in pixels (when >= 1) or ratio of viewport width (when < 1.0) around edges of model when to applying camera auto-zoom|
+|*rotate*          | quaternion | [0.0,0.0,0.0,1.0] | Camera rotation quaternion [x,y,z,w]|
+|*xyzrotate*       | real[3]    | [0.0,0.0,0.0]  | Camera rotation as Euler angles [x,y,z] - output only|
+|*translate*       | real[3]    | [0.0,0.0,0.0]  | Camera translation [x,y,z]|
+|*focus*           | real[3]    | [0.0,0.0,0.0]  | Camera focal point [x,y,z]|
+|*scale*           | real[3]    | [1.0,1.0,1.0]  | Global model scaling factors [x,y,z]|
+|*near*            | real       | 0.0            | Near clipping plane position, adjusts where geometry close to the camera is clipped|
+|*far*             | real       | 0.0            | Far clip plane position, adjusts where far geometry is clipped|
+|*aperture*        | real       | 45.0           | Aperture or Field-Of-View in degrees|
+|*orthographic*    | boolean    | false          | Enable to switch to an orthographic projection instead of the default perspective projection|
+|*coordsystem*     | integer    | 1              | Set to determine coordinate system, 1=Right-handed (OpenGL default) -1=Left-handed|
+|*follow*          | boolean    | false          | Enable to follow the model bounding box centre with camera as it changes|
 
 ### global
 
 | Property         | Type       | Default        | Description                               |
 | ---------------- | ---------- | -------------- | ----------------------------------------- |
+|*min*             | real[3]    | [0,0,0]        | Global model minimum bounds [x,y,z]|
+|*max*             | real[3]    | [0,0,0]        | Global model maximum bounds [x,y,z]|
+|*title*           | string     | ""             | Title to display at top centre of view|
 |*rulers*          | boolean    | false          | Draw rulers around object axes|
 |*ruleraxes*       | string     | "xyz"          | Which figure axes to draw rulers beside (xyzXYZ) lowercase = min, capital = max |
 |*rulerticks*      | integer    | 5              | Number of tick marks to display on rulers|
@@ -220,39 +223,6 @@
 |*axis*            | boolean    | true           | Draw X/Y/Z legend showing model axes orientation|
 |*axislength*      | real       | 0.1            | Axis legend scaling factor|
 |*axisbox*         | real[4]    | [0,0,0,0]      | Custom dimensions of viewport for drawing the axis (x, y, width, height) proportional to main viewport size|
-
-### view
-
-| Property         | Type       | Default        | Description                               |
-| ---------------- | ---------- | -------------- | ----------------------------------------- |
-|*rotate*          | quaternion | [0.0,0.0,0.0,1.0] | Camera rotation quaternion [x,y,z,w]|
-|*xyzrotate*       | real[3]    | [0.0,0.0,0.0]  | Camera rotation as Euler angles [x,y,z] - output only|
-|*translate*       | real[3]    | [0.0,0.0,0.0]  | Camera translation [x,y,z]|
-|*focus*           | real[3]    | [0.0,0.0,0.0]  | Camera focal point [x,y,z]|
-|*scale*           | real[3]    | [1.0,1.0,1.0]  | Global model scaling factors [x,y,z]|
-
-### global
-
-| Property         | Type       | Default        | Description                               |
-| ---------------- | ---------- | -------------- | ----------------------------------------- |
-|*min*             | real[3]    | [0,0,0]        | Global model minimum bounds [x,y,z]|
-|*max*             | real[3]    | [0,0,0]        | Global model maximum bounds [x,y,z]|
-
-### view
-
-| Property         | Type       | Default        | Description                               |
-| ---------------- | ---------- | -------------- | ----------------------------------------- |
-|*near*            | real       | 0.0            | Near clipping plane position, adjusts where geometry close to the camera is clipped|
-|*far*             | real       | 0.0            | Far clip plane position, adjusts where far geometry is clipped|
-|*aperture*        | real       | 45.0           | Aperture or Field-Of-View in degrees|
-|*orthographic*    | boolean    | false          | Enable to switch to an orthographic projection instead of the default perspective projection|
-|*coordsystem*     | integer    | 1              | Set to determine coordinate system, 1=Right-handed (OpenGL default) -1=Left-handed|
-|*follow*          | boolean    | false          | Enable to follow the model bounding box centre with camera as it changes|
-
-### global
-
-| Property         | Type       | Default        | Description                               |
-| ---------------- | ---------- | -------------- | ----------------------------------------- |
 |*quality*         | integer    | 2              | Read only: Over-sample antialiasing level, for off-screen rendering|
 |*bounds*          | real[][]   | []             | Read only bounding box (min/max)|
 |*caption*         | string     | "default"      | Title for caption area and image output filenames|
