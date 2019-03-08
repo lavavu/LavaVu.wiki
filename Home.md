@@ -1,7 +1,7 @@
 # LavaVu Wiki
 
 Relatively complete documentation is now available here
-[LavaVu Documentation](http://owen.kaluza.id.au/LavaVu-Documentation/)
+[LavaVu Documentation](https://mivp.github.io/LavaVu-Documentation/)
 
 This wiki will remain for a few odds and ends that don't belong in the manual
 
