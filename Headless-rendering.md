@@ -84,6 +84,8 @@ sudo apt-get install autoconf scons libedit-dev llvm-dev bison flex python-mako 
 The Scons build seems to have been fixed so it's back to like before:
 ```
 wget https://mesa.freedesktop.org/archive/mesa-19.0.3.tar.gz
+tar xzvf mesa-19.0.3.tar.gz
+cd mesa-19.0.3
 sudo apt install scons libedit-dev llvm-dev bison flex python-mako pkg-config libexpat1-dev
 scons build=release libgl-xlib -j5
 ls build/linux-x86_64/gallium/targets/libgl-xlib/
