@@ -1,4 +1,6 @@
-## Running LavaVu on clusters, cloud instances or other machines without a display/GPU:
+# Running LavaVu on clusters, cloud instances or other machines without a display/GPU:
+
+
 
 If limited to a machine without graphics hardware: in order to gain the fastest possible software rendering, use a virtual X display with the Mesa llvmpipe build. This is available by installing the packages below, it will use all available CPU cores resulting in much faster output. Slower than a real GPU but much better then single-core OSMesa.
 
@@ -72,7 +74,19 @@ scons build=release libgl-xlib
 
 ### Mesa 18
 The Scons build no longer appears to support the target libgl-xlib...
-
-ftp://ftp.freedesktop.org/pub/mesa/mesa-18.0.2.tar.gz
+```
+ftp://ftp.freedesktop.org/pub/mesa/mesa-18.0.2.tar.gz  
 sudo apt-get install autoconf scons libedit-dev llvm-dev bison flex python-mako pkg-config libexpat1-dev
 ./configure --enable-glx=gallium-xlib --with-gallium-drivers=swrast --disable-dri --disable-gbm --disable-egl
+```
+
+### Mesa 19
+The Scons build seems to have been fixed so it's back to like before:
+```
+wget https://mesa.freedesktop.org/archive/mesa-19.0.3.tar.gz
+sudo apt install scons libedit-dev llvm-dev bison flex python-mako pkg-config libexpat1-dev
+scons build=release libgl-xlib -j5
+ls build/linux-x86_64/gallium/targets/libgl-xlib/
+```
+
+
