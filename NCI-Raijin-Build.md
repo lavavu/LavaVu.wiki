@@ -1,3 +1,4 @@
+Latest raijin LavaVu build 3/7/2019
 ```
 module purge
 module load gcc/5.2.0 python3/3.6.7 mesa/11.2.2
@@ -19,18 +20,26 @@ git clone http://github.com/okaluza/LavaVu
 cd LavaVu
 
 make -j8 OSMESA=1
+```
 
 ---
+Some tests, this mesa is using llvmpipe so volume rendering is usable
+```
 time lavavu/LavaVu test image
 time lavavu/LavaVu -z1 voltest image
+```
+
+We can even run a notebook server and access from http://raijin.nci.org.au
+
+```
+export PYTHONPATH=${HOME}/LavaVu:$PYTHONPATH
+cd ~/LavaVu
 
 #Activate venv and run IPython
 source python3-default/bin/activate
 pip install jupyter
-export PYTHONPATH=${HOME}/LavaVu:$PYTHONPATH
 
 jupyter notebook --no-browser --ip 0.0.0.0
-
-#Copy port + token and go to
-#http://raijin.nci.org.au:PORT/?token=TOKEN
 ```
+Copy port + token and go to
+http://raijin.nci.org.au:PORT/?token=TOKEN
