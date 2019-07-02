@@ -91,4 +91,61 @@ scons build=release libgl-xlib -j5
 ls build/linux-x86_64/gallium/targets/libgl-xlib/
 ```
 
+### Mesa 19.1.1 EGL surfaceless build
+
+#### Experiments 2/7/19
+Now that we support GLESv2 only rendering, attempting a build of Mesa EGL surfaceless with GLESv2
+
+This should allow headless multicore CPU rendering without an X server
+
+```
+wget ftp://ftp.freedesktop.org/pub/mesa/mesa-19.1.1.tar.xz
+tar xvf mesa-19.1.1.tar.xz 
+rm mesa-19.1.1.tar.xz
+cd mesa-19.1.1/
+
+#Deps
+sudo gvim /etc/apt/sources.list #Added deb-src entries
+sudo apt update
+sudo apt build-dep mesa
+
+#or
+
+sudo apt install meson ninja-build python3-mako libelf-dev wayland-protocols autopoint debhelper dh-autoreconf dh-strip-nondeterminism dwz libclang-8-dev libclc-dev libfile-stripnondeterminism-perl libsensors4-dev libset-scalar-perl libva-dev libva-glx2 libvdpau-dev libwayland-egl-backend-dev po-debconf quilt
+
+meson build/ -Degl=true -Dgles1=true -Dgles2=true -Dplatform=surfaceless -Dprefix=$PWD/build/install
+ninja -C build/ -j5
+ls -ltr
+ninja -C build/ install
+ls build/install/
+```
+
+Then build LavaVu with...
+
+```
+make -j5 VIDEO=1 LIBPNG=1 TIFF=1 X11=0 EGL=1 GLES2=1 OPENGL_LIB=${HOME}/mesa-19.1.1/build/install/lib/x86_64-linux-gnu/ OPENGL_INC=${HOME}/mesa-19.1.1/build/install/include/
+```
+
+Tests...
+This runs nicely on first tests, uses all cores to do rendering, but it turns out the X display is still required, it seems things are not quite there yet and we've gained nothing.
+
+So as a last ditch lets try building the old OSMesa interface we gave up on years ago, as according to the mesa docs it supports llvmpipe now:
+```
+cd mesa-19.1.1/
+rm -rf build
+meson build/ -Dosmesa=gallium -Dgallium-drivers=swrast -Ddri-drivers= -Dvulkan-drivers= -Dprefix=$PWD/build/install
+ninja -C build/ -j5
+ninja -C build/ install
+```
+
+Then build LavaVu
+
+```
+make -j5 VIDEO=1 LIBPNG=1 TIFF=1 X11=0 OSMESA=1 OPENGL_LIB=${HOME}/mesa-19.1.1-osmesa/build/install/lib/x86_64-linux-gnu/ OPENGL_INC=${HOME}/mesa-19.1.1-osmesa/build/install/include/
+```
+Success!
+```
+time lavavu/LavaVu -z1 voltest image 
+real    0m3.675s
+```
 
