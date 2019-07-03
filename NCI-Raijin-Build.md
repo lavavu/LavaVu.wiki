@@ -47,3 +47,10 @@ jupyter notebook --no-browser --ip 0.0.0.0
 ```
 Copy port + token and go to
 http://raijin.nci.org.au:PORT/?token=TOKEN
+
+
+---
+Tests with old underworld/2.5.0 module and new lavavu
+```
+LV_OSMESA=1 LV_LIB_DIRS=/apps/mesa/11.2.2/lib/ LV_INC_DIRS=/apps/mesa/11.2.2/include/ python setup.py install
+```
