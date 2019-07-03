@@ -113,7 +113,7 @@ sudo apt build-dep mesa
 
 sudo apt install meson ninja-build python3-mako libelf-dev wayland-protocols autopoint debhelper dh-autoreconf dh-strip-nondeterminism dwz libclc-dev libfile-stripnondeterminism-perl libsensors4-dev libset-scalar-perl libva-dev libva-glx2 libvdpau-dev libwayland-egl-backend-dev po-debconf quilt
 
-meson build/ -Degl=true -Dgles1=true -Dgles2=true -Dplatform=surfaceless -Dprefix=$PWD/build/install
+meson configure build/ -Degl=true -Dgles1=true -Dgles2=true -Dplatform=surfaceless -Dprefix=${PWD}/build/install
 ninja -C build/ -j5
 ls -ltr
 ninja -C build/ install
@@ -133,7 +133,7 @@ So as a last ditch lets try building the old OSMesa interface we gave up on year
 ```
 cd mesa-19.1.1/
 rm -rf build
-meson build/ -Dosmesa=gallium -Dgallium-drivers=swrast -Ddri-drivers= -Dvulkan-drivers= -Dprefix=$PWD/build/install
+meson configure build/ -Dosmesa=gallium -Dgallium-drivers=swrast -Ddri-drivers= -Dvulkan-drivers= -Dprefix=${PWD}/build/install
 ninja -C build/ -j5
 ninja -C build/ install
 ```
