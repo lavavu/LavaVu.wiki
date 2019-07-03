@@ -111,7 +111,7 @@ sudo apt build-dep mesa
 
 #or
 
-sudo apt install meson ninja-build python3-mako libelf-dev wayland-protocols autopoint debhelper dh-autoreconf dh-strip-nondeterminism dwz libclang-8-dev libclc-dev libfile-stripnondeterminism-perl libsensors4-dev libset-scalar-perl libva-dev libva-glx2 libvdpau-dev libwayland-egl-backend-dev po-debconf quilt
+sudo apt install meson ninja-build python3-mako libelf-dev wayland-protocols autopoint debhelper dh-autoreconf dh-strip-nondeterminism dwz libclc-dev libfile-stripnondeterminism-perl libsensors4-dev libset-scalar-perl libva-dev libva-glx2 libvdpau-dev libwayland-egl-backend-dev po-debconf quilt
 
 meson build/ -Degl=true -Dgles1=true -Dgles2=true -Dplatform=surfaceless -Dprefix=$PWD/build/install
 ninja -C build/ -j5
