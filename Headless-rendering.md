@@ -112,8 +112,13 @@ sudo apt build-dep mesa
 #or
 
 sudo apt install meson ninja-build python3-mako libelf-dev wayland-protocols autopoint debhelper dh-autoreconf dh-strip-nondeterminism dwz libclc-dev libfile-stripnondeterminism-perl libsensors4-dev libset-scalar-perl libva-dev libva-glx2 libvdpau-dev libwayland-egl-backend-dev po-debconf quilt
+lib32gcc1 lib32stdc++6 libc6-i386 libcapnp-0.6.1 libclang-6.0-dev libclang-common-6.0-dev libclang1-6.0 
 
-meson configure build/ -Degl=true -Dgles1=true -Dgles2=true -Dplatform=surfaceless -Dprefix=${PWD}/build/install
+libmirclient-dev libmirclient9 libmircommon-dev libmircommon7 libmircookie-dev libmircookie2 libmircore-dev libmircore1 libmirprotobuf3 libobjc-7-dev libobjc4 libprotobuf-dev libprotobuf10 libxkbcommon-dev mir-client-platform-mesa-dev x11proto-dri2-dev x11proto-dri3-dev x11proto-gl-dev x11proto-present-dev
+
+
+meson build/ -Degl=true -Dgles1=true -Dgles2=true -Dplatform=surfaceless 
+meson configure build/ -Dprefix=${PWD}/build/install
 ninja -C build/ -j5
 ls -ltr
 ninja -C build/ install
@@ -133,7 +138,8 @@ So as a last ditch lets try building the old OSMesa interface we gave up on year
 ```
 cd mesa-19.1.1/
 rm -rf build
-meson configure build/ -Dosmesa=gallium -Dgallium-drivers=swrast -Ddri-drivers= -Dvulkan-drivers= -Dprefix=${PWD}/build/install
+meson build/ -Dosmesa=gallium -Dgallium-drivers=swrast -Ddri-drivers= -Dvulkan-drivers= -Degl=false -Dgbm=false -Dgles1=false -Dgles2=false
+meson configure build/ -Dprefix=${PWD}/build/install
 ninja -C build/ -j5
 ninja -C build/ install
 ```
