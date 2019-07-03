@@ -141,9 +141,16 @@ Then build LavaVu
 ```
 make -j5 VIDEO=1 LIBPNG=1 TIFF=1 X11=0 OSMESA=1 OPENGL_LIB=${HOME}/mesa-19.1.1-osmesa/build/install/lib/x86_64-linux-gnu/ OPENGL_INC=${HOME}/mesa-19.1.1-osmesa/build/install/include/
 ```
+
 Success!
 ```
 time lavavu/LavaVu -z1 voltest image 
 real    0m3.675s
 ```
 
+Python build:
+
+```
+python setup.py clean --all
+LV_OSMESA=1 LV_LIB_DIRS=${HOME}/mesa-19.1.1/build/install/lib/x86_64-linux-gnu LV_INC_DIRS=${HOME}/mesa-19.1.1/build/install/include python setup.py install
+```
