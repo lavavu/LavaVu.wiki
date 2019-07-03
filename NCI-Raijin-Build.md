@@ -13,13 +13,17 @@ source python3-default/bin/activate
 
 pip install numpy
 
-export OPENGL_LIB=/apps/mesa/11.2.2/lib/
-export OPENGL_INC=/apps/mesa/11.2.2/include/
+export LV_LIB_DIRS=/apps/mesa/11.2.2/lib/
+export LV_INC_DIRS=/apps/mesa/11.2.2/include/
 
 git clone http://github.com/okaluza/LavaVu
 cd LavaVu
 
 make -j8 OSMESA=1
+
+#Or
+#git submodule update --init
+#python setup.py install
 ```
 
 ---
