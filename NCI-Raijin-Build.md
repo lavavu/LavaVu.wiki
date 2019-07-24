@@ -1,4 +1,4 @@
-## Latest raijin LavaVu build 3/7/2019
+## Latest raijin LavaVu build 24/7/2019
 ```
 module purge
 module load gcc/5.2.0 python3/3.6.7 mesa/11.2.2
@@ -15,7 +15,7 @@ pip install numpy
 
 ```
 
-#### Install from PyPi
+#### Install LavaVu from PyPi
 ```
 LV_OSMESA=1 LV_LIB_DIRS=/apps/mesa/11.2.2/lib/ LV_INC_DIRS=/apps/mesa/11.2.2/include/ pip install lavavu
 ```
