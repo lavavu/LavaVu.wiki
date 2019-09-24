@@ -12,7 +12,7 @@ docker exec -it travis-debug bash -l
 cat /etc/issue
 
 apt update
-apt install libgl1-mesa-dev
+apt install libgl1-mesa-dev mesa-utils
 
 su - travis
 
@@ -24,6 +24,9 @@ cd LavaVu
 git submodule update --init
 
 python setup.py install
+###OR
+make -j5
+export PYTHONPATH=${HOME}/LavaVu
 
 cd ..
 git clone --depth 1 https://github.com/lavavu/Testing
@@ -32,7 +35,9 @@ export GALLIUM_DRIVER="llvmpipe";
 export LV_ECHO_FAIL=1;
 export LV_ARGS="-v";
 
-Xvfb :0 -screen 0 1600x1200x16&
+#Xvfb :0 -screen 0 1600x1200x16&
+#This should workaround the avfb memory leak:
+Xvfb :0 -screen 0 1600x1200x16 -ac -noreset&
 
 python runall.py
 ```
