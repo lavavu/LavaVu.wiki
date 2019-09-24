@@ -1,9 +1,11 @@
 https://stackoverflow.com/a/49019950/866759
 ```
 #This is latest xenial from here: https://hub.docker.com/r/travisci/ci-sardonyx/tags/
-#(Bionic will be another name, replace the sardonyx with tag from worker-info output)
 docker run --name travis-debug -dit travisci/ci-sardonyx:packer-1564753982-0c06deb6 /sbin/init
 
+#(Bionic below, replace the sardonyx with name from worker-info output (ubuntu-1804), 
+#then and get latest tag from https://hub.docker.com/r/travisci/ci-ubuntu-1804/tags/
+docker run --name travis-debug -dit travisci/ci-ubuntu-1804:packer-1566551110-e45a2919 /sbin/init
 
 docker exec -it travis-debug bash -l
 
