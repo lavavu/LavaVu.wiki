@@ -40,4 +40,9 @@ export LV_ARGS="-v";
 Xvfb :0 -screen 0 1600x1200x16 -ac -noreset&
 
 python runall.py
+
+#Other options for display
+apt install tigervnc-standalone-server
+tigervncserver
+DISPLAY=:1 ...
 ```
