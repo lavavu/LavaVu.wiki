@@ -135,13 +135,13 @@ tar xvf mesa-19.1.7.tar.xz
 rm mesa-19.1.7.tar.xz
 cd mesa-19.1.7/
 
-#Deps
-sudo gvim /etc/apt/sources.list #Added deb-src entries
-sudo apt update
-sudo apt build-dep mesa
-
-#Alternatively...
+#Install dependencies
 sudo apt install autopoint debhelper dh-autoreconf dh-strip-nondeterminism diffstat flex gettext intltool-debian lib32gcc1 lib32stdc++6 libarchive-zip-perl libc6-i386 libclang-8-dev libclang-common-8-dev libclang1-8 libclc-dev libfile-stripnondeterminism-perl libgc1c2 libobjc-7-dev libobjc4 libsensors4-dev libset-scalar-perl libtimedate-perl libva-dev libva-drm2 libva-glx2 libva-wayland2 libva-x11-2 libva2 libvdpau-dev libvdpau1 libvulkan-dev libvulkan1 libwayland-bin libwayland-dev libwayland-egl-backend-dev libxrandr-dev llvm-8 llvm-8-dev llvm-8-runtime meson ninja-build po-debconf python3-mako quilt wayland-protocols x11proto-randr-dev
+#(To get/update deps list)
+#sudo gvim /etc/apt/sources.list #Added deb-src entries
+#sudo apt update
+#sudo apt build-dep mesa
+
 
 meson build/ -Dosmesa=gallium -Dgallium-drivers=swrast -Ddri-drivers= -Dvulkan-drivers= -Degl=false -Dgbm=false -Dgles1=false -Dgles2=false
 meson configure build/ -Dprefix=${PWD}/build/install
