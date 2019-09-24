@@ -165,5 +165,5 @@ Python build:
 
 ```
 python setup.py clean --all
-LV_OSMESA=1 LV_LIB_DIRS=${HOME}/mesa-19.1.1/build/install/lib/x86_64-linux-gnu LV_INC_DIRS=${HOME}/mesa-19.1.1/build/install/include python setup.py install
+LV_OSMESA=1 LV_LIB_DIRS=${HOME}/mesa-19.1.7/build/install/lib/x86_64-linux-gnu LV_INC_DIRS=${HOME}/mesa-19.1.7/build/install/include python setup.py install
 ```
