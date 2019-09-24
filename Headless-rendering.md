@@ -130,10 +130,10 @@ This runs nicely on first tests, uses all cores to do rendering, but it turns ou
 
 So as a last ditch lets try building the old OSMesa interface we gave up on years ago, as according to the mesa docs it supports llvmpipe now:
 ```
-wget ftp://ftp.freedesktop.org/pub/mesa/mesa-19.1.1.tar.xz
-tar xvf mesa-19.1.1.tar.xz 
-rm mesa-19.1.1.tar.xz
-cd mesa-19.1.1/
+wget ftp://ftp.freedesktop.org/pub/mesa/mesa-19.1.7.tar.xz
+tar xvf mesa-19.1.7.tar.xz 
+rm mesa-19.1.7.tar.xz
+cd mesa-19.1.7/
 
 #Deps
 sudo gvim /etc/apt/sources.list #Added deb-src entries
@@ -152,7 +152,7 @@ ninja -C build/ install
 Then build LavaVu
 
 ```
-make -j5 VIDEO=1 LIBPNG=1 TIFF=1 X11=0 OSMESA=1 OPENGL_LIB=${HOME}/mesa-19.1.1/build/install/lib/x86_64-linux-gnu/ OPENGL_INC=${HOME}/mesa-19.1.1/build/install/include/
+LV_LIB_DIRS=${HOME}/mesa-19.1.7/build/install/lib/x86_64-linux-gnu/ LV_INC_DIRS=${HOME}/mesa-19.1.7/build/install/include/ make -j5 VIDEO=1 LIBPNG=1 TIFF=1 X11=0 OSMESA=1
 ```
 
 Success!
