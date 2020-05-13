@@ -2,7 +2,7 @@
 
 ## NOTE as of 13/5/2020
 
-Recent linux distributions now come with a recent enough version of libOSMesa.so built with multi-threaded rendering using LLVMpipe that the instructions on this page are no longer relevant as building Mesa should not be necessary.
+Recent linux distributions now come with a newer version of libOSMesa.so built with multi-threaded rendering using LLVMpipe so the instructions on this page are no longer relevant as building Mesa should not be necessary.
 
 (Based on testing on Ubuntu 20.04 and Centos 8.1)
 
