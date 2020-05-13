@@ -1,5 +1,24 @@
 # Running LavaVu on clusters, cloud instances or other machines without a display/GPU:
 
+## NOTE as of 13/5/2020
+
+Recent linux distributions now come with a recent enough version of libOSMesa.so built with multi-threaded rendering using LLVMpipe that the instructions on this page are no longer relevant as building Mesa should not be necessary.
+
+(Based on testing on Ubuntu 20.04 and Centos 8.1)
+
+To request an OSMesa software rendering build, just use the following command:
+
+`LV_OSMESA=1 pip install --no-binary :all: lavavu`
+
+The "no-binary" option prevents installing a pre-built wheel which links the default system libGL.so and not libOSMesa.so.
+
+If building using make, the required flag is:
+
+`make OSMESA=1`
+
+
+
+***
 
 
 If limited to a machine without graphics hardware: in order to gain the fastest possible software rendering, use a virtual X display with the Mesa llvmpipe build. This is available by installing the packages below, it will use all available CPU cores resulting in much faster output. Slower than a real GPU but much better then single-core OSMesa.
