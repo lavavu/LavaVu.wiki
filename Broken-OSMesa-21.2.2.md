@@ -2,8 +2,6 @@ Package libosmesa6 in mesa-21.2.2 on Ubuntu 21.10 breaks OSMesa, also seems to b
 
 LavaVu will deadlock in OSMesaDestroyContext before exiting
 
-Latest 21.3.0 seems to fix it
-
 Workaround attempt for the automated builds
 ```
 $ sudo add-apt-repository ppa:kisak/kisak-mesa
